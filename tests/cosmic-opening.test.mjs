@@ -6,10 +6,10 @@ import path from 'node:path';
 const openingJsxPath = path.resolve('src/modules/home/presentation/opening/OpeningExperience.jsx');
 const openingCssPath = path.resolve('src/modules/home/presentation/opening/opening.css');
 const openingGlobePath = path.resolve('src/modules/home/presentation/opening/OpeningNetworkGlobe.jsx');
-const aeroJsxPath = path.resolve('src/components/mascots/AeroMascot.jsx');
+const aeroJsxPath = path.resolve('src/shared/mascots/Aero.jsx');
 const projectionPath = path.resolve('src/modules/home/presentation/opening/OpeningProjection.jsx');
 const sequencePath = path.resolve('src/modules/home/presentation/opening/openingSequence.js');
-const dashPath = path.resolve('src/components/mascots/DashMascot.jsx');
+const dashPath = path.resolve('src/shared/mascots/Dash.jsx');
 const homePagePath = path.resolve('src/modules/home/presentation/HomePage.jsx');
 const heroCssPath = path.resolve('src/modules/home/presentation/hero/hero.css');
 
@@ -29,8 +29,8 @@ test('OpeningExperience contains connected-globe sequence led by Dash with Aero 
 
   // Dash leads the A/B/A dialogue and both concept mascots are present.
   assert.match(sequence, /speaker: 'dash'[\s\S]*speaker: 'aero'[\s\S]*speaker: 'dash'/, 'Opening speaker order must be Dash, Aero, Dash');
-  assert.match(jsx, /<DashMascot/, 'Must render Dash as the primary system drone');
-  assert.match(jsx, /<AeroMascot/, 'Must render Aero as the supporting AI assistant');
+  assert.match(jsx, /<Dash\s/, 'Must render Dash as the primary system drone');
+  assert.match(jsx, /<Aero\s/, 'Must render Aero as the supporting AI assistant');
 
   // Starfield & connected Earth elements
   assert.match(jsx, /space-star-canvas/, 'Must render dynamic starfield canvas');
@@ -78,15 +78,13 @@ test('opening.css defines space animations and transition constraints', () => {
   assert.match(css, /width:\s*min\(780px,\s*82vw,\s*76vh\)/, 'Opening globe must fit within the screen with graceful padding');
 });
 
-test('Aero robot mascot includes high-definition robot design features', () => {
+test('Aero v2 keeps its signature parts as flat fills', () => {
   const jsx = fs.readFileSync(aeroJsxPath, 'utf8');
 
-  assert.match(jsx, /aeroHaloGrad|Halo/, 'Must include glowing halo ring');
-  assert.match(jsx, /aeroBodyGrad|Titanium|Obsidian/, 'Must include titanium / obsidian sphere shading');
-  assert.match(jsx, /aeroEarGrad|Ear/, 'Must include cybernetic ear pods');
-  assert.match(jsx, /aeroVisorGrad|Visor/, 'Must include glass visor face');
-  assert.match(jsx, /Hx313/, 'Must include Hx313 insignia');
-  assert.match(jsx, /aeroGlow/, 'Must include intense cyber glow filter');
+  assert.match(jsx, /mascot-halo/, 'Must include the halo ring');
+  assert.match(jsx, /var\(--pastel-pink\)/, 'Must include the pink ear pods');
+  assert.match(jsx, /fill=\{SCREEN\}/, 'Must include the visor screen');
+  assert.doesNotMatch(jsx, /Gradient|filter=/, 'v2 mascots are flat: no gradients or glow filters');
 });
 
 test('opening projections are hand-attached and mascot-specific', () => {
@@ -105,12 +103,12 @@ test('opening projections are hand-attached and mascot-specific', () => {
   assert.match(aero, /data-opening-arm="aero"/);
   assert.match(
     opening,
-    /data-opening-mascot="aero"[\s\S]*?<AeroMascot[\s\S]*?<OpeningProjection\s+mascot="aero"[\s\S]*?<\/div>[\s\S]*?data-opening-mascot="dash"/,
+    /data-opening-mascot="aero"[\s\S]*?<Aero\s[\s\S]*?<OpeningProjection\s+mascot="aero"[\s\S]*?<\/div>[\s\S]*?data-opening-mascot="dash"/,
     'Aero projection must be nested inside the Aero mascot wrapper',
   );
   assert.match(
     opening,
-    /data-opening-mascot="dash"[\s\S]*?<DashMascot[\s\S]*?<OpeningProjection\s+mascot="dash"[\s\S]*?<\/div>/,
+    /data-opening-mascot="dash"[\s\S]*?<Dash\s[\s\S]*?<OpeningProjection\s+mascot="dash"[\s\S]*?<\/div>/,
     'Dash projection must be nested inside the Dash mascot wrapper',
   );
 });

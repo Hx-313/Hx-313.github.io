@@ -127,6 +127,13 @@
   --glossy-shadow-pressed: var(--glossy-highlights), 0 0 0 var(--ref-brand-lo), 0 4px 10px -6px rgb(15 53 46 / 30%);
   --on-glossy: var(--ref-white);
 
+  /* ── Mascots (Dash & Aero, flat fills; outline follows the theme) ── */
+  --mascot-line: var(--outline);
+  --mascot-screen: var(--on-pastel);
+  --mascot-shell: var(--ref-white);
+  --mascot-accent: var(--ref-brand);
+  --mascot-stroke: 3px;
+
   /* ── Motion (expo-out, no bounce) ────────────────────── */
   --dur-fast: 150ms;
   --dur-base: 240ms;

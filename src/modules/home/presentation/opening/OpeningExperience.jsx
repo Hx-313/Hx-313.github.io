@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { animate, createTimeline, stagger } from 'animejs';
-import AeroMascot from '../../../../components/mascots/AeroMascot.jsx';
-import DashMascot from '../../../../components/mascots/DashMascot.jsx';
+import { Aero, Dash } from '../../../../shared/mascots/index.js';
 import OpeningNetworkGlobe from './OpeningNetworkGlobe.jsx';
 import OpeningProjection from './OpeningProjection.jsx';
 import { getMobileProjectionBounds, MOBILE_PROJECTION_HEIGHT } from './openingMobileGeometry.js';
@@ -448,12 +447,12 @@ export default function OpeningExperience({ onHandoff = noop, onComplete = noop 
         <OpeningNetworkGlobe />
         <div className="opening-mascot opening-mascot--aero" data-opening-mascot="aero" inert="" aria-hidden="true">
           <span className="opening-mascot-thrust" />
-          <AeroMascot expression={activeSpeaker === 'aero' ? 'analyzing' : 'happy'} size={180} isFloating={false} />
+          <Aero expression={activeSpeaker === 'aero' ? 'thinking' : 'happy'} size={180} animated={false} />
           <OpeningProjection mascot="aero" statement={OPENING_STATEMENTS[1]} />
         </div>
         <div className="opening-mascot opening-mascot--dash" data-opening-mascot="dash" inert="" aria-hidden="true">
           <span className="opening-mascot-thrust" />
-          <DashMascot expression={activeSpeaker === 'dash' ? 'executing' : 'happy'} size={180} isFloating={false} armPose="wave" />
+          <Dash expression={activeSpeaker === 'dash' ? 'pointing' : 'happy'} size={180} animated={false} />
           <OpeningProjection mascot="dash" statement={currentDashStatement} />
         </div>
         <div className="opening-mobile-projections" data-opening-mobile-stage aria-hidden="true">
