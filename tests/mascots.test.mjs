@@ -8,28 +8,40 @@ const dash = read('src/shared/mascots/Dash.jsx');
 const aero = read('src/shared/mascots/Aero.jsx');
 const parts = read('src/shared/mascots/parts.jsx');
 const css = read('src/shared/mascots/mascots.css');
+const tokens = read('src/shared/theme/tokens.css');
 
-test('v2 mascots replace the v1 components', () => {
-  assert.equal(existsSync(resolve('src/components/mascots')), false, 'v1 mascots are retired');
+test('v2 mascots replace the v1 components but keep the v1 art', () => {
+  assert.equal(existsSync(resolve('src/components/mascots')), false, 'v1 files are retired');
   assert.match(read('src/modules/home/presentation/opening/OpeningExperience.jsx'), /from '\.\.\/\.\.\/\.\.\/\.\.\/shared\/mascots\/index\.js'/);
+  // Signature v1 parts, by the owner's decision ("old design with some improvements").
+  for (const marker of ['Jet thruster trails', 'Cyber antennae', 'Rear wing fins', 'HX313']) assert.ok(dash.includes(marker), `Dash keeps: ${marker}`);
+  for (const marker of ['Floating halo', 'Ear pods', 'Titanium sphere', 'Hx313']) assert.ok(aero.includes(marker), `Aero keeps: ${marker}`);
+  assert.match(parts, /viewBox="0 0 320 380"/, 'v1 coordinate space');
 });
 
-test('both mascots share the expression set and API', () => {
+test('each mascot keeps only the expressions in use, with the shared names aliased', () => {
   assert.match(parts, /MASCOT_EXPRESSIONS = Object\.freeze\(\['idle', 'happy', 'thinking', 'pointing'\]\)/);
+  assert.match(dash, /DASH_EXPRESSIONS = Object\.freeze\(\['idle', 'happy', 'focused', 'executing', 'pointing'\]\)/);
+  assert.match(dash, /thinking: 'focused'/);
+  assert.match(aero, /AERO_EXPRESSIONS = Object\.freeze\(\['idle', 'happy', 'thinking', 'analyzing', 'pointing'\]\)/);
   for (const src of [dash, aero]) {
     assert.match(src, /export default function \w+\(\{ expression = 'idle', pose, size = 160, label, animated = true, className \}\)/);
-    assert.match(src, /normalizeExpression\(expression\)/);
-    assert.match(src, /<BlinkEyes /, 'every open-eyed face has a blink frame');
+    assert.match(src, /<BlinkEyes /, 'open-eyed faces have a blink frame');
+    assert.match(src, /data-opening-arm="(dash|aero)"/, 'the intro can still find the presenting arm');
   }
 });
 
-test('mascots are flat, theme-aware and decorative by default', () => {
+test('mascots use tokens only, one glow filter each, and read in both themes', () => {
   for (const src of [dash, aero, parts]) {
     assert.doesNotMatch(src, /#[0-9a-fA-F]{3,8}\b/, 'colors come from tokens');
-    assert.doesNotMatch(src, /Gradient|filter=/, 'flat fills only');
+    assert.doesNotMatch(src, /var\(--(ithx|color)-/, 'no legacy aliases');
   }
-  assert.match(parts, /LINE = 'var\(--mascot-line\)'/);
-  assert.match(read('src/shared/theme/tokens.css'), /--mascot-line:\s*var\(--outline\);/);
+  assert.equal((parts.match(/<filter /g) || []).length, 1, 'a single shared glow filter');
+  assert.doesNotMatch(dash + aero, /<filter /, 'mascots do not define extra filters');
+  assert.match(parts, /useId\(\)/, 'gradient and filter ids are unique per instance');
+  assert.match(tokens, /--mascot-accent:\s*var\(--ref-mint-deep\);/, 'light theme accent is readable on paper');
+  const dark = tokens.slice(tokens.indexOf(":root[data-theme='dark'] {"));
+  assert.match(dark, /--mascot-accent:\s*var\(--ref-cream\);/, 'dark theme keeps the v1 cream glow');
   assert.match(parts, /'aria-hidden': 'true'/);
   assert.match(parts, /role: 'img', 'aria-label': label/);
 });

@@ -78,13 +78,15 @@ test('opening.css defines space animations and transition constraints', () => {
   assert.match(css, /width:\s*min\(780px,\s*82vw,\s*76vh\)/, 'Opening globe must fit within the screen with graceful padding');
 });
 
-test('Aero v2 keeps its signature parts as flat fills', () => {
+test('Aero robot mascot keeps its high-definition v1 design features', () => {
   const jsx = fs.readFileSync(aeroJsxPath, 'utf8');
 
-  assert.match(jsx, /mascot-halo/, 'Must include the halo ring');
-  assert.match(jsx, /var\(--pastel-pink\)/, 'Must include the pink ear pods');
-  assert.match(jsx, /fill=\{SCREEN\}/, 'Must include the visor screen');
-  assert.doesNotMatch(jsx, /Gradient|filter=/, 'v2 mascots are flat: no gradients or glow filters');
+  assert.match(jsx, /-halo`/, 'Must include the glowing halo ring');
+  assert.match(jsx, /-body`[\s\S]*Titanium/, 'Must include the titanium sphere shading');
+  assert.match(jsx, /-ear`/, 'Must include the cybernetic ear pods');
+  assert.match(jsx, /-visor`/, 'Must include the glass visor face');
+  assert.match(jsx, /Hx313/, 'Must include the Hx313 insignia');
+  assert.match(jsx, /-glow`/, 'Must include the glow filter');
 });
 
 test('opening projections are hand-attached and mascot-specific', () => {

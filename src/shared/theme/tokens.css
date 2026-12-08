@@ -32,6 +32,9 @@
   --ref-brand-lo: #08201B;
   --ref-brand-tint: #DCEBE5;
   --ref-brand-deep: #0A2620;
+  --ref-cream: #F5EAD7;
+  --ref-cream-hi: #FFF6E6;
+  --ref-mint-deep: #2F8F6A;
   --ref-sage: #93B2A8;
   /* Decker electric blue: secondary accent. */
   --ref-blue: #1F3DFF;
@@ -127,12 +130,21 @@
   --glossy-shadow-pressed: var(--glossy-highlights), 0 0 0 var(--ref-brand-lo), 0 4px 10px -6px rgb(15 53 46 / 30%);
   --on-glossy: var(--ref-white);
 
-  /* ── Mascots (Dash & Aero, flat fills; outline follows the theme) ── */
-  --mascot-line: var(--outline);
-  --mascot-screen: var(--on-pastel);
+  /* ── Mascots (v1 art on v2 tokens). Accent and glow flip per theme so the pair reads on paper. ── */
   --mascot-shell: var(--ref-white);
-  --mascot-accent: var(--ref-brand);
-  --mascot-stroke: 3px;
+  --mascot-shell-mid: var(--ref-paper);
+  --mascot-shell-edge: var(--ref-line);
+  --mascot-shell-line: var(--ref-sage);
+  --mascot-armor: var(--ref-brand);
+  --mascot-armor-deep: var(--ref-brand-deep);
+  --mascot-armor-night: var(--ref-brand-lo);
+  --mascot-armor-edge: var(--ref-brand-hi);
+  --mascot-armor-muted: var(--ref-sage);
+  --mascot-screen: var(--ref-brand-lo);
+  --mascot-shadow: var(--ref-ink);
+  --mascot-accent: var(--ref-mint-deep);
+  --mascot-accent-hi: var(--ref-brand-tint);
+  --mascot-glow: 0.5;
 
   /* ── Motion (expo-out, no bounce) ────────────────────── */
   --dur-fast: 150ms;
@@ -185,6 +197,10 @@
 
 /* ── Semantic roles: dark. Kept identical in both blocks below. ── */
 :root[data-theme='dark'] {
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
+  --mascot-shadow: var(--ref-bone);
   color-scheme: dark;
   --surface: var(--ref-night);
   --surface-raised: var(--ref-night-raised);
@@ -213,6 +229,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
+  --mascot-shadow: var(--ref-bone);
     --surface: var(--ref-night);
     --surface-raised: var(--ref-night-raised);
     --surface-container: var(--ref-night-high);

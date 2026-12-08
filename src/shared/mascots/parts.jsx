@@ -1,19 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
-// Shared drawing pieces for Dash and Aero (200 × 220 viewBox, see the Phase 4 character sheet).
+// Shared pieces for Dash and Aero: the v1 art (320 × 380 viewBox) on v2 tokens.
 export const MASCOT_EXPRESSIONS = Object.freeze(['idle', 'happy', 'thinking', 'pointing']);
 
-export const LINE = 'var(--mascot-line)';
-export const SCREEN = 'var(--mascot-screen)';
-export const SHELL = 'var(--mascot-shell)';
-export const ACCENT = 'var(--mascot-accent)';
-export const EYE = 'var(--pastel-mint)';
-export const SW = 3;
+export const T = Object.freeze({
+  shell: 'var(--mascot-shell)',
+  shellMid: 'var(--mascot-shell-mid)',
+  shellEdge: 'var(--mascot-shell-edge)',
+  shellLine: 'var(--mascot-shell-line)',
+  armor: 'var(--mascot-armor)',
+  armorDeep: 'var(--mascot-armor-deep)',
+  armorNight: 'var(--mascot-armor-night)',
+  armorEdge: 'var(--mascot-armor-edge)',
+  armorMuted: 'var(--mascot-armor-muted)',
+  screen: 'var(--mascot-screen)',
+  shadow: 'var(--mascot-shadow)',
+  accent: 'var(--mascot-accent)',
+  accentHi: 'var(--mascot-accent-hi)',
+});
 
-export const outline = { stroke: LINE, strokeWidth: SW };
+export const glowStyle = Object.freeze({ opacity: 'var(--mascot-glow)' });
 
-export function normalizeExpression(expression) {
-  return MASCOT_EXPRESSIONS.includes(expression) ? expression : 'idle';
+// Each mascot keeps the v1 expressions it actually uses; the shared names alias onto them.
+export function normalizeExpression(expression, allowed, aliases = {}) {
+  const name = aliases[expression] ?? expression;
+  return allowed.includes(name) ? name : 'idle';
 }
 
 // Pauses the float and blink loops while the mascot is off-screen.
@@ -30,61 +41,50 @@ export function useOnScreen() {
   return [ref, onScreen];
 }
 
-export function BlinkEyes({ cx1, cx2, cy }) {
+// One soft glow per mascot (v1 had two blurs on every group; this is lighter).
+export function Glow({ id }) {
   return (
-    <g className="mascot-eyes-blink">
-      <rect x={cx1 - 8} y={cy - 2} width="16" height="4" rx="2" fill={EYE} />
-      <rect x={cx2 - 8} y={cy - 2} width="16" height="4" rx="2" fill={EYE} />
-    </g>
+    <filter id={id} x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="9" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   );
 }
 
-export function HappyEyes({ cx1, cx2, cy }) {
-  const arc = (c) => `M${c - 9} ${cy + 4} Q${c} ${cy - 12} ${c + 9} ${cy + 4}`;
+// Closed-eye frame that the blink animation swaps in over the open eyes.
+export function BlinkEyes({ cx1, cx2, cy, width = 28 }) {
   return (
-    <g fill="none" stroke={EYE} strokeWidth="5" strokeLinecap="round">
-      <path d={arc(cx1)} />
-      <path d={arc(cx2)} />
-    </g>
-  );
-}
-
-export function Hand({ x, y, point = false }) {
-  return (
-    <g>
-      {point && <rect x={x + 2} y={y - 4} width="17" height="8" rx="4" fill={SHELL} {...outline} />}
-      <circle cx={x} cy={y} r="9" fill={SHELL} {...outline} />
-    </g>
-  );
-}
-
-export function ThoughtDots() {
-  return (
-    <g className="mascot-thought" fill={SHELL} {...outline}>
-      <circle cx="158" cy="34" r="4" />
-      <circle cx="170" cy="22" r="6" />
-      <circle cx="185" cy="9" r="7" />
+    <g className="mascot-eyes-blink" stroke={T.accent} strokeWidth="6" strokeLinecap="round">
+      <path d={`M${cx1 - width / 2} ${cy} H${cx1 + width / 2}`} />
+      <path d={`M${cx2 - width / 2} ${cy} H${cx2 + width / 2}`} />
     </g>
   );
 }
 
 export function MascotFrame({ kind, expression, size, label, animated, className, children }) {
   const [ref, onScreen] = useOnScreen();
+  const uid = useId().replace(/:/g, '');
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true', focusable: 'false' };
   const classes = ['mascot', `mascot--${kind}`, className].filter(Boolean).join(' ');
   return (
     <svg
       ref={ref}
       className={classes}
-      viewBox="0 0 200 220"
+      viewBox="0 0 320 380"
       width={size}
-      height={Math.round(size * 1.1)}
+      height={Math.round(size * 1.1875)}
+      fill="none"
       data-expression={expression}
       data-animated={animated && onScreen ? 'true' : 'false'}
       {...a11y}
     >
-      <ellipse className="mascot-shadow" cx="100" cy="210" rx={kind === 'dash' ? 44 : 36} ry="6" fill={LINE} opacity="0.16" />
-      <g className="mascot-body">{children}</g>
+      <ellipse className="mascot-shadow" cx="160" cy="366" rx={kind === 'dash' ? 92 : 72} ry="8" fill={T.shadow} opacity="0.14" />
+      <g className="mascot-body">{children(uid)}</g>
     </svg>
   );
 }

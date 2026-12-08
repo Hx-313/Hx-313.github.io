@@ -277,8 +277,13 @@
 
 .opening-mascot--aero { left: 16%; }
 .opening-mascot--dash { left: 84%; }
-/* The intro stage is always dark, so the mascot outline stays bone in both themes. */
-.opening-mascot { --mascot-line: var(--ref-bone); }
+/* The intro stage is always dark, so the mascots keep their dark-theme glow in both themes. */
+.opening-mascot {
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
+  --mascot-shadow: var(--ref-bone);
+}
 
 .opening-mascot > svg {
   position: relative;

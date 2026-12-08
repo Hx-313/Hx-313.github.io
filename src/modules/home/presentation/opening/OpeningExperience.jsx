@@ -447,12 +447,12 @@ export default function OpeningExperience({ onHandoff = noop, onComplete = noop 
         <OpeningNetworkGlobe />
         <div className="opening-mascot opening-mascot--aero" data-opening-mascot="aero" inert="" aria-hidden="true">
           <span className="opening-mascot-thrust" />
-          <Aero expression={activeSpeaker === 'aero' ? 'thinking' : 'happy'} size={180} animated={false} />
+          <Aero expression={activeSpeaker === 'aero' ? 'analyzing' : 'happy'} size={180} animated={false} />
           <OpeningProjection mascot="aero" statement={OPENING_STATEMENTS[1]} />
         </div>
         <div className="opening-mascot opening-mascot--dash" data-opening-mascot="dash" inert="" aria-hidden="true">
           <span className="opening-mascot-thrust" />
-          <Dash expression={activeSpeaker === 'dash' ? 'pointing' : 'happy'} size={180} animated={false} />
+          <Dash expression={activeSpeaker === 'dash' ? 'executing' : 'happy'} size={180} animated={false} />
           <OpeningProjection mascot="dash" statement={currentDashStatement} />
         </div>
         <div className="opening-mobile-projections" data-opening-mobile-stage aria-hidden="true">
