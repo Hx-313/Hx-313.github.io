@@ -14,7 +14,6 @@ import { profilePageSchema } from '../../../core/constants/seo/schemas.js';
 import { useCommandCenter } from '../../../hooks/useCommandCenter.js';
 import CosmicBackground from './CosmicBackground.jsx';
 import './home.css';
-import './command-center/command-center.css';
 
 export default function HomePage({ initialExperienceState = 'intro', targetSection = null }) {
   const [experienceState, setExperienceState] = useState(initialExperienceState);

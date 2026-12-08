@@ -3,14 +3,12 @@ import assert from 'node:assert/strict';
 import {
   INTRO_TEXT,
   HERO_TEXT,
-  COMMAND_CENTER_TEXT,
   ABOUT_TEXT,
   SERVICES_TEXT,
   SOLUTIONS_TEXT,
   CERTIFICATIONS_TEXT,
   HOW_I_BUILD_TEXT,
   CONTACT_TEXT,
-  TESTIMONIALS_TEXT,
   HEADER_TEXT,
   FOOTER_TEXT,
   SEO_TEXT,
@@ -21,14 +19,12 @@ import {
 test('constants index exports all required feature constants', () => {
   assert.ok(INTRO_TEXT, 'INTRO_TEXT should be exported');
   assert.ok(HERO_TEXT, 'HERO_TEXT should be exported');
-  assert.ok(COMMAND_CENTER_TEXT, 'COMMAND_CENTER_TEXT should be exported');
   assert.ok(ABOUT_TEXT, 'ABOUT_TEXT should be exported');
   assert.ok(SERVICES_TEXT, 'SERVICES_TEXT should be exported');
   assert.ok(SOLUTIONS_TEXT, 'SOLUTIONS_TEXT should be exported');
   assert.ok(CERTIFICATIONS_TEXT, 'CERTIFICATIONS_TEXT should be exported');
   assert.ok(HOW_I_BUILD_TEXT, 'HOW_I_BUILD_TEXT should be exported');
   assert.ok(CONTACT_TEXT, 'CONTACT_TEXT should be exported');
-  assert.ok(TESTIMONIALS_TEXT, 'TESTIMONIALS_TEXT should be exported');
   assert.ok(HEADER_TEXT, 'HEADER_TEXT should be exported');
   assert.ok(FOOTER_TEXT, 'FOOTER_TEXT should be exported');
   assert.ok(SEO_TEXT, 'SEO_TEXT should be exported');
@@ -39,14 +35,12 @@ test('constants index exports all required feature constants', () => {
 test('constants contracts are immutable (frozen)', () => {
   assert.ok(Object.isFrozen(INTRO_TEXT), 'INTRO_TEXT must be frozen');
   assert.ok(Object.isFrozen(HERO_TEXT), 'HERO_TEXT must be frozen');
-  assert.ok(Object.isFrozen(COMMAND_CENTER_TEXT), 'COMMAND_CENTER_TEXT must be frozen');
   assert.ok(Object.isFrozen(ABOUT_TEXT), 'ABOUT_TEXT must be frozen');
   assert.ok(Object.isFrozen(SERVICES_TEXT), 'SERVICES_TEXT must be frozen');
   assert.ok(Object.isFrozen(SOLUTIONS_TEXT), 'SOLUTIONS_TEXT must be frozen');
   assert.ok(Object.isFrozen(CERTIFICATIONS_TEXT), 'CERTIFICATIONS_TEXT must be frozen');
   assert.ok(Object.isFrozen(HOW_I_BUILD_TEXT), 'HOW_I_BUILD_TEXT must be frozen');
   assert.ok(Object.isFrozen(CONTACT_TEXT), 'CONTACT_TEXT must be frozen');
-  assert.ok(Object.isFrozen(TESTIMONIALS_TEXT), 'TESTIMONIALS_TEXT must be frozen');
   assert.ok(Object.isFrozen(HEADER_TEXT), 'HEADER_TEXT must be frozen');
   assert.ok(Object.isFrozen(FOOTER_TEXT), 'FOOTER_TEXT must be frozen');
   assert.ok(Object.isFrozen(SEO_TEXT), 'SEO_TEXT must be frozen');

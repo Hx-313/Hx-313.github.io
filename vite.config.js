@@ -11,8 +11,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         ? {}
         : {
             manualChunks: {
-              'vendor-three': ['three'],
-              'vendor-motion': ['motion', 'animejs'],
+              'vendor-motion': ['animejs'],
               'vendor-react': ['react', 'react-dom'],
             },
           },

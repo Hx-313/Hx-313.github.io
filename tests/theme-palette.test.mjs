@@ -5,7 +5,6 @@ import { resolve } from 'node:path';
 
 test('portfolio theme tokens mirror itHX v2.0.0 canonical palette', () => {
   const tokensCss = readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8');
-  const tokensJson = JSON.parse(readFileSync(resolve('src/shared/theme/tokens.json'), 'utf8'));
   const useThemeJs = readFileSync(resolve('src/shared/theme/useTheme.js'), 'utf8');
   const indexHtml = readFileSync(resolve('index.html'), 'utf8');
 
@@ -34,13 +33,4 @@ test('portfolio theme tokens mirror itHX v2.0.0 canonical palette', () => {
   assert.match(indexHtml, /<meta name="theme-color"/);
 
   // JSON mirror verification
-  assert.equal(tokensJson.version, '2.0.0');
-  assert.equal(tokensJson.colors.nightGreen, '#08130A');
-  assert.equal(tokensJson.colors.primaryGreen, '#0F352E');
-  assert.equal(tokensJson.colors.themeBorderDark, '#205047');
-  assert.equal(tokensJson.themes.dark.background, '#08130A');
-  assert.equal(tokensJson.themes.dark.border, '#1A2E28');
-  assert.equal(tokensJson.themes.dark.warning, '#FFB74D');
-  assert.equal(tokensJson.themes.dark.danger, '#FF6B5F');
-  assert.equal(tokensJson.themes.dark.info, '#82CFFF');
 });

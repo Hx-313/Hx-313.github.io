@@ -52,7 +52,7 @@ export default function HeroContent() {
       </p>
 
       <h1 id="hero-title" className="hero-title" data-hero-enter style={{ '--hero-enter-delay': '80ms' }}>
-        <span>{HERO_TEXT.title.prefix}</span>
+        <span>{HERO_TEXT.title.prefix}</span>{' '}
         <strong>{HERO_TEXT.title.highlight}</strong>
       </h1>
 

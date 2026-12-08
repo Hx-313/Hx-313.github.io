@@ -2,7 +2,7 @@ export const HERO_TEXT = Object.freeze({
   kicker: 'Flutter & Node.js Developer · Mobile Apps & Backend Systems',
 
   title: Object.freeze({
-    prefix: 'I build mobile apps',
+    prefix: 'I build mobile apps that',
     highlight: 'hold together.',
     combined: 'I build mobile apps that hold together.',
   }),
