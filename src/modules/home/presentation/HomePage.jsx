@@ -12,7 +12,6 @@ import ContactSection from '../../contact/presentation/ContactSection.jsx';
 import SEO from '../../../shared/seo/SEO.jsx';
 import { profilePageSchema } from '../../../core/constants/seo/schemas.js';
 import { useCommandCenter } from '../../../hooks/useCommandCenter.js';
-import CosmicBackground from './CosmicBackground.jsx';
 import './home.css';
 
 export default function HomePage({ initialExperienceState = 'intro', targetSection = null }) {
@@ -72,7 +71,6 @@ export default function HomePage({ initialExperienceState = 'intro', targetSecti
         aria-hidden={hideMainContent ? 'true' : undefined}
         inert={hideMainContent ? '' : undefined}
       >
-        <CosmicBackground />
         <Hero revealed={isSiteVisible} transitioning={experienceState === 'handoff'} />
 
         <SectionReveal className="portfolio-flow-section">

@@ -1,0 +1,48 @@
+/* Fixed site background. The poster below is the fallback and the first paint;
+   the canvas fades in on top once the particle field is running. */
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 88% 8%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    radial-gradient(48rem 34rem at 4% 104%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 72%),
+    var(--surface);
+}
+
+/* Static dot field, weighted to the right like the particle formations. */
+.ambient-background::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--on-surface-muted) 32%, transparent) 1px, transparent 1.6px);
+  background-size: 26px 26px;
+  content: '';
+  -webkit-mask-image: radial-gradient(70% 80% at 85% 35%, black, transparent 75%);
+  mask-image: radial-gradient(70% 80% at 85% 35%, black, transparent 75%);
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.ambient-background__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+.ambient-background__canvas[data-state='live'] {
+  opacity: 1;
+}
+
+.ambient-background:has(.ambient-background__canvas[data-state='live'])::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background__canvas {
+    display: none;
+  }
+}

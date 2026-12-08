@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import CosmicBackground from '../modules/home/presentation/CosmicBackground.jsx';
+import AmbientBackground from '../shared/background/AmbientBackground.jsx';
 import SiteHeader from '../modules/home/presentation/header/SiteHeader.jsx';
 import SiteFooter from '../modules/footer/presentation/SiteFooter.jsx';
 import { useTheme } from '../shared/theme/useTheme.js';
@@ -9,7 +9,7 @@ export default function Layout() {
 
   return (
     <div className="home-page">
-      <CosmicBackground />
+      <AmbientBackground />
       <div className="site-experience is-ready">
         <SiteHeader theme={theme} setTheme={setTheme} />
         <main id="top">

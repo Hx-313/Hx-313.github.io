@@ -13,9 +13,18 @@ function getInitialTheme() {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  // Start from the server-rendered default so hydration matches, then adopt the stored choice.
+  // The inline script in index.html has already applied it to <html>, so nothing flashes.
+  const [theme, setTheme] = useState('dark');
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setTheme(getInitialTheme());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return undefined;
     const root = document.documentElement;
     root.dataset.theme = theme;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -35,7 +44,7 @@ export function useTheme() {
       // A blocked storage API should not prevent the theme from applying.
     }
     return () => mediaQuery.removeEventListener('change', updateThemeColor);
-  }, [theme]);
+  }, [theme, hydrated]);
 
   return { theme, setTheme };
 }
