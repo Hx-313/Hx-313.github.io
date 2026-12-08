@@ -9,6 +9,7 @@ import CommandCenter from './command-center/CommandCenter.jsx';
 import CertificationsSection from './certifications/CertificationsSection.jsx';
 import SectionReveal from '../../../shared/motion/SectionReveal.jsx';
 import ContactSection from '../../contact/presentation/ContactSection.jsx';
+import WelcomeCenter from '../../welcome/presentation/WelcomeCenter.jsx';
 import SEO from '../../../shared/seo/SEO.jsx';
 import { profilePageSchema } from '../../../core/constants/seo/schemas.js';
 import { useCommandCenter } from '../../../hooks/useCommandCenter.js';
@@ -104,6 +105,7 @@ export default function HomePage({ initialExperienceState = 'intro', targetSecti
         </SectionReveal>
 
       </div>
+      {isSiteReady && <WelcomeCenter />}
     </>
   );
 }

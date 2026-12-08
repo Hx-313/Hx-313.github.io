@@ -15,3 +15,4 @@ export * from './navigation/footerText.js';
 export * from './seo/seoText.js';
 export * from './projects/projectsShowcaseText.js';
 export * from './ui/uiText.js';
+export * from './welcome/welcomeText.js';
