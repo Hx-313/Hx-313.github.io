@@ -23,7 +23,6 @@ export const HEADER_TEXT = Object.freeze({
   }),
   cta: Object.freeze({
     label: 'Start a project',
-    mobileLabel: 'Start a project ↗',
   }),
   mobileDrawer: Object.freeze({
     sysOnline: 'SYS: ONLINE',
