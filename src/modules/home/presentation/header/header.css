@@ -276,36 +276,41 @@
 
 .site-header .theme-toggle {
   display: inline-flex;
-  gap: 0.12rem;
-  padding: 0.16rem;
-  border: 1px solid color-mix(in srgb, var(--ithx-white) 11%, transparent);
-  border-radius: 0.58rem;
-  background: color-mix(in srgb, var(--ithx-white) 4%, transparent);
+  gap: 2px;
+  padding: 3px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--lift);
 }
 
 .site-header .theme-toggle button {
-  min-height: 1.68rem;
-  padding: 0.25rem 0.38rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.7rem;
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: color-mix(in srgb, var(--color-on-surface) 78%, transparent);
+  color: var(--on-surface-muted);
   cursor: pointer;
-  font-size: 0.52rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: background-color 180ms ease, color 180ms ease;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
 .site-header .theme-toggle button:hover {
-  color: var(--color-foreground);
+  color: var(--on-surface);
 }
 
 .site-header .theme-toggle button.is-active {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  box-shadow: none;
+  background: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+}
+
+.site-header .theme-toggle button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .header-cta-btn {
@@ -696,24 +701,6 @@
 :root[data-theme='light'] .nav-dropdown-link:focus-visible,
 :root[data-theme='light'] .nav-dropdown-link.is-active {
   color: var(--color-on-surface);
-}
-
-:root[data-theme='light'] .site-header .theme-toggle {
-  border-color: color-mix(in srgb, var(--color-border) 72%, transparent);
-  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
-}
-
-:root[data-theme='light'] .site-header .theme-toggle button {
-  color: var(--color-on-surface-muted);
-}
-
-:root[data-theme='light'] .site-header .theme-toggle button:hover {
-  color: var(--color-on-surface);
-}
-
-:root[data-theme='light'] .site-header .theme-toggle button.is-active {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
 }
 
 :root[data-theme='light'] .header-cta-btn {

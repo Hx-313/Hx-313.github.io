@@ -13,6 +13,14 @@ export const HEADER_TEXT = Object.freeze({
   brand: Object.freeze({
     titleAvailable: 'Available for hire',
   }),
+  themeToggle: Object.freeze({
+    aria: 'Color theme',
+    options: Object.freeze([
+      Object.freeze({ value: 'system', label: 'System' }),
+      Object.freeze({ value: 'light', label: 'Light' }),
+      Object.freeze({ value: 'dark', label: 'Dark' }),
+    ]),
+  }),
   cta: Object.freeze({
     label: 'Start a project',
     mobileLabel: 'Start a project ↗',

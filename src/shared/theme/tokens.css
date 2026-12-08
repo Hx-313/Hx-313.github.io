@@ -1,27 +1,153 @@
+/*
+ * HX313 design tokens, v2 (see docs/design-system.md).
+ * Hierarchy: reference tokens → semantic roles → component tokens.
+ * Components use semantic roles or component tokens, never --ref-* or raw hex.
+ * The "Legacy aliases" block at the end keeps v1 sections rendering in the v2
+ * palette until Phase 6 rebuilds them; delete it once nothing reads it.
+ */
+
 :root {
-  color-scheme: light dark;
-  /* itHX Palette System 2.0.0 */
-  --ithx-primary-green: #0F352E;
-  --ithx-deep-surface: #092420;
-  --ithx-night-green: #08130A;
-  --ithx-paper-marble: #F3F4EE;
-  --ithx-action-cream: #F5EAD7;
-  --ithx-sage-mist: #93B2A8;
-  --ithx-edge-green: #205047;
-  --ithx-border-light: #D4DED7;
-  --ithx-border-dark: #1A2E28;
-  --ithx-canvas-muted: #4F6B63;
-  --ithx-on-surface: #FFFFFF;
-  --ithx-shadow-color: #000000;
-  --ithx-success-canvas: #147A5D;
-  --ithx-warning-canvas: #8C5800;
-  --ithx-danger-canvas: #BA1A1A;
-  --ithx-info-canvas: #0B4F6C;
-  --ithx-success-surface: #71DAAB;
-  --ithx-warning-surface: #FFB74D;
-  --ithx-danger-surface: #FF6B5F;
-  --ithx-info-surface: #82CFFF;
-  /* Third-party marks retain their recognizable brand colors. */
+  /* ── Reference: neutrals ─────────────────────────────── */
+  --ref-ink: #141414;
+  --ref-white: #FFFFFF;
+  --ref-paper: #F6F5F0;
+  --ref-paper-dim: #ECEAE2;
+  --ref-gray-300: #CBCBC6;
+  --ref-gray-400: #9D9D98;
+  --ref-gray-600: #6B6B66;
+  --ref-gray-700: #5E5E58;
+  --ref-line: #DCDAD0;
+  --ref-night: #0F0F1A;
+  --ref-night-raised: #181928;
+  --ref-night-high: #222337;
+  --ref-night-line: #2E2F45;
+  --ref-bone: #F4F3EE;
+  --ref-mist: #A9AABD;
+
+  /* ── Reference: accents ──────────────────────────────── */
+  /* Brand green (kept from v1, owner decision 2026-12-08). */
+  --ref-brand: #0F352E;
+  --ref-brand-hi: #2A6A5B;
+  --ref-brand-mid: #145045;
+  --ref-brand-lo: #08201B;
+  --ref-brand-tint: #DCEBE5;
+  --ref-brand-deep: #0A2620;
+  --ref-sage: #93B2A8;
+  /* Decker electric blue: secondary accent. */
+  --ref-blue: #1F3DFF;
+  --ref-green: #15803D;
+  --ref-green-light: #6FD39A;
+  --ref-red: #B42318;
+  --ref-red-light: #FF8A80;
+  --ref-amber: #8C5800;
+  --ref-amber-light: #FFB74D;
+
+  /* ── Reference: card pastels (ink text in both themes) ── */
+  --ref-lime: #D4F27A;
+  --ref-yellow: #F9D35C;
+  --ref-pink: #F7A6C8;
+  --ref-sky: #A9CCF7;
+  --ref-mint: #9FE3C1;
+
+  /* ── Semantic roles: light (default) ─────────────────── */
+  --surface: var(--ref-paper);
+  --surface-raised: var(--ref-white);
+  --surface-container: var(--ref-paper-dim);
+  --surface-inverse: var(--ref-ink);
+  --on-surface: var(--ref-ink);
+  --on-surface-muted: var(--ref-gray-700);
+  --on-surface-inverse: var(--ref-paper);
+  --outline: var(--ref-ink);
+  --outline-variant: var(--ref-line);
+  --primary: var(--ref-brand);
+  --on-primary: var(--ref-white);
+  --primary-container: var(--ref-brand-tint);
+  --on-primary-container: var(--ref-brand);
+  --secondary: var(--ref-blue);
+  --on-secondary: var(--ref-white);
+  --focus-ring: var(--ref-blue);
+  --success: var(--ref-green);
+  --danger: var(--ref-red);
+  --warning: var(--ref-amber);
+  --lift-color: var(--ref-ink);
+  --scrim: rgb(20 20 20 / 48%);
+
+  /* Pastel cards keep ink text in both themes. */
+  --pastel-lime: var(--ref-lime);
+  --pastel-yellow: var(--ref-yellow);
+  --pastel-pink: var(--ref-pink);
+  --pastel-sky: var(--ref-sky);
+  --pastel-mint: var(--ref-mint);
+  --on-pastel: var(--ref-ink);
+  --on-pastel-muted: #3A3A36;
+
+  /* ── Type ────────────────────────────────────────────── */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+  --text-label: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-display: clamp(2.75rem, 1.8rem + 4.6vw, 5.5rem);
+  --leading-tight: 1.05;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+
+  /* ── Shape ───────────────────────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --stroke: 2px;
+
+  /* ── Lift (Decker 3D) ────────────────────────────────── */
+  --lift: 0 4px 0 var(--lift-color);
+  --lift-hover: 0 6px 0 var(--lift-color);
+  --lift-pressed: 0 0 0 var(--lift-color);
+  --lift-travel: 4px;
+  --lift-card: 0 6px 0 var(--lift-color);
+
+  /* ── Glossy accent (Decker pill recipe, brand green) ── */
+  --glossy-bg: radial-gradient(130% 120% at 50% 0%, var(--ref-brand-hi), var(--ref-brand-mid) 70%);
+  --glossy-highlights:
+    inset 0 1px 1px rgb(255 255 255 / 28%),
+    inset 0 10px 14px -8px rgb(255 255 255 / 20%),
+    inset 0 -5px 10px -3px rgb(4 20 16 / 35%);
+  --glossy-shadow: var(--glossy-highlights), 0 3px 0 var(--ref-brand-lo), 0 10px 22px -8px rgb(15 53 46 / 40%);
+  --glossy-shadow-pressed: var(--glossy-highlights), 0 0 0 var(--ref-brand-lo), 0 4px 10px -6px rgb(15 53 46 / 30%);
+  --on-glossy: var(--ref-white);
+
+  /* ── Motion (expo-out, no bounce) ────────────────────── */
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Layering ────────────────────────────────────────── */
+  --z-background: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* ── Layout ──────────────────────────────────────────── */
+  --max-width: 1240px;
+
+  /* ── Brand marks (third-party logo colors, not theme roles) ── */
   --icon-brand-flutter: #54C5F8;
   --icon-brand-android: #3DDC84;
   --icon-brand-firebase-orange: #FF9100;
@@ -33,11 +159,6 @@
   --icon-brand-vercel: #000000;
   --icon-brand-hostinger: #673DE6;
   --icon-brand-github: #181717;
-  --social-brand-github: #181717;
-  --social-brand-linkedin: #0A66C2;
-  --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
-  --social-brand-whatsapp: #25D366;
-  --social-brand-foreground: #FFFFFF;
   --icon-brand-vscode: #007ACC;
   --icon-brand-postman: #FF6C37;
   --icon-brand-insomnia: #4000BF;
@@ -45,7 +166,98 @@
   --icon-brand-slack-blue: #36C5F0;
   --icon-brand-slack-green: #2EB67D;
   --icon-brand-slack-yellow: #ECB22E;
-  --ithx-dark-primary-green: var(--ithx-deep-surface);
+  --social-brand-github: #181717;
+  --social-brand-linkedin: #0A66C2;
+  --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
+  --social-brand-whatsapp: #25D366;
+  --social-brand-foreground: #FFFFFF;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='system'] { color-scheme: light dark; }
+
+/* ── Semantic roles: dark. Kept identical in both blocks below. ── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: var(--ref-night);
+  --surface-raised: var(--ref-night-raised);
+  --surface-container: var(--ref-night-high);
+  --surface-inverse: var(--ref-bone);
+  --on-surface: var(--ref-bone);
+  --on-surface-muted: var(--ref-mist);
+  --on-surface-inverse: var(--ref-night);
+  --outline: var(--ref-bone);
+  --outline-variant: var(--ref-night-line);
+    --primary: var(--ref-sage);
+    --on-primary: var(--ref-night);
+    --primary-container: var(--ref-brand-deep);
+    --on-primary-container: var(--ref-brand-tint);
+    --secondary: var(--ref-sage);
+    --on-secondary: var(--ref-night);
+    --focus-ring: var(--ref-sage);
+  --success: var(--ref-green-light);
+  --danger: var(--ref-red-light);
+  --warning: var(--ref-amber-light);
+  --lift-color: var(--ref-bone);
+  --scrim: rgb(5 5 10 / 64%);
+  --icon-brand-vercel: #FFFFFF;
+  --icon-brand-github: #F0F6FC;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --surface: var(--ref-night);
+    --surface-raised: var(--ref-night-raised);
+    --surface-container: var(--ref-night-high);
+    --surface-inverse: var(--ref-bone);
+    --on-surface: var(--ref-bone);
+    --on-surface-muted: var(--ref-mist);
+    --on-surface-inverse: var(--ref-night);
+    --outline: var(--ref-bone);
+    --outline-variant: var(--ref-night-line);
+    --primary: var(--ref-sage);
+    --on-primary: var(--ref-night);
+    --primary-container: var(--ref-brand-deep);
+    --on-primary-container: var(--ref-brand-tint);
+    --secondary: var(--ref-sage);
+    --on-secondary: var(--ref-night);
+    --focus-ring: var(--ref-sage);
+    --success: var(--ref-green-light);
+    --danger: var(--ref-red-light);
+    --warning: var(--ref-amber-light);
+    --lift-color: var(--ref-bone);
+    --scrim: rgb(5 5 10 / 64%);
+    --icon-brand-vercel: #FFFFFF;
+    --icon-brand-github: #F0F6FC;
+  }
+}
+
+/*
+ * ── Legacy aliases (v1 names → v2 roles). Remove in Phase 6. ──
+ * Raw --ithx-* palette names were used by v1 for "dark panel" contexts in both
+ * themes, so they map to fixed v2 values; --color-* names map to theme roles.
+ */
+:root {
+  --ithx-primary-green: var(--ref-ink);
+  --ithx-deep-surface: var(--ref-night-raised);
+  --ithx-night-green: var(--ref-night);
+  --ithx-paper-marble: var(--ref-paper);
+  --ithx-action-cream: var(--ref-lime);
+  --ithx-sage-mist: var(--ref-mist);
+  --ithx-edge-green: var(--ref-night-line);
+  --ithx-border-light: var(--ref-line);
+  --ithx-border-dark: var(--ref-night-line);
+  --ithx-canvas-muted: var(--ref-gray-600);
+  --ithx-on-surface: var(--ref-white);
+  --ithx-shadow-color: #000000;
+  --ithx-success-canvas: var(--ref-green);
+  --ithx-warning-canvas: var(--ref-amber);
+  --ithx-danger-canvas: var(--ref-red);
+  --ithx-info-canvas: var(--ref-blue);
+  --ithx-success-surface: var(--ref-green-light);
+  --ithx-warning-surface: var(--ref-amber-light);
+  --ithx-danger-surface: var(--ref-red-light);
+  --ithx-info-surface: var(--ref-sage);
   --ithx-emerald-accent: var(--ithx-edge-green);
   --ithx-mint-signal: var(--ithx-sage-mist);
   --ithx-warm-brass: var(--ithx-action-cream);
@@ -53,147 +265,33 @@
   --ithx-ink: var(--ithx-primary-green);
   --ithx-graphite: var(--ithx-canvas-muted);
   --ithx-mist: var(--ithx-sage-mist);
+  --ithx-text-secondary: var(--ithx-sage-mist);
   --ithx-line-light: var(--ithx-border-light);
   --ithx-line-dark: var(--ithx-border-dark);
-  --ithx-theme-border-dark: var(--ithx-edge-green);
-  --ithx-action-text-dark: var(--ithx-primary-green);
-  --ithx-danger: var(--ithx-danger-canvas);
-  --ithx-warning-light: var(--ithx-warning-canvas);
-  --ithx-warning-dark: var(--ithx-warning-surface);
-  --ithx-danger-light: var(--ithx-danger-canvas);
-  --ithx-danger-dark: var(--ithx-danger-surface);
-  --ithx-info-light: var(--ithx-info-canvas);
-  --ithx-info-dark: var(--ithx-info-surface);
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --color-forest: var(--ithx-primary-green);
-  --color-emerald: var(--ithx-edge-green);
-  --color-lime: var(--ithx-sage-mist);
-  --color-night: var(--ithx-night-green);
-  --max-width: 1240px;
-  --radius-sm: 0.45rem;
-  --radius-card: 0.75rem;
-  --radius-lg: 1.25rem;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --color-background: var(--ithx-paper-marble);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-primary-green);
-  --color-muted: var(--ithx-canvas-muted);
-  --color-muted-foreground: var(--ithx-canvas-muted);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-light);
-  --color-hairline: var(--ithx-border-light);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-primary-green);
-  --color-canvas-action-foreground: var(--ithx-action-cream);
-  --color-focus: var(--ithx-primary-green);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-paper-marble);
-  --color-stage-edge: var(--ithx-paper-marble);
-  --color-hero-text: var(--ithx-primary-green);
-  --color-glitch: var(--ithx-edge-green);
-  --color-glitch-highlight: var(--ithx-primary-green);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-primary-green);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-canvas);
-  --color-warning: var(--ithx-warning-canvas);
-  --color-danger: var(--ithx-danger-canvas);
-  --color-info: var(--ithx-info-canvas);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
-  --story-foreground: var(--color-foreground);
-  --story-muted: var(--color-muted-foreground);
-  --story-accent: var(--color-accent);
-  --story-border: var(--color-border);
-  --story-rail-muted: color-mix(in srgb, var(--color-muted-foreground) 72%, transparent);
-  --story-space: clamp(4rem, 11vw, 10rem);
-}
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --icon-brand-vercel: #FFFFFF;
-  --icon-brand-github: #F0F6FC;
-  --color-background: var(--ithx-night-green);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-paper-marble);
-  --color-muted: var(--ithx-sage-mist);
-  --color-muted-foreground: var(--ithx-sage-mist);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-dark);
-  --color-hairline: var(--ithx-border-dark);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-action-cream);
-  --color-canvas-action-foreground: var(--ithx-primary-green);
-  --color-focus: var(--ithx-action-cream);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-night-green);
-  --color-stage-edge: var(--ithx-primary-green);
-  --color-hero-text: var(--ithx-paper-marble);
-  --color-glitch: var(--ithx-action-cream);
-  --color-glitch-highlight: var(--ithx-deep-surface);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-paper-marble);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-surface);
-  --color-warning: var(--ithx-warning-surface);
-  --color-danger: var(--ithx-danger-surface);
-  --color-info: var(--ithx-info-surface);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
-}
-:root[data-theme='system'] { color-scheme: light dark; }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] {
-  --icon-brand-vercel: #FFFFFF;
-  --icon-brand-github: #F0F6FC;
-  --color-background: var(--ithx-night-green);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-paper-marble);
-  --color-muted: var(--ithx-sage-mist);
-  --color-muted-foreground: var(--ithx-sage-mist);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-dark);
-  --color-hairline: var(--ithx-border-dark);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-action-cream);
-  --color-canvas-action-foreground: var(--ithx-primary-green);
-  --color-focus: var(--ithx-action-cream);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-night-green);
-  --color-stage-edge: var(--ithx-primary-green);
-  --color-hero-text: var(--ithx-paper-marble);
-  --color-glitch: var(--ithx-action-cream);
-  --color-glitch-highlight: var(--ithx-deep-surface);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-paper-marble);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-surface);
-  --color-warning: var(--ithx-warning-surface);
-  --color-danger: var(--ithx-danger-surface);
-  --color-info: var(--ithx-info-surface);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
-  }
+
+  --color-background: var(--surface);
+  --color-surface: var(--surface-raised);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-strong: var(--surface-container);
+  --color-surface-border: var(--outline-variant);
+  --color-foreground: var(--on-surface);
+  --color-muted: var(--on-surface-muted);
+  --color-muted-foreground: var(--on-surface-muted);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-border: var(--outline-variant);
+  --color-hairline: var(--outline-variant);
+  --color-accent: var(--primary);
+  --color-accent-foreground: var(--on-primary);
+  --color-canvas-action: var(--surface-inverse);
+  --color-canvas-action-foreground: var(--on-surface-inverse);
+  --color-focus: var(--focus-ring);
+  --color-focus-on-surface: var(--focus-ring);
+  --color-hero-text: var(--on-surface);
+  --color-shadow: #000000;
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --radius-card: var(--radius-md);
+  --ease-out: var(--ease-out-expo);
+  --ease-spring: var(--ease-out-expo);
 }

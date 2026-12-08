@@ -8,7 +8,9 @@
   --color-muted-foreground: var(--ithx-mist);
   --color-border: var(--ithx-line-dark);
   --color-accent: var(--ithx-mint-signal);
-  --color-accent-foreground: var(--ithx-action-text-dark);
+  --color-accent-foreground: var(--ithx-night-green);
+  --surface-raised: var(--ithx-deep-surface);
+  --surface-container: var(--ithx-deep-surface);
   --color-hero-background: var(--ithx-night-green);
   --color-hero-text: var(--ithx-paper-marble);
   --color-ink: var(--ithx-paper-marble);
@@ -23,7 +25,7 @@
   overflow: clip;
   background:
     radial-gradient(ellipse at 50% 10%, color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 68%),
-    linear-gradient(145deg, #050807 0%, var(--color-background) 54%, #050807 100%);
+    linear-gradient(145deg, var(--surface-container) 0%, var(--color-background) 54%, var(--surface-container) 100%);
   color: var(--color-hero-text);
 }
 
@@ -107,7 +109,7 @@
 }
 
 .hero-title strong {
-  background: linear-gradient(90deg, #54d6a0 0%, var(--color-accent) 50%, #75ddd0 100%);
+  background: linear-gradient(90deg, var(--pastel-mint) 0%, var(--color-accent) 50%, var(--pastel-sky) 100%);
   color: transparent;
   font: inherit;
   font-weight: 800;
@@ -151,16 +153,19 @@
 }
 
 .hero-action--primary {
-  border-color: color-mix(in srgb, var(--color-accent) 88%, white);
-  background: color-mix(in srgb, var(--color-accent) 90%, white);
-  box-shadow: 0 0.8rem 2rem color-mix(in srgb, var(--color-accent) 17%, transparent);
-  color: var(--color-accent-foreground);
+  border-color: transparent;
+  background: var(--glossy-bg);
+  box-shadow: var(--glossy-shadow);
+  color: var(--on-glossy);
 }
 
 .hero-action--primary:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
   transform: translateY(-2px);
+}
+
+.hero-action--primary:active {
+  box-shadow: var(--glossy-shadow-pressed);
+  transform: translateY(3px);
 }
 
 .hero-action--secondary {
@@ -360,7 +365,7 @@
   padding: 0;
   border-top: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
-  background: color-mix(in srgb, #060a08 90%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }

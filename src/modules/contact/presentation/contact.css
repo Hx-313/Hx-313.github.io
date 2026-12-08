@@ -102,22 +102,6 @@
   background: var(--color-surface);
 }
 
-:root[data-theme='dark'] .contact-form-card,
-:root[data-theme='dark'] .channel-card,
-:root[data-theme='dark'] .direct-channel-pill,
-:root[data-theme='dark'] .social-tactical-badge {
-  border-color: var(--ithx-edge-green);
-  background: var(--ithx-primary-green);
-}
-
-:root[data-theme='light'] .contact-form-card,
-:root[data-theme='light'] .channel-card,
-:root[data-theme='light'] .direct-channel-pill,
-:root[data-theme='light'] .social-tactical-badge {
-  border-color: var(--ithx-edge-green);
-  background: var(--ithx-primary-green);
-}
-
 .contact-form-card,
 .channel-card,
 .direct-channel-pill,

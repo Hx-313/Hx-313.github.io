@@ -11,7 +11,7 @@ export default function NotFound() {
         <p style={{ fontSize: '1.25rem', marginBottom: '32px', color: 'var(--ithx-text-secondary)' }}>
           The page you are looking for doesn't exist or has been moved.
         </p>
-        <Link to="/" style={{ padding: '12px 24px', background: 'var(--ithx-interactive-blue)', color: '#fff', textDecoration: 'none', borderRadius: '4px', fontWeight: '500' }}>
+        <Link to="/" style={{ padding: '12px 24px', background: 'var(--primary)', color: 'var(--on-primary)', textDecoration: 'none', borderRadius: '4px', fontWeight: '500' }}>
           Return to home
         </Link>
       </div>

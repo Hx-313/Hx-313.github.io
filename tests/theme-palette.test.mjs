@@ -3,34 +3,96 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-test('portfolio theme tokens mirror itHX v2.0.0 canonical palette', () => {
-  const tokensCss = readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8');
+const tokensCss = readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8');
+
+// Collect declarations from the first block that matches a selector.
+function block(selector) {
+  const start = tokensCss.indexOf(`${selector} {`);
+  assert.notEqual(start, -1, `missing block ${selector}`);
+  const body = tokensCss.slice(start, tokensCss.indexOf('}', start));
+  return Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+}
+
+const root = block(':root');
+const dark = { ...root, ...block(":root[data-theme='dark']") };
+const light = root;
+
+function hex(vars, name) {
+  let value = vars[name];
+  for (let i = 0; value?.startsWith('var(') && i < 5; i += 1) value = vars[value.slice(4, -1).trim()];
+  assert.match(value ?? '', /^#[0-9A-Fa-f]{6}$/, `${name} must resolve to a hex color`);
+  return value;
+}
+
+function contrast(a, b) {
+  const lum = (h) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+
+test('v2 reference palette matches the approved direction', () => {
+  assert.match(tokensCss, /--ref-ink:\s*#141414;/);
+  assert.match(tokensCss, /--ref-paper:\s*#F6F5F0;/);
+  assert.match(tokensCss, /--ref-night:\s*#0F0F1A;/);
+  assert.match(tokensCss, /--ref-night-raised:\s*#181928;/);
+  assert.match(tokensCss, /--ref-blue:\s*#1F3DFF;/);
+  assert.match(tokensCss, /--ref-brand:\s*#0F352E;/, 'brand green stays the primary color');
+  assert.match(tokensCss, /--primary:\s*var\(--ref-brand\);/);
+  for (const [name, value] of Object.entries({ lime: 'D4F27A', yellow: 'F9D35C', pink: 'F7A6C8', sky: 'A9CCF7', mint: '9FE3C1' })) {
+    assert.match(tokensCss, new RegExp(`--ref-${name}:\\s*#${value};`));
+  }
+  assert.match(tokensCss, /--font-display:\s*"Bricolage Grotesque"/);
+  assert.match(tokensCss, /--font-body:\s*"Geist"/);
+  assert.match(tokensCss, /--font-mono:\s*"Geist Mono"/);
+  assert.match(tokensCss, /--font-hand:\s*"Caveat"/);
+  assert.match(tokensCss, /--lift:\s*0 4px 0 var\(--lift-color\);/);
+  assert.match(tokensCss, /--glossy-bg:\s*radial-gradient\(130% 120% at 50% 0%/);
+});
+
+test('dark roles are identical for explicit dark and system-dark', () => {
+  const media = tokensCss.slice(tokensCss.indexOf('@media (prefers-color-scheme: dark)'));
+  const systemDark = Object.fromEntries([...media.slice(0, media.indexOf('}')).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  assert.deepEqual(systemDark, block(":root[data-theme='dark']"), 'keep both dark blocks in sync');
+});
+
+test('every text/background role pair passes 4.5:1 in both themes', () => {
+  const pairs = [
+    ['--on-surface', '--surface'],
+    ['--on-surface', '--surface-raised'],
+    ['--on-surface', '--surface-container'],
+    ['--on-surface-muted', '--surface'],
+    ['--on-surface-muted', '--surface-raised'],
+    ['--on-surface-muted', '--surface-container'],
+    ['--on-surface-inverse', '--surface-inverse'],
+    ['--primary', '--surface'],
+    ['--primary', '--surface-raised'],
+    ['--on-primary', '--primary'],
+    ['--on-primary-container', '--primary-container'],
+    ['--on-secondary', '--secondary'],
+    ['--secondary', '--surface'],
+    ['--success', '--surface'],
+    ['--danger', '--surface'],
+    ['--warning', '--surface'],
+    ...['--pastel-lime', '--pastel-yellow', '--pastel-pink', '--pastel-sky', '--pastel-mint']
+      .flatMap((pastel) => [['--on-pastel', pastel], ['--on-pastel-muted', pastel]]),
+  ];
+  for (const [themeName, vars] of [['light', light], ['dark', dark]]) {
+    for (const [fg, bg] of pairs) {
+      const ratio = contrast(hex(vars, fg), hex(vars, bg));
+      assert.ok(ratio >= 4.5, `${themeName}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
+    }
+  }
+  assert.ok(contrast('#FFFFFF', hex(root, '--ref-brand-hi')) >= 4.5, 'white on the light end of the glossy pill');
+});
+
+test('theme-color meta stays in sync with the theme hook', () => {
   const useThemeJs = readFileSync(resolve('src/shared/theme/useTheme.js'), 'utf8');
   const indexHtml = readFileSync(resolve('index.html'), 'utf8');
-
-  // Core tokens parity (itHX Palette System 2.0.0)
-  assert.match(tokensCss, /--ithx-night-green:\s*#08130A;/);
-  assert.match(tokensCss, /--ithx-primary-green:\s*#0F352E;/);
-  assert.match(tokensCss, /--ithx-paper-marble:\s*#F3F4EE;/);
-  assert.match(tokensCss, /--ithx-deep-surface:\s*#092420;/);
-  assert.match(tokensCss, /--ithx-edge-green:\s*#205047;/);
-  assert.match(tokensCss, /--ithx-sage-mist:\s*#93B2A8;/);
-  assert.match(tokensCss, /--ithx-action-cream:\s*#F5EAD7;/);
-  assert.match(tokensCss, /--ithx-border-light:\s*#D4DED7;/);
-  assert.match(tokensCss, /--ithx-border-dark:\s*#1A2E28;/);
-  assert.match(tokensCss, /--ithx-canvas-muted:\s*#4F6B63;/);
-
-  // Status roles parity
-  assert.match(tokensCss, /--ithx-warning-canvas:\s*#8C5800;/);
-  assert.match(tokensCss, /--ithx-warning-surface:\s*#FFB74D;/);
-  assert.match(tokensCss, /--ithx-danger-canvas:\s*#BA1A1A;/);
-  assert.match(tokensCss, /--ithx-danger-surface:\s*#FF6B5F;/);
-  assert.match(tokensCss, /--ithx-info-canvas:\s*#0B4F6C;/);
-  assert.match(tokensCss, /--ithx-info-surface:\s*#82CFFF;/);
-
-  // useTheme & index.html meta theme-color parity
   assert.match(useThemeJs, /meta\[name="theme-color"\]/);
-  assert.match(indexHtml, /<meta name="theme-color"/);
-
-  // JSON mirror verification
+  assert.match(indexHtml, /<meta name="theme-color" content="#F6F5F0"/);
+  assert.match(indexHtml, /family=Bricolage\+Grotesque/);
 });

@@ -25,7 +25,7 @@
   --about-kpi-hover-border: var(--color-accent);
   --about-kpi-hover-shadow: 0 16px 36px color-mix(in srgb, var(--ithx-shadow-color) 35%, transparent);
 
-  --about-kpi-highlight-bg: var(--ithx-primary-green);
+  --about-kpi-highlight-bg: var(--color-surface);
   --about-kpi-highlight-border: var(--color-accent);
 
   --about-kpi-chip-bg: var(--color-background);
@@ -50,18 +50,18 @@
   --about-faint: var(--ithx-graphite);
 
   /* Solid Brand KPI Card Tokens (Zero Opacity) */
-  --about-kpi-bg: var(--ithx-primary-green);
+  --about-kpi-bg: var(--color-surface);
   --about-kpi-border: var(--color-surface-border);
   --about-kpi-shadow: 0 8px 24px color-mix(in srgb, var(--ithx-deep-surface) 6%, transparent);
   --about-kpi-hover-border: var(--ithx-emerald-accent);
   --about-kpi-hover-shadow: 0 16px 36px color-mix(in srgb, var(--ithx-deep-surface) 12%, transparent);
 
-  --about-kpi-highlight-bg: var(--ithx-primary-green);
+  --about-kpi-highlight-bg: var(--color-surface);
   --about-kpi-highlight-border: var(--ithx-emerald-accent);
 
   --about-kpi-chip-bg: var(--ithx-paper-marble);
   --about-kpi-chip-border: var(--ithx-emerald-accent);
-  --about-kpi-chip-text: var(--ithx-primary-green);
+  --about-kpi-chip-text: var(--color-foreground);
 
   --about-kpi-tag-text: var(--ithx-graphite);
   --about-kpi-lbl-text: var(--ithx-graphite);
@@ -77,13 +77,13 @@
   --about-faint: var(--ithx-mist);
 
   /* Solid Brand KPI Card Tokens (Zero Opacity) */
-  --about-kpi-bg: var(--ithx-primary-green);
+  --about-kpi-bg: var(--color-surface);
   --about-kpi-border: var(--color-surface-border);
   --about-kpi-shadow: 0 12px 32px color-mix(in srgb, var(--ithx-shadow-color) 45%, transparent);
   --about-kpi-hover-border: var(--ithx-mint-signal);
   --about-kpi-hover-shadow: 0 18px 42px color-mix(in srgb, var(--ithx-shadow-color) 65%, transparent);
 
-  --about-kpi-highlight-bg: var(--ithx-primary-green);
+  --about-kpi-highlight-bg: var(--color-surface);
   --about-kpi-highlight-border: var(--ithx-emerald-accent);
 
   --about-kpi-chip-bg: var(--ithx-night-green);
