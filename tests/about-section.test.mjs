@@ -29,7 +29,7 @@ test('AboutSection renders chapter, headline, pill sentence, copy, credit and st
 
   assert.match(jsx, /<section id="about" className="about" aria-labelledby="about-heading"/);
   assert.match(jsx, /<ChapterHeader index=\{ABOUT_TEXT\.chapter\.index\} label=\{ABOUT_TEXT\.chapter\.label\}/);
-  assert.match(jsx, /<Heading id="about-heading" className="about-headline">/, 'heading tag is configurable for /about');
+  assert.match(jsx, /<Heading id="about-heading" className="ui-chapter-title">/, 'heading tag is configurable for /about');
   assert.match(jsx, /ABOUT_TEXT\.headline\.lead/);
   assert.match(jsx, /ABOUT_TEXT\.spans\.map/);
   assert.match(jsx, /about-pill--\$\{part\.tone\}/);

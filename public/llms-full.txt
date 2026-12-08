@@ -89,6 +89,19 @@ Hafiz Ali Abdullah is the developer of WOS and the software that runs at onlineo
 
 ---
 
+### ReadMate — Mobile Office Suite
+**Category:** Productivity / Documents
+**Platform:** Android
+**Status:** Shipped
+
+A mobile office suite that reads PDF, Word, Excel, PowerPoint, EPUB (with text-to-speech) and plain-text formats, creates PDFs from images, scans and Word files, and edits XLSX (formulas, formatting, multiple sheets) and Word documents. Built on custom document rendering engines.
+
+**Stack:** Flutter, Android, Apache POI
+**Store:** https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
+**Portfolio:** https://solithx.com/projects/readmate
+
+---
+
 ### Dietify — Nutrition & Health Tracker
 **Category:** Health & Wellness
 **Platform:** Android, iOS

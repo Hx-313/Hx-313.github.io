@@ -55,6 +55,12 @@ Full-stack restaurant platform built by Hafiz Ali Abdullah for Webticians (webti
 - Developer: Hafiz Ali Abdullah — https://solithx.com
 - Detail: https://solithx.com/projects/wos
 
+### ReadMate — Mobile Office Suite
+Read PDF, Word, Excel, PowerPoint, EPUB and text files, create PDFs, and edit XLSX and Word documents on a phone, on custom document rendering engines.
+- Platform: Android
+- Store: https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
+- Detail: https://solithx.com/projects/readmate
+
 ### Dietify — Nutrition & Health Tracker
 Flutter nutrition companion for meals, hydration, movement, and daily health habits.
 - Platform: Android, iOS

@@ -20,6 +20,7 @@ export const routes = [
         path: 'projects/:slug',
         element: <ProjectDetailPage />,
         getStaticPaths: () => [
+          '/projects/readmate',
           '/projects/dietify',
           '/projects/wos',
           '/projects/speak-and-translate',

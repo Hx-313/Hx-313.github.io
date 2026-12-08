@@ -11,7 +11,7 @@ test('HomePage follows the approved post-hero portfolio sequence', () => {
   const markers = [
     '<Hero',
     '<AboutSection',
-    '<CommandCenter',
+    '<WorkSection',
     '<Services',
     '<SolutionsSection',
     '<CertificationsSection',

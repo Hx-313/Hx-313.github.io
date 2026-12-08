@@ -11,8 +11,8 @@ export default function AboutSection({ headingTag = 'h2' } = {}) {
       <div className="about-inner">
         <ChapterHeader index={ABOUT_TEXT.chapter.index} label={ABOUT_TEXT.chapter.label} />
 
-        <Heading id="about-heading" className="about-headline">
-          {ABOUT_TEXT.headline.lead} <span className="about-headline__soft">{ABOUT_TEXT.headline.soft}</span>
+        <Heading id="about-heading" className="ui-chapter-title">
+          {ABOUT_TEXT.headline.lead} <span className="ui-chapter-title__soft">{ABOUT_TEXT.headline.soft}</span>
         </Heading>
 
         <p className="about-spans">

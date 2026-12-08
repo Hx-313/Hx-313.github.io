@@ -42,21 +42,6 @@
 }
 
 
-.command-center-portal-section {
-  position: relative;
-  scroll-margin-top: 5rem;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 2.5rem 0 5rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
-  background: transparent;
-  transition: border-color 350ms ease;
-}
-
-:root[data-theme='light'] .command-center-portal-section {
-  background: transparent;
-  border-top-color: color-mix(in srgb, var(--color-border) 72%, transparent);
-}
 
 
 .theme-toggle {

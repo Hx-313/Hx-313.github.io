@@ -21,9 +21,10 @@ test('each primitive is mounted by a live component', () => {
   const uses = {
     Button: ['src/modules/home/presentation/hero/HeroContent.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx'],
     Pill: ['src/shared/theme/ThemeToggle.jsx'],
-    ChapterHeader: ['src/modules/home/presentation/command-center/ProjectsShowcase.jsx', 'src/modules/contact/presentation/ContactSection.jsx'],
+    ChapterHeader: ['src/modules/about/presentation/AboutSection.jsx', 'src/modules/home/presentation/work/WorkSection.jsx', 'src/modules/contact/presentation/ContactSection.jsx'],
+    Card: ['src/modules/home/presentation/work/WorkSection.jsx'],
     CopyEmail: ['src/modules/contact/presentation/ContactChannels.jsx'],
-    Tag: ['src/pages/projects/ProjectsPage.jsx'],
+    Tag: ['src/pages/projects/ProjectsPage.jsx', 'src/modules/home/presentation/work/WorkSection.jsx'],
   };
   for (const [name, files] of Object.entries(uses)) {
     for (const file of files) assert.match(read(file), new RegExp(`<${name}[\\s>]`), `${file} renders <${name}>`);
@@ -36,5 +37,5 @@ test('primitive copy comes from constants', () => {
   assert.match(copy, /UI_TEXT\.copyEmail\.copy\b/);
   assert.match(copy, /role="status"/, 'copy result is announced');
   assert.doesNotMatch(read('src/modules/contact/presentation/ContactChannels.jsx'), /'Copied ✓'|'Copy email address'/);
-  assert.doesNotMatch(read('src/modules/home/presentation/command-center/ProjectsShowcase.jsx'), /Selected work \/ 01|Built for the moment/);
+  assert.doesNotMatch(read('src/modules/home/presentation/work/WorkSection.jsx'), /Selected work|Built for the moment|View case study/);
 });

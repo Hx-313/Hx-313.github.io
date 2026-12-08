@@ -3,6 +3,23 @@ import { wosLinks } from '../core/constants.js';
 
 export const projects = [
   {
+    id: 'readmate',
+    name: 'ReadMate',
+    category: 'Mobile office suite',
+    type: 'Productivity · Mobile App',
+    status: 'shipped',
+    description: 'Read, create, and edit PDF, Word, Excel, PowerPoint, and EPUB files in one mobile office suite, built on custom document engines.',
+    image: assetPath('/assets/readmate/hero.webp'),
+    imageWidth: 1250,
+    imageHeight: 1000,
+    imageAlt: 'ReadMate mobile office suite shown on a phone with document tools open',
+    platforms: ['Flutter', 'Android'],
+    domains: ['mobile'],
+    cta: 'Explore ReadMate',
+    detailHref: '/projects/readmate',
+    tone: 'periwinkle',
+  },
+  {
     id: 'dietify',
     name: 'Dietify',
     category: 'Health & wellness',
@@ -17,6 +34,7 @@ export const projects = [
     domains: ['mobile'],
     cta: 'Explore Dietify',
     detailHref: '/projects/dietify',
+    tone: 'peach',
   },
   {
     id: 'speak',
@@ -33,6 +51,7 @@ export const projects = [
     domains: ['mobile', 'cloud'],
     cta: 'Explore Speak & Translate',
     detailHref: '/projects/speak-and-translate',
+    tone: 'sky',
   },
   {
     id: 'expenseflow',
@@ -49,6 +68,7 @@ export const projects = [
     domains: ['mobile', 'backend'],
     cta: 'Explore ExpenseFlow',
     detailHref: '/projects/expenseflow',
+    tone: 'aqua',
   },
   {
     id: 'wos',
@@ -68,6 +88,7 @@ export const projects = [
     domains: ['saas', 'backend', 'cloud'],
     cta: 'Explore the build',
     detailHref: '/projects/wos',
+    tone: 'coral',
     surfaces: [
       { label: 'Admin panel', image: assetPath('/assets/wos/epos-dark-mode-menu.webp'), href: wosLinks.adminPanel },
       { label: 'Order terminal', image: assetPath('/assets/wos/terminal-1.webp') },

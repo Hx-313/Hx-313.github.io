@@ -5,19 +5,17 @@ import AboutSection from '../../about/presentation/AboutSection.jsx';
 import SolutionsSection from './solutions/SolutionsSection.jsx';
 import HowIBuild from './how-i-build/HowIBuild.jsx';
 import Services from './services/Services.jsx';
-import CommandCenter from './command-center/CommandCenter.jsx';
+import WorkSection from './work/WorkSection.jsx';
 import CertificationsSection from './certifications/CertificationsSection.jsx';
 import SectionReveal from '../../../shared/motion/SectionReveal.jsx';
 import ContactSection from '../../contact/presentation/ContactSection.jsx';
 import WelcomeCenter from '../../welcome/presentation/WelcomeCenter.jsx';
 import SEO from '../../../shared/seo/SEO.jsx';
 import { profilePageSchema } from '../../../core/constants/seo/schemas.js';
-import { useCommandCenter } from '../../../hooks/useCommandCenter.js';
 import './home.css';
 
 export default function HomePage({ initialExperienceState = 'intro', targetSection = null }) {
   const [experienceState, setExperienceState] = useState(initialExperienceState);
-  const commandCenter = useCommandCenter();
   const startHandoff = useCallback(() => {
     setExperienceState((state) => (state === 'intro' ? 'handoff' : state));
   }, []);
@@ -81,7 +79,7 @@ export default function HomePage({ initialExperienceState = 'intro', targetSecti
         <SectionReveal id="projects" className="portfolio-flow-section">
           <span id="command-center" className="section-anchor-compat" aria-hidden="true" />
           <span id="systems" className="section-anchor-compat" aria-hidden="true" />
-          <CommandCenter controller={commandCenter} />
+          <WorkSection />
         </SectionReveal>
 
         <SectionReveal className="portfolio-flow-section">

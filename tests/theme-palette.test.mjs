@@ -77,7 +77,7 @@ test('every text/background role pair passes 4.5:1 in both themes', () => {
     ['--success', '--surface'],
     ['--danger', '--surface'],
     ['--warning', '--surface'],
-    ...['--pastel-lime', '--pastel-yellow', '--pastel-pink', '--pastel-sky', '--pastel-mint']
+    ...['--pastel-lime', '--pastel-yellow', '--pastel-pink', '--pastel-sky', '--pastel-mint', '--pastel-periwinkle', '--pastel-peach', '--pastel-aqua', '--pastel-coral']
       .flatMap((pastel) => [['--on-pastel', pastel], ['--on-pastel-muted', pastel]]),
   ];
   for (const [themeName, vars] of [['light', light], ['dark', dark]]) {

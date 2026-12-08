@@ -1,7 +1,7 @@
 /* Hero v2: themed stage, the mascot crew, a one-second statement, primary CTA first. Tokens only. */
 .hero {
   position: relative;
-  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem 0;
+  padding: clamp(var(--space-10), 6vw, var(--space-20)) var(--space-6) 0;
   color: var(--on-surface);
 }
 
@@ -13,7 +13,7 @@
   grid-template-areas:
     'aero dash'
     'content content';
-  gap: 2.75rem 1.5rem;
+  gap: var(--space-12) var(--space-6);
   align-items: center;
 }
 
@@ -29,7 +29,7 @@
 
 .hero-crew__button {
   display: block;
-  padding: 0.5rem;
+  padding: var(--space-2);
   border: 0;
   border-radius: var(--radius-lg);
   background: transparent;
@@ -53,10 +53,10 @@
 .hero-note {
   position: absolute;
   left: 50%;
-  bottom: -1.25rem;
+  bottom: calc(-1 * var(--space-5));
   display: flex;
   align-items: flex-end;
-  gap: 0.25rem;
+  gap: var(--space-1);
   transform: translateX(-50%) rotate(-5deg);
   font-family: var(--font-hand);
   font-size: 1.5rem;
@@ -78,13 +78,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-6);
   text-align: center;
 }
 
 .hero-kicker {
   margin: 0;
-  padding: 0.45rem 0.9rem;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-pill);
   background: var(--surface-container);
@@ -130,13 +130,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 /* ── Proof: facts and shipped apps ─────────────────── */
 .hero-proof {
   max-width: 1180px;
-  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+  margin: clamp(var(--space-10), 6vw, var(--space-16)) auto 0;
   border-top: 1px solid var(--outline-variant);
 }
 
@@ -150,8 +150,8 @@
 .hero-fact {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 1rem 1.5rem;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
   font-family: var(--font-mono);
 }
 
@@ -171,8 +171,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem 1.5rem;
-  padding: 1.75rem 1.5rem;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-6);
   border-bottom: 1px solid var(--outline-variant);
 }
 
@@ -190,7 +190,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .hero-apps__item img {
@@ -220,7 +220,7 @@
 
 /* ── Breakpoints ───────────────────────────────────── */
 @media (min-width: 768px) {
-  .hero-stage { gap: 3rem 1.5rem; }
+  .hero-stage { gap: var(--space-12) var(--space-6); }
   .hero-fact + .hero-fact { border-left: 1px solid var(--outline-variant); }
   .hero-crew__mascot { width: 180px; }
 }
@@ -229,12 +229,12 @@
   .hero-stage {
     grid-template-columns: 240px minmax(0, 1fr) 240px;
     grid-template-areas: 'aero content dash';
-    gap: 2rem;
+    gap: var(--space-8);
   }
   .hero-crew--aero { justify-self: center; }
   .hero-crew--dash { justify-self: center; }
   .hero-crew__mascot { width: 220px; }
-  .hero-note { bottom: -2rem; }
+  .hero-note { bottom: calc(-1 * var(--space-8)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
