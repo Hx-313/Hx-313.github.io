@@ -1,385 +1,213 @@
-.certifications-section {
-  padding: clamp(3.75rem, 6vw, 5.75rem) 0;
-  background: transparent;
-  color: var(--color-foreground);
+/* Certifications v2: chapter 05, one outlined list of rows that open the credential. Tokens only. */
+.record {
+  position: relative;
+  padding: 0 var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
+  color: var(--on-surface);
   scroll-margin-top: var(--header-offset, 4.5rem);
 }
 
-.certifications-container {
-  width: min(1180px, 88vw);
+.record-inner {
+  max-width: 1180px;
   margin: 0 auto;
+  padding-top: clamp(var(--space-16), 8vw, var(--space-24));
+  border-top: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-6), 3vw, var(--space-8));
 }
 
-.certifications-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.52fr);
-  align-items: end;
-  gap: 2rem 3rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
-}
-
-.certifications-kicker {
-  grid-column: 1 / -1;
+.record-inner > .ui-chapter {
   margin: 0;
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
 }
 
-.certifications-heading {
-  max-width: 14ch;
+.record-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.record-title {
+  flex: 1 1 480px;
+}
+
+.record-intro {
+  flex: 0 1 360px;
   margin: 0;
-  color: var(--color-hero-text);
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 4.7rem);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.06em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.certifications-intro {
-  max-width: 34ch;
-  margin: 0 0 0.2rem;
-  color: var(--color-muted-foreground);
-  font-size: 0.96rem;
-  line-height: 1.7;
+  color: var(--on-surface-muted);
+  font-size: var(--text-body);
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
-.certifications-archive {
-  display: block;
-}
-
-.certifications-subheading {
-  margin: 0 0 0.85rem;
-  color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.025em;
-}
-
-.certifications-subheading:not(:first-child) {
-  margin-top: 2.5rem;
-}
-
-.certification-rail {
-  min-width: 0;
-}
-
-.certification-rail__track {
-  display: flex;
-  min-width: 0;
-  gap: clamp(0.85rem, 2vw, 1.35rem);
-  overflow-x: auto;
-  padding: 0.35rem 0.15rem 0.45rem;
-  scroll-padding-inline: 0.15rem;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.certification-rail__track:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 5px;
-}
-
-.certification-rail__track::-webkit-scrollbar {
-  display: none;
-  height: 0;
-  width: 0;
-}
-
-.certification-card {
-  --color-foreground: var(--color-on-surface);
-  --color-muted-foreground: var(--color-on-surface-muted);
-  --color-border: var(--color-surface-border);
-  --cert-copy-muted: color-mix(in srgb, var(--color-on-surface) 84%, var(--color-surface));
-  --cert-paper: color-mix(in srgb, var(--ithx-paper-marble) 90%, var(--color-surface));
-  --cert-ink: var(--color-on-surface);
-  --cert-line: color-mix(in srgb, var(--ithx-warm-brass) 68%, transparent);
-  position: relative;
-  display: flex;
-  min-width: 0;
-  flex: 0 0 clamp(16.75rem, 29vw, 21rem);
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: 0 5px 20px color-mix(in srgb, var(--color-foreground) 8%, transparent);
-  scroll-snap-align: start;
-  transition: border-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), transform 280ms var(--ease-out);
-}
-
-:root[data-theme='dark'] .certification-card {
-  --cert-paper: color-mix(in srgb, var(--ithx-deep-surface) 88%, var(--ithx-paper-marble));
-  --cert-ink: var(--color-on-surface);
-  --cert-line: color-mix(in srgb, var(--ithx-warm-brass) 72%, var(--color-border));
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--ithx-shadow-color) 26%, transparent);
-}
-
-.certification-card:hover,
-.certification-card:focus-within,
-.certification-card[data-active='true'] {
-  border-color: color-mix(in srgb, var(--color-accent) 70%, var(--color-border));
-  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-foreground) 14%, transparent);
-  transform: translateY(-3px);
-}
-
-.certification-card__preview {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--cert-paper);
-}
-
-.certification-card__preview > img,
-.certification-card__fallback {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.certification-card__preview > img {
-  object-fit: cover;
-  transition: transform 500ms var(--ease-out);
-}
-
-.certification-card:hover .certification-card__preview > img,
-.certification-card[data-active='true'] .certification-card__preview > img {
-  transform: scale(1.025);
-}
-
-.certification-card__fallback-paper {
-  fill: var(--cert-paper);
-}
-
-.certification-card__fallback-border {
-  fill: none;
-  stroke: var(--cert-line);
-  stroke-width: 1.5;
-}
-
-.certification-card__fallback-border--inner {
-  stroke-width: 0.75;
-  opacity: 0.75;
-}
-
-.certification-card__fallback-line {
-  fill: none;
-  stroke: var(--cert-ink);
-  stroke-linecap: round;
-  stroke-width: 6;
-  opacity: 0.45;
-}
-
-.certification-card__fallback-line--soft {
-  stroke-width: 3;
-  opacity: 0.32;
-}
-
-.certification-card__fallback-seal {
-  fill: var(--color-accent);
-  opacity: 0.88;
-}
-
-.certification-card__fallback-seal--inner {
-  fill: none;
-  stroke: var(--cert-ink);
-  stroke-dasharray: 3 4;
-  stroke-width: 2;
-  opacity: 0.72;
-}
-
-.certification-card__fallback-check {
-  fill: none;
-  stroke: var(--cert-ink);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 5;
-}
-
-.certification-card__fallback-ribbon {
-  fill: var(--color-accent);
-  opacity: 0.78;
-}
-
-.certification-card__status {
-  position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--color-surface-border);
-  border-radius: 999px;
-  background: var(--color-surface-strong);
-  color: var(--color-on-surface);
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--color-shadow) 24%, transparent);
-}
-
-.certification-card__status > span {
-  color: var(--color-accent);
-  font-size: 0.8rem;
-}
-
-.certification-card__action {
-  position: absolute;
-  bottom: 0.85rem;
-  left: 0.85rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
-  border-radius: 999px;
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(0.4rem);
-  transition: opacity 220ms ease, transform 220ms var(--ease-out);
-}
-
-.certification-card:hover .certification-card__action,
-.certification-card:focus-within .certification-card__action,
-.certification-card[data-active='true'] .certification-card__action {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-
-.certification-card__action:hover {
-  filter: brightness(1.08);
-}
-
-.certification-card__body {
-  display: flex;
-  min-height: 10.7rem;
-  flex-direction: column;
-  padding: 1rem 1rem 1.1rem;
-}
-
-.certification-card__title {
+/* ── List ──────────────────────────────────────────── */
+.record-list {
   margin: 0;
-  color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.03rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.certification-card__issuer-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
-}
-
-.certification-card__issuer-mark {
-  display: inline-flex;
-  width: 1.6rem;
-  height: 1.6rem;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  font-family: var(--font-display);
-  font-size: 0.57rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.03em;
-}
-
-.certification-card__issuer {
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
   overflow: hidden;
-  color: var(--cert-copy-muted);
-  font-size: 0.79rem;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.certification-card__meta {
-  display: flex;
+.record-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'mark title'
+    'mark kind'
+    'mark issuer'
+    'mark date'
+    'mark action';
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
   align-items: center;
-  gap: 0.48rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--color-hairline);
-  color: var(--cert-copy-muted);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--outline-variant);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.record-row:last-child {
+  border-bottom: 0;
+}
+
+.record-row__mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-sm);
+  background: var(--mark-bg);
+  color: var(--on-pastel);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  line-height: 1.45;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
 }
 
-.certification-card__meta > span:first-child,
-.certification-card__meta > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.record-row__mark--lime { --mark-bg: var(--pastel-lime); }
+.record-row__mark--yellow { --mark-bg: var(--pastel-yellow); }
+.record-row__mark--pink { --mark-bg: var(--pastel-pink); }
+.record-row__mark--sky { --mark-bg: var(--pastel-sky); }
+.record-row__mark--mint { --mark-bg: var(--pastel-mint); }
+.record-row__mark--peach { --mark-bg: var(--pastel-peach); }
+.record-row__mark--periwinkle { --mark-bg: var(--pastel-periwinkle); }
+
+.record-row__title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
 }
 
-.certification-card__meta-separator {
-  color: var(--color-accent);
-  flex: 0 0 auto;
+/* The title link is the row's target and its accessible name. */
+.record-row__link {
+  color: inherit;
+  text-decoration: none;
 }
 
-@media (max-width: 800px) {
-  .certifications-header {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
+.record-row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.record-row__link:focus-visible {
+  outline: none;
+}
+
+.record-row:has(.record-row__link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.record-row__kind,
+.record-row__issuer,
+.record-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--on-surface-muted);
+}
+
+.record-row__kind { grid-area: kind; }
+.record-row__issuer { grid-area: issuer; }
+.record-row__date { grid-area: date; }
+
+.record-row__action {
+  grid-area: action;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-6);
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+}
+
+.record-row__arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .record-row:hover {
+    background: var(--surface-container);
   }
 
-  .certifications-intro {
-    max-width: 45ch;
+  .record-row:hover .record-row__arrow {
+    transform: translate(2px, -2px);
   }
 }
 
-@media (max-width: 520px) {
-  .certifications-section {
-    padding-block: 3.5rem 4.25rem;
+/* ── Breakpoints and motion ────────────────────────── */
+@media (min-width: 900px) {
+  /* One shared column track for every row, so issuers, dates and actions line up down the list. */
+  .record-list {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+    column-gap: var(--space-5);
+    padding: 0 var(--space-6);
   }
 
-  .certifications-container {
-    width: min(100% - 2.5rem, 32rem);
+  .record-row {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas:
+      'mark title issuer date action'
+      'mark kind issuer date action';
+    column-gap: inherit;
+    row-gap: 0;
+    padding: var(--space-4) 0;
   }
 
-  .certifications-heading {
-    font-size: clamp(2rem, 12vw, 3.25rem);
+  .record-row:has(.record-row__link:focus-visible) {
+    outline-offset: 0;
   }
 
-  .certification-card {
-    flex-basis: min(78vw, 20rem);
+  .record-row__date {
+    text-align: right;
+  }
+
+  .record-row__action {
+    margin-top: 0;
+    justify-self: end;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .certification-card,
-  .certification-card__preview > img,
-  .certification-card__action {
+  .record-row,
+  .record-row__arrow {
     transition: none;
-    transform: none !important;
   }
 
-  .certification-rail__track {
-    scroll-behavior: auto;
+  .record-row:hover .record-row__arrow {
+    transform: none;
   }
 }

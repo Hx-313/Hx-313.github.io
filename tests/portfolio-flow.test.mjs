@@ -33,9 +33,8 @@ test('portfolio sections are honest, accessible, and motion-addressable', () => 
   assert.match(certifications, /aria-labelledby=/, 'certifications must have an accessible heading relationship');
   assert.match(certifications, /data-section=/, 'certifications must expose a navigation section hook');
   assert.match(certifications, /CERTIFICATION_RECORDS/);
-  assert.match(certifications, /<CertificationRail/);
-  assert.match(certifications, /Professional certifications/);
-  assert.match(certifications, /Personal excellence/);
+  assert.match(certifications, /CERTIFICATIONS_TEXT\.kinds\[record\.category\]/, 'achievements are woven into the one list, labelled by kind');
+  assert.doesNotMatch(certifications, /Professional certifications|Personal excellence/, 'no separate achievements block');
   assert.doesNotMatch(certifications, /placeholder|coming soon/i, 'certifications should render real archive content');
   assert.match(certifications, /data-motion=/, 'certifications must declare its subject motion');
 
