@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { HOW_I_BUILD_TEXT } from '../src/core/constants/how-i-build/howIBuildText.js';
+
+const dir = 'src/modules/home/presentation/how-i-build';
+const read = (p) => readFileSync(resolve(p), 'utf8');
+
+test('HOW_I_BUILD_TEXT lists fifteen tools with a kind and a brand mark each', () => {
+  assert.equal(HOW_I_BUILD_TEXT.chapter.index, '06');
+  assert.equal(HOW_I_BUILD_TEXT.tools.length, 15);
+  assert.equal(new Set(HOW_I_BUILD_TEXT.tools.map((t) => t.id)).size, 15);
+  for (const tool of HOW_I_BUILD_TEXT.tools) {
+    assert.ok(tool.name && tool.kind && tool.icon, `${tool.id} is complete`);
+    assert.ok(Object.isFrozen(tool));
+  }
+  assert.ok(HOW_I_BUILD_TEXT.headline && HOW_I_BUILD_TEXT.paragraph && HOW_I_BUILD_TEXT.note);
+});
+
+test('HowIBuild renders copy and a static outlined tool grid from constants', () => {
+  const jsx = read(`${dir}/HowIBuild.jsx`);
+
+  assert.match(jsx, /<section id="how-i-build" className="build" aria-labelledby="how-i-build-heading" data-section="how-i-build">/);
+  assert.match(jsx, /<ChapterHeader index=\{HOW_I_BUILD_TEXT\.chapter\.index\}/);
+  assert.match(jsx, /<h2 id="how-i-build-heading" className="build-title">\{HOW_I_BUILD_TEXT\.headline\}<\/h2>/);
+  assert.match(jsx, /<p className="build-note">\{HOW_I_BUILD_TEXT\.note\}<\/p>/);
+  assert.match(jsx, /<ul className="build-grid" aria-label=\{HOW_I_BUILD_TEXT\.aria\.toolGrid\}>/);
+  assert.match(jsx, /<Card key=\{tool\.id\} as="li" variant="outlined" className="build-tool"/);
+  assert.match(jsx, /<ToolIcon name=\{tool\.icon\} \/>/);
+  assert.ok(!/useState|useEffect|IntersectionObserver|<button|aria-pressed|sparkle/.test(jsx), 'static tiles, no reveal state');
+  assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy');
+});
+
+test('ToolIcons maps every tool to a real brand mark', () => {
+  const icons = read(`${dir}/ToolIcons.jsx`);
+
+  assert.match(icons, /from 'react-icons\/si'/);
+  assert.match(icons, /function FirebaseLogo/);
+  assert.match(icons, /function SlackLogo/);
+  assert.match(icons, /function PostmanInsomniaLogo/);
+  for (const tool of HOW_I_BUILD_TEXT.tools) {
+    const token = tool.icon.includes('-') ? `['"]${tool.icon}['"]\\s*:` : `\\b${tool.icon}:`;
+    assert.match(icons, new RegExp(token), `${tool.icon} has a brand icon mapping`);
+  }
+});
+
+test('how-i-build.css is tokens and the spacing scale, with theme-safe monochrome marks', () => {
+  const css = read(`${dir}/how-i-build.css`);
+
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no hex colors');
+  assert.ok(!/var\(--(ref|color|ithx)-/.test(css), 'roles only');
+  assert.ok(!/\b\d*\.?\d+rem\b/.test(css.replace(/font-size:[^;]+;/g, '').replace(/scroll-margin-top:[^;]+;/g, '')), 'spacing from the --space scale');
+  assert.match(css, /\.build-grid\s*\{[\s\S]*?repeat\(auto-fill, minmax\(min\(200px, 100%\), 1fr\)\)/);
+  assert.match(css, /\.build-note\s*\{[\s\S]*?font-family: var\(--font-hand\)/);
+  assert.match(css, /\.tool-icon--vercel,\s*\.tool-icon--github,\s*\.tool-icon--github-actions\s*\{\s*color: var\(--on-surface\)/, 'black marks follow the theme');
+  assert.match(css, /\.tool-sub-icon--postman\s*\{/);
+  assert.match(css, /\.tool-sub-icon--insomnia\s*\{/);
+  assert.ok(!/@keyframes|box-shadow/.test(css), 'no local motion or shadows; the Card carries the outline');
+});

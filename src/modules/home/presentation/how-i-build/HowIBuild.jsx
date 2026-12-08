@@ -1,163 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
-import { howIBuildData } from './howIBuildData.js';
+import { HOW_I_BUILD_TEXT } from '../../../../core/constants/how-i-build/howIBuildText.js';
+import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
+import Card from '../../../../shared/ui/Card.jsx';
 import ToolIcon from './ToolIcons.jsx';
 import './how-i-build.css';
 
-function ScopeTag({ tag }) {
-  const [isActive, setIsActive] = useState(false);
-  const [sparkleKey, setSparkleKey] = useState(0);
-
-  const handleClick = () => {
-    setIsActive((current) => !current);
-    setSparkleKey((current) => current + 1);
-  };
-
-  return (
-    <button
-      type="button"
-      className={`how-i-build-tag ${isActive ? 'is-active' : ''}`}
-      aria-pressed={isActive}
-      onClick={handleClick}
-    >
-      <span>{tag}</span>
-      <span key={sparkleKey} className="how-i-build-sparkles" aria-hidden="true">
-        <span className="how-i-build-sparkle how-i-build-sparkle--one">✦</span>
-        <span className="how-i-build-sparkle how-i-build-sparkle--two">✧</span>
-        <span className="how-i-build-sparkle how-i-build-sparkle--three">✦</span>
-        <span className="how-i-build-sparkle how-i-build-sparkle--four">·</span>
-      </span>
-    </button>
-  );
-}
-
-function ToolTile({ tool, isActive, onToggle }) {
-  const serviceId = `how-i-build-service-${tool.id}`;
-
-  return (
-    <div
-      className={`how-i-build-tile ${isActive ? 'is-active' : ''}`}
-      data-icon={tool.icon}
-      role="listitem"
-    >
-      <button
-        type="button"
-        className="how-i-build-tile-button"
-        aria-expanded={isActive}
-        aria-controls={serviceId}
-        onClick={() => onToggle(tool.id)}
-      >
-        <span className="tile-icon-wrap" aria-hidden="true">
-          <ToolIcon name={tool.icon} />
-        </span>
-        <span className="tile-kind">{tool.kind}</span>
-        <span className="tile-content">
-          <span className="tile-name">{tool.name}</span>
-          <span className="tile-description">{tool.description}</span>
-          <span
-            id={serviceId}
-            className="tile-service"
-            aria-hidden={!isActive}
-          >
-            <span className="tile-service-label">{howIBuildData.appliedToLabel}</span>
-            <span className="tile-service-value">{tool.service}</span>
-          </span>
-        </span>
-        <span className="tile-reveal-indicator" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
-
+// Chapter 06: the copy on the left, the tool grid on the right. Static tiles, no reveal state.
 export default function HowIBuild() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [activeToolId, setActiveToolId] = useState(null);
-
-  const handleToolToggle = (toolId) => {
-    setActiveToolId((current) => (current === toolId ? null : toolId));
-  };
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.15,
-      }
-    );
-
-    observer.observe(el);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      id="how-i-build"
-      ref={sectionRef}
-      className={`how-i-build-section ${isVisible ? 'is-visible' : ''}`}
-      aria-labelledby="how-i-build-heading"
-      data-section="how-i-build"
-    >
-      <div className="how-i-build-container">
-        <div className="how-i-build-layout">
-          {/* Left column: narrative copy and scope tags */}
-          <div className="how-i-build-narrative">
-            <h2 id="how-i-build-heading" className="how-i-build-label section-heading">
-              {howIBuildData.label}
-            </h2>
-
-            <div className="how-i-build-copy">
-              {howIBuildData.paragraphs.map((paragraph, index) => (
-                <p key={index} className="how-i-build-paragraph">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <div
-              className="how-i-build-tags"
-              role="list"
-              aria-label={howIBuildData.aria.competencies}
-            >
-              {howIBuildData.tags.map((tag) => (
-                <span key={tag} role="listitem">
-                  <ScopeTag tag={tag} />
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right column: benchmark-style 3×4 tool grid */}
-          <div
-            className="how-i-build-grid"
-            role="list"
-            aria-label={howIBuildData.aria.toolGrid}
-          >
-            {howIBuildData.tools.map((tool) => (
-              <ToolTile
-                key={tool.id}
-                tool={tool}
-                isActive={activeToolId === tool.id}
-                onToggle={handleToolToggle}
-              />
-            ))}
-          </div>
+    <section id="how-i-build" className="build" aria-labelledby="how-i-build-heading" data-section="how-i-build">
+      <div className="build-inner">
+        <div className="build-copy">
+          <ChapterHeader index={HOW_I_BUILD_TEXT.chapter.index} label={HOW_I_BUILD_TEXT.chapter.label} />
+          <h2 id="how-i-build-heading" className="build-title">{HOW_I_BUILD_TEXT.headline}</h2>
+          <p className="build-text">{HOW_I_BUILD_TEXT.paragraph}</p>
+          <p className="build-note">{HOW_I_BUILD_TEXT.note}</p>
         </div>
+
+        <ul className="build-grid" aria-label={HOW_I_BUILD_TEXT.aria.toolGrid}>
+          {HOW_I_BUILD_TEXT.tools.map((tool) => (
+            <Card key={tool.id} as="li" variant="outlined" className="build-tool" data-icon={tool.icon}>
+              <span className="build-tool__icon" aria-hidden="true">
+                <ToolIcon name={tool.icon} />
+              </span>
+              <span className="build-tool__name">{tool.name}</span>
+              <span className="build-tool__kind">{tool.kind}</span>
+            </Card>
+          ))}
+        </ul>
       </div>
     </section>
   );

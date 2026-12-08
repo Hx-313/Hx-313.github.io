@@ -70,34 +70,52 @@ test('buildMailtoUrl constructs prefilled inquiry email', () => {
   assert.ok(url.includes('Grace%20Hopper') || url.includes('Grace+Hopper'), 'Body contains client name');
 });
 
-test('ContactSection, ContactChannels, and ContactForm implement accessible funnel structure', () => {
+test('ContactSection, ContactChannels and ContactForm render the v2 funnel from constants', () => {
   const sectionJsx = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactSection.jsx'), 'utf8');
   const channelsJsx = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactChannels.jsx'), 'utf8');
   const formJsx = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactForm.jsx'), 'utf8');
   const contactCss = fs.readFileSync(path.resolve('src/modules/contact/presentation/contact.css'), 'utf8');
 
-  // Landmark and anchor ID
-  assert.ok(sectionJsx.includes('id="contact"'), 'ContactSection has id="contact" for navigation');
-  assert.ok(sectionJsx.includes('ContactChannels'), 'ContactSection embeds ContactChannels');
-  assert.ok(sectionJsx.includes('ContactForm'), 'ContactSection embeds ContactForm');
+  // Section: chapter, pill headline, form then routes
+  assert.match(sectionJsx, /<section id="contact" className=\{`contact \$\{className\}`\.trim\(\)\} aria-labelledby="contact-heading" data-section="contact">/);
+  assert.match(sectionJsx, /<ChapterHeader index=\{kickerIndex\} label=\{kickerLabel\} \/>/);
+  assert.match(sectionJsx, /<span className="contact-title__pill">\{titleAccent\}<\/span>/);
+  assert.match(sectionJsx, /<ContactForm \/>\s*<ContactChannels \/>/);
 
-  // Channels column
-  assert.ok(channelsJsx.includes('meeting.link'), 'ContactChannels embeds meeting schedule link');
-  assert.ok(channelsJsx.includes('whatsapp.link'), 'ContactChannels embeds whatsapp link');
-  assert.ok(channelsJsx.includes('email.address'), 'ContactChannels renders email address');
-  assert.ok(channelsJsx.includes('TELEMETRY_DATA.timezone'), 'ContactChannels renders timezone telemetry');
+  // Routes column
+  assert.match(channelsJsx, /<Card variant="filled" tone="lime" interactive className="contact-fast">/, 'the fast-track call is the one card');
+  assert.match(channelsJsx, /href=\{meeting\.link\}/);
+  assert.match(channelsJsx, /href=\{whatsapp\.link\}/);
+  assert.match(channelsJsx, /href=\{phone\.link\}/);
+  assert.match(channelsJsx, /\{email\.address\}/);
+  assert.match(channelsJsx, /<CopyEmail address=\{email\.address\}/);
+  assert.match(channelsJsx, /socials\.map/);
+  assert.match(channelsJsx, /TELEMETRY_DATA\.responseTime/);
+  assert.match(channelsJsx, /TELEMETRY_DATA\.timezone/);
+  assert.ok(!/status-beacon|telemetry-grid|<svg/.test(channelsJsx), 'no telemetry console, no inline icons');
 
-  // Form column accessibility
-  assert.ok(formJsx.includes('htmlFor="contact-name"'), 'Form binds label to name input');
-  assert.ok(formJsx.includes('htmlFor="contact-email"'), 'Form binds label to email input');
-  assert.ok(formJsx.includes('htmlFor="contact-message"'), 'Form binds label to message input');
-  assert.ok(formJsx.includes('type="submit"'), 'Form has explicit type="submit" button');
-  assert.ok(formJsx.includes('PROJECT_CATEGORIES'), 'Form renders project categories chips');
+  // Form accessibility
+  assert.match(formJsx, /htmlFor="contact-name"/);
+  assert.match(formJsx, /htmlFor="contact-email"/);
+  assert.match(formJsx, /htmlFor="contact-message"/);
+  assert.match(formJsx, /aria-invalid=\{Boolean\(errors\.email\)\}/);
+  assert.match(formJsx, /role="alert"/);
+  assert.match(formJsx, /<Button variant="ink" type="submit"/);
+  assert.match(formJsx, /PROJECT_CATEGORIES\.map/);
+  assert.match(formJsx, /aria-pressed=\{isSelected\}/, 'categories are filter chips');
+  assert.match(formJsx, /role="status" aria-live="polite"/);
 
-  // CSS rules
-  assert.ok(contactCss.includes('.contact-section'), 'CSS defines .contact-section');
-  assert.ok(contactCss.includes('.contact-grid'), 'CSS defines .contact-grid');
-  assert.ok(contactCss.includes(':focus-visible'), 'CSS defines visible focus rings');
-  assert.ok(contactCss.includes(":root[data-theme='light']"), 'CSS defines light theme styling');
-  assert.ok(contactCss.includes('prefers-reduced-motion'), 'CSS supports reduced motion');
+  // CSS: tokens, spacing scale, states
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(contactCss), 'no hex colors');
+  assert.ok(!/var\(--(ref|color|ithx)-/.test(contactCss), 'roles only');
+  assert.ok(!/\b\d*\.?\d+rem\b/.test(contactCss.replace(/font-size:[^;]+;/g, '').replace(/scroll-margin-top:[^;]+;/g, '')), 'spacing from the --space scale');
+  assert.match(contactCss, /\.contact-form\s*\{[\s\S]*?border: var\(--stroke\) solid var\(--outline\)/);
+  assert.match(contactCss, /\.contact-field__input\s*\{[\s\S]*?min-height: 48px/);
+  assert.match(contactCss, /\.contact-field__input:focus-visible\s*\{[\s\S]*?var\(--focus-ring\)/);
+  assert.match(contactCss, /\.contact-field\.has-error \.contact-field__input\s*\{[\s\S]*?var\(--danger\)/);
+  assert.match(contactCss, /\.contact-chip\s*\{[\s\S]*?min-height: 44px/);
+  assert.match(contactCss, /\.contact-chip\[aria-pressed='true'\]/);
+  assert.match(contactCss, /\.contact-title__pill\s*\{[\s\S]*?var\(--pastel-pink\)/);
+  assert.match(contactCss, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.ok(!/data-theme|@keyframes/.test(contactCss), 'no per-theme overrides, no keyframes');
 });

@@ -4,6 +4,7 @@ import { CONTACT_TEXT } from '../../../core/constants/contact/contactText.js';
 import ChapterHeader from '../../../shared/ui/ChapterHeader.jsx';
 import './contact.css';
 
+// Chapter 07: one centred headline, the form on the left, the direct routes on the right.
 export default function ContactSection({
   kickerIndex = CONTACT_TEXT.kicker.index,
   kickerLabel = CONTACT_TEXT.kicker.label,
@@ -16,17 +17,17 @@ export default function ContactSection({
   const Title = titleTag;
 
   return (
-    <section id="contact" className={`contact-section ${className}`.trim()} aria-label={CONTACT_TEXT.aria.section} data-section="contact">
-      <div className="contact-container">
-        <header className="contact-header">
-          <ChapterHeader className="contact-kicker" index={kickerIndex} label={kickerLabel} />
-          <Title className="contact-title">
-            {titlePrefix}<strong className="title-accent">{titleAccent}</strong>
+    <section id="contact" className={`contact ${className}`.trim()} aria-labelledby="contact-heading" data-section="contact">
+      <div className="contact-inner">
+        <ChapterHeader index={kickerIndex} label={kickerLabel} />
+
+        <div className="contact-header">
+          <Title id="contact-heading" className="ui-chapter-title contact-title">
+            {titlePrefix}
+            <span className="contact-title__pill">{titleAccent}</span>
           </Title>
-          <p className="contact-lead">
-            {lead}
-          </p>
-        </header>
+          <p className="contact-lead">{lead}</p>
+        </div>
 
         <div className="contact-grid">
           <ContactForm />
