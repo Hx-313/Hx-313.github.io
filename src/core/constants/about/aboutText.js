@@ -1,26 +1,36 @@
 export const ABOUT_TEXT = Object.freeze({
-  label: 'About me',
-
-  // Category term lives HERE, in the H2
-  roleHeading: 'Hafiz Ali Abdullah — Mobile Application Developer | Flutter (Android & iOS) | Node.js Backend',
+  chapter: Object.freeze({ index: '01', label: 'About me' }),
 
   headline: Object.freeze({
-    line1: 'Mobile first,',
-    line2: 'systems included,',
-    line3Soft: 'built to last.',
+    lead: 'Mobile first, systems included,',
+    soft: 'built to last.',
     combined: 'Mobile first, systems included, built to last.',
   }),
 
-  paragraphs: Object.freeze([
-    "I'm a mobile application developer specializing in Flutter, with Android native (Java) and iOS development via Flutter. I build mobile applications and connect them to the Node.js services, APIs, and operational tools they need to work in production.",
-    'My work spans customer-facing apps, internal workflows, dashboards, and connected systems — always shaped around the way people actually use them.',
-    'is a restaurant ordering and POS system I built for Webticians.',
-    'Based in Rawalpindi, Pakistan. Available for freelance projects and full-time roles, working remotely with teams worldwide.',
+  // The pill sentence. Parts render in order; a `tone` turns the part into a pastel pill, and
+  // `after` is the punctuation that stays glued to that pill.
+  spans: Object.freeze([
+    Object.freeze({ text: 'My work spans ' }),
+    Object.freeze({ text: 'customer-facing apps', tone: 'sky', after: ',' }),
+    Object.freeze({ text: ' ' }),
+    Object.freeze({ text: 'internal workflows', tone: 'yellow', after: ',' }),
+    Object.freeze({ text: ' ' }),
+    Object.freeze({ text: 'dashboards', tone: 'pink', after: ', and' }),
+    Object.freeze({ text: ' ' }),
+    Object.freeze({ text: 'connected systems', tone: 'lime', after: ' —' }),
+    Object.freeze({ text: ' always shaped around the way people actually use them.' }),
   ]),
 
-  featuredProduct: 'OnlineOrder.pk / WOS',
-  signalClosing: 'The work connected mobile, backend, and operations.',
-  featuredBadge: 'FEATURED',
+  paragraphs: Object.freeze([
+    "I'm a mobile application developer specializing in Flutter, with Android native (Java) and iOS development via Flutter. I build mobile applications and connect them to the Node.js services, APIs, and operational tools they need to work in production.",
+  ]),
+
+  featured: Object.freeze({
+    product: 'OnlineOrder.pk / WOS',
+    text: 'is a restaurant ordering and POS system I built for Webticians.',
+    closing: 'The work connected mobile, backend, and operations.',
+    href: '/projects/wos',
+  }),
 
   credit: Object.freeze({
     name: 'Hafiz Ali Abdullah',
@@ -28,36 +38,12 @@ export const ABOUT_TEXT = Object.freeze({
   }),
 
   aria: Object.freeze({
-    keyMetrics: 'Key engineering metrics',
+    stats: 'Key numbers',
   }),
 
   stats: Object.freeze([
-    Object.freeze({
-      id: 'apps',
-      targetNumber: 15,
-      suffix: '+',
-      label: 'APPS SHIPPED',
-      highlight: false,
-      tag: '01 · SHIPPED',
-      description: '15+ production mobile & web systems delivered',
-    }),
-    Object.freeze({
-      id: 'downloads',
-      targetNumber: 100,
-      suffix: 'k+',
-      label: 'DOWNLOADS',
-      highlight: false,
-      tag: '02 · REACH',
-      description: '100k+ global user downloads',
-    }),
-    Object.freeze({
-      id: 'systems',
-      targetNumber: 1,
-      suffix: '',
-      label: 'CONNECTED SYSTEM BUILT',
-      highlight: true,
-      tag: '03 · FLAGSHIP',
-      description: 'Full-stack POS & ordering system',
-    }),
+    Object.freeze({ id: 'apps', label: 'Apps shipped', value: '15+' }),
+    Object.freeze({ id: 'downloads', label: 'Downloads', value: '100k+' }),
+    Object.freeze({ id: 'systems', label: 'Connected system built', value: '01' }),
   ]),
 });
