@@ -1,23 +1,8 @@
-import { useState, useCallback } from 'react';
 import { CONTACT_CHANNELS, CONTACT_TEXT, TELEMETRY_DATA } from '../domain/contactData.js';
+import CopyEmail from '../../../shared/ui/CopyEmail.jsx';
 
 export default function ContactChannels() {
-  const [copied, setCopied] = useState(false);
   const { meeting, whatsapp, phone, email, socials } = CONTACT_CHANNELS;
-
-  const handleCopyEmail = useCallback(async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email.address);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2400);
-      } else {
-        window.location.href = email.mailto;
-      }
-    } catch {
-      window.location.href = email.mailto;
-    }
-  }, [email.address, email.mailto]);
 
   return (
     <aside className="contact-channels" aria-label={CONTACT_TEXT.aria.channels}>
@@ -114,14 +99,7 @@ export default function ContactChannels() {
               {email.address}
             </a>
           </div>
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="direct-channel-copy-btn"
-            aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-          >
-            {copied ? 'Copied ✓' : 'Copy'}
-          </button>
+          <CopyEmail address={email.address} mailto={email.mailto} className="direct-channel-copy-btn" />
         </div>
 
         <div className="channel-socials-row">

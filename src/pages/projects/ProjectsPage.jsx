@@ -1,3 +1,4 @@
+import Tag from '../../shared/ui/Tag.jsx';
 import { animate, stagger } from 'animejs';
 import { useEffect, useRef } from 'react';
 import { FaApple, FaGooglePlay } from 'react-icons/fa6';
@@ -92,7 +93,7 @@ function ProjectCard({ project }) {
 
       <div className="projects-page__card-copy">
         <h3 id={`${project.id}-title`}>{project.name}</h3>
-        <p className="projects-page__category">{project.category}</p>
+        <p className="projects-page__category"><Tag>{project.category}</Tag></p>
         <p className="projects-page__summary">{summary}</p>
 
         <div className="projects-page__card-meta">

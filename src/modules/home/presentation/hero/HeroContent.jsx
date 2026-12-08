@@ -2,6 +2,7 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { FiMail } from 'react-icons/fi';
 import { contactLinks, siteLinks } from '../../../../core/constants.js';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
+import Button from '../../../../shared/ui/Button.jsx';
 
 const SOCIAL_LINKS = [
   {
@@ -61,14 +62,12 @@ export default function HeroContent() {
       </p>
 
       <div className="hero-actions" data-hero-enter style={{ '--hero-enter-delay': '280ms' }}>
-        <a className="hero-action hero-action--primary" href="#projects">
-          <span>{HERO_TEXT.actions.seeWork}</span>
-          <span aria-hidden="true">↘</span>
-        </a>
-        <a className="hero-action hero-action--secondary" href="#contact">
-          <span>{HERO_TEXT.actions.letPlan}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <Button variant="glossy" className="hero-action" href="#projects" trailing="↘">
+          {HERO_TEXT.actions.seeWork}
+        </Button>
+        <Button variant="outline" className="hero-action" href="#contact" trailing="↗">
+          {HERO_TEXT.actions.letPlan}
+        </Button>
       </div>
 
     </div>

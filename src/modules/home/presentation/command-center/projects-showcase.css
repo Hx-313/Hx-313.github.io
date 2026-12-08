@@ -39,16 +39,6 @@
   gap: clamp(2rem, 8vw, 9rem);
 }
 
-.projects-showcase__eyebrow {
-  color: var(--projects-accent);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
 .projects-showcase__header h2 {
   max-width: 22ch;
   margin: 0.65rem 0 0;

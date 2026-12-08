@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const read = (path) => readFileSync(resolve(path), 'utf8');
+const css = read('src/shared/ui/ui.css');
+
+test('primitives define every interaction state on tokens only', () => {
+  assert.match(css, /\.ui-button\s*\{[\s\S]*?min-height:\s*44px/, 'default button meets the 44px target');
+  assert.match(css, /\.ui-button:focus-visible\s*\{[\s\S]*?var\(--focus-ring\)/);
+  assert.match(css, /\.ui-button:disabled/);
+  assert.match(css, /--outline:not\(:disabled\):active[\s\S]*?var\(--lift-pressed\)/);
+  assert.match(css, /\.ui-button--glossy\s*\{[\s\S]*?var\(--glossy-bg\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b/, 'no raw hex in primitives');
+  assert.doesNotMatch(css, /var\(--ref-/, 'primitives use roles, not reference tokens');
+});
+
+test('each primitive is mounted by a live component', () => {
+  const uses = {
+    Button: ['src/modules/home/presentation/hero/HeroContent.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx'],
+    Pill: ['src/shared/theme/ThemeToggle.jsx'],
+    ChapterHeader: ['src/modules/home/presentation/command-center/ProjectsShowcase.jsx', 'src/modules/contact/presentation/ContactSection.jsx'],
+    CopyEmail: ['src/modules/contact/presentation/ContactChannels.jsx'],
+    Tag: ['src/pages/projects/ProjectsPage.jsx'],
+  };
+  for (const [name, files] of Object.entries(uses)) {
+    for (const file of files) assert.match(read(file), new RegExp(`<${name}[\\s>]`), `${file} renders <${name}>`);
+  }
+  assert.match(read('src/modules/home/presentation/hero/HeroContent.jsx'), /variant="glossy"/, 'hero primary action is the glossy pill');
+});
+
+test('primitive copy comes from constants', () => {
+  const copy = read('src/shared/ui/CopyEmail.jsx');
+  assert.match(copy, /UI_TEXT\.copyEmail\.copy\b/);
+  assert.match(copy, /role="status"/, 'copy result is announced');
+  assert.doesNotMatch(read('src/modules/contact/presentation/ContactChannels.jsx'), /'Copied ✓'|'Copy email address'/);
+  assert.doesNotMatch(read('src/modules/home/presentation/command-center/ProjectsShowcase.jsx'), /Selected work \/ 01|Built for the moment/);
+});

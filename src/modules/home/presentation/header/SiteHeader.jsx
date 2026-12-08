@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { contactLinks, siteLinks } from '../../../../core/constants.js';
 import { HEADER_TEXT } from '../../../../core/constants/navigation/headerText.js';
 import ThemeToggle from '../../../../shared/theme/ThemeToggle.jsx';
+import Button from '../../../../shared/ui/Button.jsx';
 import './header.css';
 
 const NAV_ITEMS = HEADER_TEXT.navItems;
@@ -329,14 +330,16 @@ export default function SiteHeader({ theme, setTheme, onNavigate, activeSectionO
           <ThemeToggle theme={theme} onChange={setTheme} />
 
           {/* Primary CTA */}
-          <a
+          <Button
+            variant="ink"
+            size="sm"
             className="header-cta-btn"
             href={contactLinks.email}
             aria-label={HEADER_TEXT.aria.contactCta}
+            trailing="↗"
           >
-            <span>{HEADER_TEXT.cta.label}</span>
-            <span className="cta-arrow" aria-hidden="true">↗</span>
-          </a>
+            {HEADER_TEXT.cta.label}
+          </Button>
 
           {/* Mobile Hamburger Toggle Button */}
           <button
@@ -424,9 +427,15 @@ export default function SiteHeader({ theme, setTheme, onNavigate, activeSectionO
               </a>
             </div>
 
-            <a className="mobile-cta-btn" href={contactLinks.email} onClick={() => setIsMobileOpen(false)}>
-              {HEADER_TEXT.cta.mobileLabel}
-            </a>
+            <Button
+              variant="glossy"
+              className="mobile-cta-btn"
+              href={contactLinks.email}
+              onClick={() => setIsMobileOpen(false)}
+              trailing="↗"
+            >
+              {HEADER_TEXT.cta.label}
+            </Button>
           </div>
         </div>
       </div>

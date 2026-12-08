@@ -33,31 +33,6 @@
   margin: 0 0 clamp(2.25rem, 5vw, 4rem);
 }
 
-.contact-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 1.35rem;
-  color: var(--signal);
-  font-family: var(--font-mono, monospace);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.kicker-index {
-  display: inline-grid;
-  width: 1.55rem;
-  height: 1.55rem;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--signal) 65%, transparent);
-  background: color-mix(in srgb, var(--signal) 8%, transparent);
-  color: var(--signal);
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
-}
-
 .contact-title {
   max-width: 13ch;
   margin: 0 0 1.15rem;
@@ -238,8 +213,7 @@
 .category-chip:active,
 .form-submit-btn:active,
 .channel-action-btn:active,
-.success-btn:active,
-.direct-channel-copy-btn:active {
+.success-btn:active {
   transform: translateY(1px) scale(0.98);
 }
 
@@ -584,25 +558,6 @@
   color: var(--signal);
   font-size: 0.7rem;
   font-weight: 700;
-}
-
-.direct-channel-copy-btn {
-  min-height: 2rem;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--signal) 45%, var(--ink-faint));
-  border-radius: 0.3rem;
-  background: transparent;
-  color: var(--signal);
-  cursor: pointer;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.62rem;
-  font-weight: 700;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
-}
-
-.direct-channel-copy-btn:hover {
-  background: var(--signal);
-  color: var(--ithx-night-green);
 }
 
 .channel-socials-row {

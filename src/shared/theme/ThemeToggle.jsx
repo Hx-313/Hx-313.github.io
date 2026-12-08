@@ -1,10 +1,11 @@
 import { HEADER_TEXT } from '../../core/constants/navigation/headerText.js';
+import Pill from '../ui/Pill.jsx';
 
 const { aria, options } = HEADER_TEXT.themeToggle;
 
 export default function ThemeToggle({ theme, onChange }) {
   return (
-    <div className="theme-toggle" role="group" aria-label={aria}>
+    <Pill className="theme-toggle" role="group" aria-label={aria}>
       {options.map((option) => (
         <button
           key={option.value}
@@ -16,6 +17,6 @@ export default function ThemeToggle({ theme, onChange }) {
           {option.label}
         </button>
       ))}
-    </div>
+    </Pill>
   );
 }

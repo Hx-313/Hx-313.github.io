@@ -2,6 +2,8 @@ import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
+import { PROJECTS_SHOWCASE_TEXT } from '../../../../core/constants/projects/projectsShowcaseText.js';
+import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import './projects-showcase.css';
 
 const FEATURED_PROJECT_IDS = ['dietify', 'speak', 'expenseflow', 'wos'];
@@ -321,20 +323,23 @@ export default function ProjectsShowcase({ projects = [] }) {
       <div className="projects-showcase__header-stage">
         <header className="projects-showcase__header">
           <div>
-            <span className="projects-showcase__eyebrow">Selected work / 01</span>
+            <ChapterHeader
+              className="projects-showcase__eyebrow"
+              index={PROJECTS_SHOWCASE_TEXT.chapter.index}
+              label={PROJECTS_SHOWCASE_TEXT.chapter.label}
+            />
             <h2 id="projects-showcase-title">
-              <span className="projects-showcase__headline-line">Built for the moment </span>
-              <span className="projects-showcase__headline-line">after the idea.</span>
+              {PROJECTS_SHOWCASE_TEXT.titleLines.map((line) => (
+                <span className="projects-showcase__headline-line" key={line}>{line}</span>
+              ))}
             </h2>
           </div>
-          <p className="projects-showcase__intro">
-            A few products and systems where clear thinking became something people could use.
-          </p>
+          <p className="projects-showcase__intro">{PROJECTS_SHOWCASE_TEXT.intro}</p>
         </header>
       </div>
 
       <div className="projects-showcase__scroll-track" ref={scrollTrackRef}>
-        <div className="projects-showcase__sticky-viewport" ref={viewportRef} role="region" aria-label="Selected work carousel">
+        <div className="projects-showcase__sticky-viewport" ref={viewportRef} role="region" aria-label={PROJECTS_SHOWCASE_TEXT.aria.carousel}>
           <div className="projects-showcase__cards-stage" ref={cardsStageRef}>
             <div className="projects-showcase__viewport">
               <div className="projects-showcase__track" ref={trackRef}>

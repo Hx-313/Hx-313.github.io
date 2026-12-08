@@ -41,7 +41,6 @@ test('HeroVisual assembles the globe portal and opposing identity arcs', () => {
   assert.match(css, /heroArcRotateTop/);
   assert.match(css, /heroArcRotateBottom/);
   assert.match(css, /heroMarqueeSweep/);
-  assert.match(css, /border-radius:\s*9999px/);
   assert.match(css, /\.hero-social-link\s*\{[\s\S]*?border-radius:\s*50%/);
 });
 

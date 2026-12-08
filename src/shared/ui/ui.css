@@ -1,0 +1,189 @@
+/* v2 UI primitives. Tokens only: see docs/design-system.md. */
+
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Button ─────────────────────────────────────────── */
+.ui-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.5rem;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-button--sm {
+  min-height: 36px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.ui-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.ui-button:disabled,
+.ui-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.ui-button__trailing {
+  display: inline-flex;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+/* Outlined 3D: surface fill, ink outline and lift. */
+.ui-button--outline {
+  background: var(--surface-raised);
+  box-shadow: var(--lift);
+  color: var(--on-surface);
+}
+
+/* Ink 3D: inverse fill. */
+.ui-button--ink {
+  background: var(--surface-inverse);
+  box-shadow: var(--lift);
+  color: var(--on-surface-inverse);
+}
+
+/* Glossy: brand pill, the primary action. */
+.ui-button--glossy {
+  border-color: transparent;
+  background: var(--glossy-bg);
+  box-shadow: var(--glossy-shadow);
+  color: var(--on-glossy);
+}
+
+@media (hover: hover) {
+  .ui-button--outline:not(:disabled):hover,
+  .ui-button--ink:not(:disabled):hover {
+    box-shadow: var(--lift-hover);
+    transform: translateY(-2px);
+  }
+
+  .ui-button--glossy:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-button:not(:disabled):hover .ui-button__trailing {
+    transform: translateX(2px);
+  }
+}
+
+.ui-button--outline:not(:disabled):active,
+.ui-button--ink:not(:disabled):active {
+  box-shadow: var(--lift-pressed);
+  transform: translateY(var(--lift-travel));
+}
+
+.ui-button--glossy:not(:disabled):active {
+  box-shadow: var(--glossy-shadow-pressed);
+  transform: translateY(3px);
+}
+
+/* ── Pill container ─────────────────────────────────── */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--lift);
+}
+
+/* ── Tag ────────────────────────────────────────────── */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.ui-tag--lime { background: var(--pastel-lime); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--yellow { background: var(--pastel-yellow); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--pink { background: var(--pastel-pink); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--sky { background: var(--pastel-sky); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--mint { background: var(--pastel-mint); color: var(--on-pastel); border-color: var(--on-pastel); }
+
+/* ── Chapter header ─────────────────────────────────── */
+.ui-chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ui-chapter__index {
+  display: inline-grid;
+  min-width: 2.25rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  place-items: center;
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  letter-spacing: 0.02em;
+}
+
+.ui-chapter__label {
+  color: var(--on-surface);
+}
+
+.ui-chapter__rule {
+  flex: 1;
+  max-width: 6rem;
+  border-top: 1px dashed var(--outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .ui-button__trailing {
+    transition: none;
+  }
+
+  .ui-button:hover,
+  .ui-button:active {
+    transform: none;
+  }
+}
