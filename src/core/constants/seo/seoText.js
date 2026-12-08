@@ -14,6 +14,7 @@ export const SEO_TEXT = Object.freeze({
   contactDescription:
     'Get in touch with Hafiz Ali Abdullah for Flutter development, Node.js backends, or full-stack mobile projects. Available for freelance and contract work.',
   projectSuffix: 'Project by Hafiz Ali Abdullah',
+  packageSuffix: 'Flutter package by Hafiz Ali Abdullah',
   wosTitle: 'WOS — Restaurant Operating System by Hafiz Ali Abdullah',
   wosDescription:
     'Full-stack restaurant OS for Pakistan, UK & USA. Admin dashboard, ePOS, customer web, and kitchen display — 30+ restaurants, 0% commission. Built by Hafiz Ali Abdullah.',

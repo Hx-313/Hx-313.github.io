@@ -17,6 +17,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "pub-stats": "node scripts/fetch-pub-stats.mjs",
+    "prebuild": "node scripts/fetch-pub-stats.mjs",
     "build": "vite-react-ssg build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"

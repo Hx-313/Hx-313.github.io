@@ -20,4 +20,25 @@ export const wosLinks = Object.freeze({
 
 export const scheduleLink = 'https://cal.com/hafiz-ali-abdullah-wb7fqf';
 
+// Open-source Flutter packages: pub.dev listing and GitHub source, keyed by pub name.
+export const pubDevUrl = (pubName) => `https://pub.dev/packages/${pubName}`;
+
+export const packageLinks = Object.freeze({
+  smart_google_ads: Object.freeze({
+    pub: pubDevUrl('smart_google_ads'),
+    repo: 'https://github.com/Hx-313/smart-google-ads',
+    issues: 'https://github.com/Hx-313/smart-google-ads/issues',
+  }),
+  smart_inapp_purchase: Object.freeze({
+    pub: pubDevUrl('smart_inapp_purchase'),
+    repo: 'https://github.com/Hx-313/flutter_in_app_purchase',
+    issues: 'https://github.com/Hx-313/flutter_in_app_purchase/issues',
+  }),
+  flutter_local_smart_notifications: Object.freeze({
+    pub: pubDevUrl('flutter_local_smart_notifications'),
+    repo: 'https://github.com/Hx-313/flutter_local_smart_notifications',
+    issues: 'https://github.com/Hx-313/flutter_local_smart_notifications/issues',
+  }),
+});
+
 export const siteUrl = 'https://solithx.com';

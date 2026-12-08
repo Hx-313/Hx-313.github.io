@@ -35,7 +35,11 @@ test('each primitive is mounted by a live component', () => {
 test('primitive copy comes from constants', () => {
   const copy = read('src/shared/ui/CopyEmail.jsx');
   assert.match(copy, /UI_TEXT\.copyEmail\.copy\b/);
-  assert.match(copy, /role="status"/, 'copy result is announced');
+  assert.match(copy, /<CopyButton/, 'CopyEmail is the email flavour of the generic CopyButton');
+  const copyButton = read('src/shared/ui/CopyButton.jsx');
+  assert.match(copyButton, /role="status"/, 'copy result is announced');
+  assert.match(copyButton, /labels\.copyAria/, 'labels come in from constants, never literals');
+  assert.ok(!/'Copy'|'Copied/.test(copyButton), 'no literal copy in the primitive');
   assert.doesNotMatch(read('src/modules/contact/presentation/ContactChannels.jsx'), /'Copied ✓'|'Copy email address'/);
   assert.doesNotMatch(read('src/modules/home/presentation/work/WorkSection.jsx'), /Selected work|Built for the moment|View case study/);
 });
