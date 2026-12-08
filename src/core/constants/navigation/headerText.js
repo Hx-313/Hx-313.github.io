@@ -1,17 +1,19 @@
+import { contactLinks } from '../links.js';
+
 export const HEADER_TEXT = Object.freeze({
   aria: Object.freeze({
-    header: 'Primary navigation',
-    logo: 'ITHX — Hafiz Ali Abdullah',
-    mainNav: 'Main Navigation',
-    contactCta: 'Contact Hafiz Ali Abdullah',
-    openMenu: 'Open navigation menu',
-    closeMenu: 'Close navigation menu',
-    mobileDialog: 'Navigation menu',
-    mobileNav: 'Mobile Navigation',
-    closeBtn: 'Close navigation',
+    header: 'Site header',
+    brand: 'HX313 — back to the overview',
+    mainNav: 'Primary',
+    email: 'Email address',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    menuPanel: 'Site menu',
+    menuNav: 'Site menu navigation',
   }),
   brand: Object.freeze({
-    titleAvailable: 'Available for hire',
+    badge: 'hx',
+    wordmark: 'HX313',
   }),
   themeToggle: Object.freeze({
     aria: 'Color theme',
@@ -21,35 +23,27 @@ export const HEADER_TEXT = Object.freeze({
       Object.freeze({ value: 'dark', label: 'Dark' }),
     ]),
   }),
+  menu: Object.freeze({
+    open: 'Menu',
+    close: 'Close',
+  }),
+  email: Object.freeze({
+    address: 'aliabdullahva313@gmail.com',
+    mailto: contactLinks.email,
+  }),
   cta: Object.freeze({
     label: 'Start a project',
+    href: '/contact',
   }),
-  mobileDrawer: Object.freeze({
-    sysOnline: 'SYS: ONLINE',
-    mainNavKicker: 'MAIN NAVIGATION',
-    sysTimeLabel: 'SYS TIME',
-  }),
-  topLevelNavIds: Object.freeze(['top', 'projects', 'contact']),
-  navGroups: Object.freeze([
-    Object.freeze({
-      id: 'capabilities',
-      label: 'Capabilities',
-      itemIds: Object.freeze(['services', 'domains', 'tools']),
-    }),
-    Object.freeze({
-      id: 'about',
-      label: 'About',
-      itemIds: Object.freeze(['about', 'certifications']),
-    }),
-  ]),
+  /**
+   * One pill per item. `href` is the route; `section` is the home-page id the
+   * scroll-spy watches, `routes` the pathname prefixes that mark it active.
+   */
   navItems: Object.freeze([
-    Object.freeze({ id: 'top', label: 'Overview', shortLabel: 'Overview', index: '00', href: '/' }),
-    Object.freeze({ id: 'projects', label: '01 Projects', shortLabel: 'Projects', index: '01', href: '/projects' }),
-    Object.freeze({ id: 'about', label: '02 About', shortLabel: 'About', index: '02', href: '/about' }),
-    Object.freeze({ id: 'services', label: '03 Services', shortLabel: 'Services', index: '03', href: '/#services' }),
-    Object.freeze({ id: 'domains', label: '04 Industries', shortLabel: 'Industries', index: '04', href: '/#domains' }),
-    Object.freeze({ id: 'certifications', label: '05 Certifications', shortLabel: 'Certifications', index: '05', href: '/#certifications' }),
-    Object.freeze({ id: 'tools', label: '06 How I Build', shortLabel: 'How I Build', index: '06', href: '/#tools' }),
-    Object.freeze({ id: 'contact', label: '07 Contact', shortLabel: 'Contact', index: '07', href: '/contact' }),
+    Object.freeze({ id: 'top', label: 'Overview', href: '/', section: 'top', routes: Object.freeze([]) }),
+    Object.freeze({ id: 'about', label: 'About', href: '/about', section: 'about', routes: Object.freeze(['/about']) }),
+    Object.freeze({ id: 'projects', label: 'Projects', href: '/projects', section: 'projects', routes: Object.freeze(['/projects']) }),
+    Object.freeze({ id: 'capabilities', label: 'Capabilities', href: '/#services', section: 'services', routes: Object.freeze([]) }),
+    Object.freeze({ id: 'contact', label: 'Contact', href: '/contact', section: 'contact', routes: Object.freeze(['/contact']) }),
   ]),
 });

@@ -3,81 +3,79 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const headerJsxPath = path.resolve('src/modules/home/presentation/header/SiteHeader.jsx');
-const headerCssPath = path.resolve('src/modules/home/presentation/header/header.css');
-const homeCssPath = path.resolve('src/modules/home/presentation/home.css');
+const read = (p) => fs.readFileSync(path.resolve(p), 'utf8');
+const jsx = read('src/modules/home/presentation/header/SiteHeader.jsx');
+const css = read('src/modules/home/presentation/header/header.css');
+const homeCss = read('src/modules/home/presentation/home.css');
 
-test('SiteHeader component contains tactical navigation, live telemetry, socials, and theme controls', async () => {
-  const jsx = fs.readFileSync(headerJsxPath, 'utf8');
+test('HEADER_TEXT carries the five pills, the email and the menu copy', async () => {
   const { HEADER_TEXT } = await import('../src/core/constants/navigation/headerText.js');
+  const { contactLinks } = await import('../src/core/constants/links.js');
 
-  // Navigation Items from constants contract
-  const labels = HEADER_TEXT.navItems.map((item) => item.label);
-  assert.ok(labels.includes('Overview'), 'should contain Overview nav item');
-  assert.ok(labels.includes('01 Projects'), 'should contain projects nav item');
-  assert.ok(labels.includes('02 About'), 'should contain about chapter nav item');
-  assert.ok(labels.includes('03 Services'), 'should contain services nav item');
-  assert.ok(labels.includes('04 Industries'), 'should contain industry services nav item');
-  assert.ok(labels.includes('05 Certifications'), 'should contain certifications nav item');
-  assert.ok(labels.includes('06 How I Build'), 'should contain how I build nav item');
-  assert.ok(labels.includes('07 Contact'), 'should contain Contact nav item');
-  assert.ok(!labels.some((label) => label.includes('Testimonials')), 'should omit the inactive testimonials section');
-  assert.deepEqual(HEADER_TEXT.topLevelNavIds, ['top', 'projects', 'contact']);
   assert.deepEqual(
-    HEADER_TEXT.navGroups.map((group) => [group.label, group.itemIds]),
+    HEADER_TEXT.navItems.map((item) => [item.id, item.label, item.href]),
     [
-      ['Capabilities', ['services', 'domains', 'tools']],
-      ['About', ['about', 'certifications']],
-    ],
-    'related sections should remain grouped in the primary navigation'
+      ['top', 'Overview', '/'],
+      ['about', 'About', '/about'],
+      ['projects', 'Projects', '/projects'],
+      ['capabilities', 'Capabilities', '/#services'],
+      ['contact', 'Contact', '/contact'],
+    ]
   );
-  assert.match(jsx, /HEADER_TEXT\.navItems/, 'SiteHeader should reference HEADER_TEXT.navItems');
-  assert.match(jsx, /HEADER_TEXT\.navGroups/, 'SiteHeader should reference grouped navigation data');
-  assert.match(jsx, /aria-current=\{isActive \? 'location' : undefined\}/, 'should set aria-current="location" for active section');
-  assert.match(jsx, /IntersectionObserver/, 'should use IntersectionObserver for performant scroll-spying');
-  assert.match(jsx, /prefers-reduced-motion/, 'should avoid smooth scrolling for reduced-motion users');
-
-  // Telemetry & Status
-  assert.match(jsx, /ithx-logo\.png|site-brand-logo-img/, 'should render official itHX brand logo image');
-  assert.match(jsx, /HEADER_TEXT\.mobileDrawer\.sysTimeLabel/, 'should contain system time telemetry');
-  assert.match(jsx, /HEADER_TEXT\.mobileDrawer\.sysOnline|status-live-dot/, 'should contain online status beacon');
-
-  // Social Quick Portals
-  assert.match(jsx, /siteLinks\.github/, 'should link to GitHub profile');
-  assert.match(jsx, /siteLinks\.linkedin/, 'should link to LinkedIn profile');
-
-  // Theme & CTA
-  assert.match(jsx, /<ThemeToggle/, 'should embed ThemeToggle component');
-  assert.match(jsx, /header-cta-btn/, 'should render primary CTA button');
-  assert.match(jsx, /contactLinks\.email/, 'should bind CTA to contact email link');
+  for (const item of HEADER_TEXT.navItems) {
+    assert.equal(typeof item.section, 'string', `${item.id} names the home section it watches`);
+    assert.ok(Array.isArray(item.routes), `${item.id} lists the routes that mark it active`);
+  }
+  assert.equal(HEADER_TEXT.email.mailto, contactLinks.email);
+  assert.equal(`mailto:${HEADER_TEXT.email.address}`, contactLinks.email, 'the shown address matches the mailto link');
+  assert.equal(HEADER_TEXT.cta.href, '/contact');
+  assert.equal(HEADER_TEXT.brand.wordmark, 'HX313');
+  assert.ok(HEADER_TEXT.aria.openMenu && HEADER_TEXT.aria.closeMenu && HEADER_TEXT.aria.mainNav);
+  assert.ok(Object.isFrozen(HEADER_TEXT.navItems));
 });
 
-test('SiteHeader includes accessible mobile drawer and responsive toggles', () => {
-  const jsx = fs.readFileSync(headerJsxPath, 'utf8');
-
-  // Mobile Toggle & Accessibility
-  assert.match(jsx, /header-burger-btn/, 'should contain burger button');
-  assert.match(jsx, /aria-expanded=\{isMobileOpen\}/, 'should bind aria-expanded to drawer state');
-  assert.match(jsx, /aria-controls="mobile-nav-drawer"/, 'should link burger button to mobile drawer');
-  assert.match(jsx, /mobile-nav-drawer/, 'should define mobile nav drawer');
-  assert.match(jsx, /mobile-theme-controls/, 'should keep theme controls available inside the mobile drawer');
-  assert.match(jsx, /Escape/, 'should handle Escape key to close drawer');
+test('SiteHeader renders wordmark, pill nav, theme toggle and the copy-email pill from constants', () => {
+  assert.match(jsx, /HEADER_TEXT\.navItems/);
+  assert.match(jsx, /HEADER_TEXT\.brand\.badge/);
+  assert.match(jsx, /HEADER_TEXT\.brand\.wordmark/);
+  assert.match(jsx, /<Pill as="nav" className="site-nav" aria-label=\{HEADER_TEXT\.aria\.mainNav\}>/, 'the nav is an outlined Pill');
+  assert.match(jsx, /<ThemeToggle theme=\{theme\} onChange=\{setTheme\} \/>/);
+  assert.match(jsx, /<CopyEmail address=\{HEADER_TEXT\.email\.address\} mailto=\{HEADER_TEXT\.email\.mailto\} variant="ink"/, 'desktop copy button is the ink variant');
+  assert.match(jsx, /aria-current=\{isActive \? 'page' : undefined\}/, 'active pill is announced');
+  assert.match(jsx, /IntersectionObserver/, 'home scroll-spy uses IntersectionObserver');
+  assert.match(jsx, /prefers-reduced-motion/, 'same-page scrolling honours reduced motion');
+  assert.ok(!/ithx-logo|status-live-dot|sysTime|navGroups|mobile-nav-drawer/.test(jsx), 'logo image, beacon, clock, dropdown groups and drawer are gone');
+  assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy in JSX');
 });
 
-test('header.css defines sticky styling, frosted backdrop, light theme tokens, and mobile media queries', () => {
-  const css = fs.readFileSync(headerCssPath, 'utf8');
-
-  assert.match(css, /position:\s*sticky/, 'header must have sticky positioning');
-  assert.match(css, /backdrop-filter:\s*blur/, 'header must have backdrop blur for frosted glass');
-  assert.match(css, /:root\[data-theme='light'\]\s+\.site-header/, 'must have light theme styling');
-  assert.match(css, /@media\s*\(max-width:\s*980px\)/, 'must contain responsive mobile breakpoint');
-  assert.match(css, /\.mobile-nav-drawer/, 'must contain mobile drawer styles');
-  assert.match(css, /\.nav-dropdown/, 'must contain grouped desktop navigation styles');
-  assert.match(css, /height:\s*100dvh/, 'mobile drawer must span the viewport height');
+test('SiteHeader menu panel is a disclosure that closes on Escape, outside taps and navigation', () => {
+  assert.match(jsx, /aria-expanded=\{isMenuOpen\}/);
+  assert.match(jsx, /aria-controls="site-menu"/);
+  assert.match(jsx, /id="site-menu" className="site-menu" hidden=\{!isMenuOpen\}/);
+  assert.match(jsx, /event\.key === 'Escape'/);
+  assert.match(jsx, /document\.addEventListener\('pointerdown'/);
+  assert.match(jsx, /setIsMenuOpen\(false\);\s*\}, \[location\.pathname, location\.hash\]\)/, 'route change closes the menu');
+  assert.match(jsx, /site-menu__cta/, 'the menu carries the Start a project CTA');
+  assert.match(jsx, /to=\{HEADER_TEXT\.cta\.href\}/);
 });
 
-test('ready site does not trap the sticky header inside a transformed experience shell', () => {
-  const css = fs.readFileSync(homeCssPath, 'utf8');
+test('header.css is sticky, on tokens, and collapses to the menu button under 900px', () => {
+  assert.match(css, /\.site-header \{[\s\S]*?position: sticky/);
+  assert.match(css, /z-index: var\(--z-header\)/);
+  assert.match(css, /--header-offset: 84px/, 'sections scroll under the header by this offset');
+  assert.match(css, /\.site-nav__link\.is-active \{\s*background: var\(--surface-inverse\);\s*color: var\(--on-surface-inverse\);/);
+  assert.match(css, /\.site-brand__badge \{[\s\S]*?background: var\(--pastel-lime\)/);
+  assert.match(css, /@media \(max-width: 899px\) \{[\s\S]*?\.site-nav,[\s\S]*?display: none;[\s\S]*?\.site-menu-toggle \{\s*display: inline-flex;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no raw hex');
+  assert.ok(!/var\(--(ref|color|ithx)-/.test(css), 'no reference or legacy tokens');
+  assert.ok(!/backdrop-filter|color-mix/.test(css), 'no frosted glass');
+  const remOutsideType = css.split('\n').filter((line) => /\d(\.\d+)?rem/.test(line) && !/font-size|letter-spacing|gap: 0\.55rem/.test(line));
+  assert.deepEqual(remOutsideType, [], 'spacing comes from --space-* tokens');
+});
 
-  assert.match(css, /\.site-experience\.is-ready\s*\{[\s\S]*?transform:\s*none/, 'ready experience should release its transform containing block');
+test('home.css no longer styles the header or the theme toggle', () => {
+  assert.ok(!/\.theme-toggle/.test(homeCss), 'theme toggle styles live in header.css');
+  assert.ok(!/heroContentAssemble/.test(homeCss), 'the undefined header keyframe is gone');
+  assert.match(homeCss, /\.site-experience\.is-ready\s*\{[\s\S]*?transform:\s*none/, 'ready experience releases its transform containing block');
 });

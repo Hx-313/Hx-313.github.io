@@ -19,11 +19,11 @@ test('primitives define every interaction state on tokens only', () => {
 
 test('each primitive is mounted by a live component', () => {
   const uses = {
-    Button: ['src/modules/home/presentation/hero/HeroContent.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx', 'src/modules/contact/presentation/ContactForm.jsx'],
-    Pill: ['src/shared/theme/ThemeToggle.jsx'],
+    Button: ['src/modules/home/presentation/hero/HeroContent.jsx', 'src/modules/contact/presentation/ContactForm.jsx', 'src/pages/projects/ProjectsPage.jsx'],
+    Pill: ['src/shared/theme/ThemeToggle.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx'],
     ChapterHeader: ['src/modules/about/presentation/AboutSection.jsx', 'src/modules/home/presentation/work/WorkSection.jsx', 'src/modules/contact/presentation/ContactSection.jsx'],
     Card: ['src/modules/home/presentation/work/WorkSection.jsx', 'src/modules/home/presentation/how-i-build/HowIBuild.jsx', 'src/modules/contact/presentation/ContactChannels.jsx'],
-    CopyEmail: ['src/modules/contact/presentation/ContactChannels.jsx'],
+    CopyEmail: ['src/modules/contact/presentation/ContactChannels.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx'],
     Tag: ['src/pages/projects/ProjectsPage.jsx', 'src/modules/home/presentation/work/WorkSection.jsx'],
   };
   for (const [name, files] of Object.entries(uses)) {

@@ -3,7 +3,7 @@ import { UI_TEXT } from '../../core/constants/ui/uiText.js';
 import './ui.css';
 
 /** Copies an address to the clipboard; falls back to the mailto link. */
-export default function CopyEmail({ address, mailto, className = '' }) {
+export default function CopyEmail({ address, mailto, variant = 'outline', className = '' }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef();
 
@@ -24,7 +24,7 @@ export default function CopyEmail({ address, mailto, className = '' }) {
     <>
       <button
         type="button"
-        className={`ui-button ui-button--outline ui-button--sm ui-copy-email ${className}`.trim()}
+        className={`ui-button ui-button--${variant} ui-button--sm ui-copy-email ${className}`.trim()}
         onClick={handleCopy}
         aria-label={UI_TEXT.copyEmail.copyAria}
         data-copied={copied || undefined}
