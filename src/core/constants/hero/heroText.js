@@ -15,31 +15,26 @@ export const HERO_TEXT = Object.freeze({
     letPlan: "Let's Work Together",
   }),
 
-  socials: Object.freeze({
-    github: 'GitHub',
-    linkedin: 'LinkedIn',
-    email: 'Email',
+  // Aero opens the Welcome Center; Dash keeps him company.
+  crew: Object.freeze({
+    aria: 'Ask Aero and Dash: a quick guide to this portfolio',
+    note: 'ask the crew',
   }),
 
-  marqueeWords: Object.freeze([
-    'Mobile App Development',
-    'AI Integration',
-    'SaaS',
-    'Flutter',
-    'Node.js',
-    'Android',
-    'iOS',
-    'REST APIs',
-    'Backend Systems',
+  // Profile rows under the headline: the one-second facts.
+  facts: Object.freeze([
+    Object.freeze({ label: 'Role', value: 'Flutter & Node.js Developer' }),
+    Object.freeze({ label: 'Base', value: 'Rawalpindi, Pakistan' }),
+    Object.freeze({ label: 'Local time', value: 'PKT / UTC+5' }),
+    Object.freeze({ label: 'Availability', value: 'Freelance & full-time · remote' }),
   ]),
 
-  aria: Object.freeze({
-    socialLinks: 'Social links',
-    proofMetrics: 'Selected proof points',
+  apps: Object.freeze({
+    note: "apps I've built and shipped →",
+    aria: 'Shipped apps',
   }),
 
-  orbitVisual: Object.freeze({
-    nameArc: 'Hafiz Ali Abdullah',
-    rolesArc: 'Flutter · Node.js · Mobile · Backend',
+  aria: Object.freeze({
+    facts: 'Profile at a glance',
   }),
 });

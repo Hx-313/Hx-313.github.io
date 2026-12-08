@@ -49,7 +49,7 @@ test('constants contracts are immutable (frozen)', () => {
 test('hero and intro text structures contain essential properties', () => {
   assert.ok(typeof HERO_TEXT.kicker === 'string' && HERO_TEXT.kicker.length > 0);
   assert.ok(typeof HERO_TEXT.title.combined === 'string');
-  assert.ok(Array.isArray(HERO_TEXT.marqueeWords) && HERO_TEXT.marqueeWords.length > 0);
+  assert.ok(Array.isArray(HERO_TEXT.facts) && HERO_TEXT.facts.length === 4);
   assert.ok(Array.isArray(INTRO_TEXT.statements) && INTRO_TEXT.statements.length === 3);
   assert.ok(typeof INTRO_TEXT.bootHud.ready === 'string');
 });

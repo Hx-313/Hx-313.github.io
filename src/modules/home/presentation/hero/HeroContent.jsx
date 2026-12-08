@@ -1,49 +1,5 @@
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { FiMail } from 'react-icons/fi';
-import { contactLinks, siteLinks } from '../../../../core/constants.js';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
 import Button from '../../../../shared/ui/Button.jsx';
-
-const SOCIAL_LINKS = [
-  {
-    label: HERO_TEXT.socials.github,
-    href: siteLinks.github,
-    icon: FaGithub,
-    external: true,
-  },
-  {
-    label: HERO_TEXT.socials.linkedin,
-    href: siteLinks.linkedin,
-    icon: FaLinkedinIn,
-    external: true,
-  },
-  {
-    label: HERO_TEXT.socials.email,
-    href: contactLinks.email,
-    icon: FiMail,
-    external: false,
-  },
-];
-
-export function HeroSocials() {
-  return (
-    <nav className="hero-socials" aria-label={HERO_TEXT.aria.socialLinks}>
-      {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-        <a
-          key={label}
-          className="hero-social-link"
-          href={href}
-          target={external ? '_blank' : undefined}
-          rel={external ? 'noopener noreferrer' : undefined}
-          aria-label={label}
-        >
-          <Icon aria-hidden="true" focusable="false" />
-          <span>{label}</span>
-        </a>
-      ))}
-    </nav>
-  );
-}
 
 export default function HeroContent() {
   return (
@@ -69,7 +25,6 @@ export default function HeroContent() {
           {HERO_TEXT.actions.letPlan}
         </Button>
       </div>
-
     </div>
   );
 }

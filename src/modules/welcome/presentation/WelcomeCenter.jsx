@@ -3,7 +3,7 @@ import { WELCOME_TEXT } from '../../../core/constants/welcome/welcomeText.js';
 import { Aero, Dash } from '../../../shared/mascots/index.js';
 import Button from '../../../shared/ui/Button.jsx';
 import {
-  INITIAL_WELCOME_STATE, WELCOME_CATEGORY_EVENT, WELCOME_STORAGE_KEY,
+  INITIAL_WELCOME_STATE, WELCOME_CATEGORY_EVENT, WELCOME_OPEN_EVENT, WELCOME_STORAGE_KEY,
   backWelcomeStep, chooseWelcomeOption, goalOptions, kindOptions, restoreWelcomeState, stepNumber,
 } from '../domain/welcomeFlow.js';
 import './welcome.css';
@@ -51,6 +51,12 @@ export default function WelcomeCenter() {
     dialogRef.current?.showModal();
     setIsOpen(true);
   }, []);
+
+  // The hero crew (and any other entry point) opens it through a window event.
+  useEffect(() => {
+    window.addEventListener(WELCOME_OPEN_EVENT, open);
+    return () => window.removeEventListener(WELCOME_OPEN_EVENT, open);
+  }, [open]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);

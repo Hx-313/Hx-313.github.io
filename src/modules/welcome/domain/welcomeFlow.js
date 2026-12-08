@@ -4,6 +4,7 @@ import { CONTACT_TEXT } from '../../../core/constants/contact/contactText.js';
 // Pure decision tree for the Welcome Center. Steps: who → goal → (kind | facts) → route.
 export const WELCOME_STORAGE_KEY = 'hx-welcome';
 export const WELCOME_CATEGORY_EVENT = 'hx:welcome-category';
+export const WELCOME_OPEN_EVENT = 'hx:welcome-open';
 export const INITIAL_WELCOME_STATE = Object.freeze({ step: 'who', who: null });
 
 const VISITORS = WELCOME_TEXT.who.options.map((option) => option.id);

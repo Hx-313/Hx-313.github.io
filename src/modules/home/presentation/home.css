@@ -23,9 +23,8 @@
 
 .site-experience.is-handoff .site-header,
 .site-experience.is-handoff .hero-content,
-.site-experience.is-handoff .hero-visual-stats,
-.site-experience.is-handoff .hero-visual-readout,
-.site-experience.is-handoff .hero-marquee {
+.site-experience.is-handoff .hero-crew,
+.site-experience.is-handoff .hero-proof {
   opacity: 0;
 }
 
