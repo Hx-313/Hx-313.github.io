@@ -9,6 +9,11 @@
   white-space: nowrap;
 }
 
+/* Standalone pages start below the fixed header. */
+.ui-page {
+  padding-top: var(--space-20);
+}
+
 /* ── Button ─────────────────────────────────────────── */
 .ui-button {
   display: inline-flex;

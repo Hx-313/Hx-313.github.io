@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PROJECTS_PAGE_TEXT } from '../src/core/constants/projects/projectsPageText.js';
+import { NOT_FOUND_TEXT } from '../src/core/constants/not-found/notFoundText.js';
+
+const read = (p) => readFileSync(resolve(p), 'utf8');
+const noRefs = (css, name) => {
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), `${name}: no hex colors`);
+  assert.ok(!/var\(--(ref|color|ithx)-/.test(css), `${name}: roles only`);
+  assert.ok(!/\b\d*\.?\d+rem\b/.test(css.replace(/font-size:[^;]+;/g, '').replace(/scroll-margin-top:[^;]+;/g, '')), `${name}: spacing from the --space scale`);
+};
+
+test('route changes reset the scroll position or honour the hash', () => {
+  const jsx = read('src/app/ScrollToTop.jsx');
+  assert.match(jsx, /useLocation/);
+  assert.match(jsx, /window\.scrollTo\(\{ top: 0, left: 0, behavior: 'auto' \}\)/);
+  assert.match(jsx, /document\.querySelector\(hash\)/);
+  assert.match(jsx, /prefers-reduced-motion/);
+  assert.match(read('src/app/Layout.jsx'), /<ScrollToTop \/>/, 'mounted once in the layout');
+});
+
+test('standalone pages share the page shell and take their copy from constants', () => {
+  assert.match(read('src/shared/ui/ui.css'), /\.ui-page\s*\{[\s\S]*?padding-top: var\(--space-20\)/);
+  const about = read('src/pages/about/AboutPage.jsx');
+  assert.match(about, /className="ui-page"/);
+  assert.match(about, /<AboutSection headingTag="h1" \/>/);
+  assert.match(about, /SEO_TEXT\.aboutTitle/);
+  const contact = read('src/pages/contact/ContactPage.jsx');
+  assert.match(contact, /className="ui-page"/);
+  assert.match(contact, /<ContactSection titleTag="h1" \/>/);
+  assert.match(contact, /SEO_TEXT\.contactTitle/);
+  assert.ok(!/style=\{\{/.test(about + contact), 'no inline styles');
+});
+
+test('404 shows Dash and the chapter with routes home and to the work', () => {
+  const jsx = read('src/pages/not-found/NotFound.jsx');
+  assert.match(jsx, /<Dash expression="focused" size=\{220\} label=\{mascot\.label\} \/>/);
+  assert.match(jsx, /<ChapterHeader index=\{chapter\.index\} label=\{chapter\.label\} \/>/);
+  assert.match(jsx, /<h1 id="not-found-heading" className="ui-chapter-title">/);
+  assert.match(jsx, /<Link to=\{actions\.home\.href\} className="ui-button ui-button--glossy ui-button--md">/);
+  assert.match(jsx, /noIndex/);
+  assert.ok(!/style=\{\{|ithx-/.test(jsx), 'no inline styles or legacy tokens');
+  assert.equal(NOT_FOUND_TEXT.chapter.index, '404');
+  assert.equal(NOT_FOUND_TEXT.actions.home.href, '/');
+  noRefs(read('src/pages/not-found/not-found.css'), 'not-found.css');
+});
+
+test('projects archive is a featured card plus an outlined grid, all data-driven', () => {
+  const jsx = read('src/pages/projects/ProjectsPage.jsx');
+  const data = read('src/data/projects.js');
+
+  assert.ok(!/animejs|react-icons|useEffect|useRef/.test(jsx), 'no gallery animation, no icon packs');
+  assert.match(jsx, /className="ui-page projects-page"/);
+  assert.match(jsx, /<Card as="section" variant="filled" tone=\{featured\.tone\} className="archive-featured"/);
+  assert.match(jsx, /<Card as="li" variant="outlined" className="archive-card"/);
+  assert.match(jsx, /\{project\.summary\}/, 'summaries live on the records');
+  assert.match(jsx, /<ContactSection kickerLabel=\{contact\.kickerLabel\} titleAccent=\{contact\.titleAccent\} lead=\{contact\.lead\} \/>/);
+  assert.ok(!/projectSummaries|featuredSummary|Selected projects|More from the portfolio|Explore the work/.test(jsx), 'no literal copy');
+
+  const showcase = data.slice(data.indexOf('export const showcaseProjects'));
+  const ids = [...showcase.matchAll(/    id: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['readmate', 'expenseflow', 'translator', 'noor-ul-quran', 'pet-care', 'quickscan']);
+  assert.equal((showcase.match(/    summary:/g) || []).length, 6, 'every archive record has a summary');
+  assert.equal((showcase.match(/    tone: '(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)'/g) || []).length, 6, 'every archive record has a tone');
+  assert.equal((showcase.match(/    featured: true/g) || []).length, 1, 'one featured archive project');
+  assert.equal(PROJECTS_PAGE_TEXT.chapter.index, '02');
+
+  const css = read('src/pages/projects/projects-page.css');
+  noRefs(css, 'projects-page.css');
+  assert.match(css, /@media \(min-width: 700px\)[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(min-width: 1100px\)[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.archive-card__details summary\s*\{[\s\S]*?min-height: 44px/);
+  assert.ok(!/@keyframes|data-theme/.test(css));
+});
+
+test('store links only pass real https store listings', async () => {
+  const { getStoreLinks } = await import('../src/pages/projects/storeLinks.js');
+  assert.deepEqual(getStoreLinks({ storeLinks: { googlePlay: 'https://play.google.com/store/apps/details?id=x', appStore: 'https://apps.apple.com/' } }).map((l) => l.key), ['googlePlay']);
+  assert.deepEqual(getStoreLinks({ storeLinks: { googlePlay: 'http://play.google.com/store/apps/details?id=x' } }), []);
+  assert.deepEqual(getStoreLinks({}), []);
+});
+
+test('project detail pages render the record in a tinted card and WOS on tokens', () => {
+  const jsx = read('src/pages/projects/ProjectDetailPage.jsx');
+  assert.match(jsx, /<Card variant="filled" tone=\{project\.tone\} className="project-detail__hero">/);
+  assert.match(jsx, /<Link to=\{detail\.backHref\} className="project-detail__back">/);
+  assert.match(jsx, /getStoreLinks\(showcase\)/, 'store buttons come from the archive record');
+  assert.match(jsx, /SEO_TEXT\.projectSuffix/);
+  assert.ok(!/style=\{\{/.test(jsx), 'no inline styles');
+  noRefs(read('src/pages/projects/project-detail.css'), 'project-detail.css');
+
+  const wos = read('src/pages/projects/wos.jsx');
+  assert.match(wos, /<Card key=\{id\} variant="outlined" className="wos-arch-card">/);
+  assert.match(wos, /<Card key=\{id\} variant="filled" tone=\{DECISION_TONES\[index % DECISION_TONES\.length\]\} className="wos-decision-card">/);
+  assert.match(wos, /<Card key=\{id\} variant="outlined" className="wos-client-card">/);
+  assert.match(wos, /<Link to=\{cta\.primary\.href\} className="ui-button ui-button--glossy ui-button--md">/);
+  assert.ok(!/view live|Responsibilities on this project|Project navigation|↗ Live/.test(wos), 'WOS copy comes from WOS_TEXT');
+  const wosCss = read('src/pages/projects/wos.css');
+  noRefs(wosCss, 'wos.css');
+  assert.match(wosCss, /\.wos-hero-image-wrap\s*\{[\s\S]*?var\(--pastel-coral\)/, 'WOS keeps its coral tint');
+  assert.ok(existsSync(resolve('public/assets/wos/hero.webp')));
+});

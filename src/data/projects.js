@@ -101,6 +101,10 @@ export const projects = [
 export const showcaseProjects = [
   {
     id: 'readmate',
+    summary:
+      'Your documents, together in one place. Read PDF, Word, Excel, PowerPoint, EPUB, and more; turn images and scans into password-protected PDFs; then work in the full XLSX editor and basic Word editor added in version 2.',
+    tone: 'periwinkle',
+    featured: true,
     name: 'ReadMate',
     eyebrow: 'MOBILE OFFICE · DOCUMENT READER & EDITOR',
     category: 'Mobile office suite · reader & editor',
@@ -129,6 +133,9 @@ export const showcaseProjects = [
   },
   {
     id: 'expenseflow',
+    summary:
+      'One offline-first workspace for personal and business finances, from daily spending to cheque lifecycles.',
+    tone: 'aqua',
     name: 'ExpenseFlow',
     eyebrow: 'PERSONAL FINANCE · MONEY MANAGEMENT',
     category: 'Personal finance & money management',
@@ -155,6 +162,9 @@ export const showcaseProjects = [
   },
   {
     id: 'translator',
+    summary:
+      'Voice, conversation, camera, and text translation for online and offline communication.',
+    tone: 'sky',
     name: 'All Languages Voice Translator',
     eyebrow: 'AI-POWERED · LANGUAGE TRANSLATION',
     category: 'Multilingual communication & AI',
@@ -181,6 +191,9 @@ export const showcaseProjects = [
   },
   {
     id: 'noor-ul-quran',
+    summary:
+      'Quran reading, prayer times, Qibla, and Ramadan tools in one Islamic app, with 10K+ downloads across Android and iOS.',
+    tone: 'mint',
     name: 'Noor ul Quran',
     eyebrow: 'QURAN · PRAYER TIMES · ISLAMIC LIVING',
     category: 'Islamic learning & daily practice',
@@ -208,6 +221,9 @@ export const showcaseProjects = [
   },
   {
     id: 'pet-care',
+    summary:
+      'On-device profiles, care history, daily routines, and reminders for multi-pet households.',
+    tone: 'peach',
     name: 'Pet Care & My Buddy',
     eyebrow: 'OFFLINE PET HEALTH · ROUTINES · REMINDERS',
     category: 'Pet health & daily routines',
@@ -234,6 +250,9 @@ export const showcaseProjects = [
   },
   {
     id: 'quickscan',
+    summary:
+      'Scan QR codes and barcodes, open the right action, or create your own. Works offline on Android, with 10K+ Google Play downloads.',
+    tone: 'yellow',
     name: 'QuickScan',
     eyebrow: 'QR & BARCODE SCANNER · GENERATOR',
     category: 'QR codes, barcodes & scan history',

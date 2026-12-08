@@ -1,0 +1,104 @@
+/* Project detail v2 (non-WOS apps): chapter, hero card, facts. Tokens only. */
+.project-detail {
+  color: var(--on-surface);
+}
+
+.project-detail__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(var(--space-8), 5vw, var(--space-16)) var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-8), 4vw, var(--space-12));
+}
+
+.project-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.project-detail__back:hover {
+  color: var(--on-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.project-detail__back:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.project-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.project-detail__header > .ui-chapter {
+  margin: 0;
+}
+
+.project-detail__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.project-detail__hero {
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+}
+
+.project-detail__media img {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.project-detail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.project-detail__platforms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-detail__facts-label {
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

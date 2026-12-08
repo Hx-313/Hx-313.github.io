@@ -1,5 +1,50 @@
-/* NotFound styles */
-.not-found-container {
-  max-width: var(--max-width);
+/* 404 v2: Dash beside the chapter. Tokens only. */
+.not-found {
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  padding-bottom: clamp(var(--space-16), 8vw, var(--space-24));
+  color: var(--on-surface);
+}
+
+.not-found__inner {
+  max-width: 1180px;
+  min-height: 60vh;
   margin: 0 auto;
+  padding-top: clamp(var(--space-12), 6vw, var(--space-20));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.not-found__mascot {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.not-found__copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.not-found__copy > .ui-chapter {
+  margin: 0;
+}
+
+.not-found__text {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }

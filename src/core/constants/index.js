@@ -16,3 +16,6 @@ export * from './seo/seoText.js';
 export * from './work/workText.js';
 export * from './ui/uiText.js';
 export * from './welcome/welcomeText.js';
+export * from './projects/projectsPageText.js';
+export * from './projects/wosText.js';
+export * from './not-found/notFoundText.js';

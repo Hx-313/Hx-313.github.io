@@ -57,15 +57,11 @@ test('section motion exposes subject-specific choreography with a reduced-motion
   assert.match(css, /animation-delay/);
 });
 
-test('project gallery assigns distinct transitions and removes the post-transition dwell', () => {
+test('the projects archive is static: no gallery scrubbing or wheel gestures', () => {
   const jsx = read('src/pages/projects/ProjectsPage.jsx');
 
-  assert.match(jsx, /from 'animejs'/, 'Anime.js should drive the gallery transition');
-  assert.match(jsx, /reveal: 'radial'/);
-  assert.match(jsx, /reveal: 'horizontal'/);
-  assert.match(jsx, /reveal: 'vertical'/);
-  assert.match(jsx, /WHEEL_GESTURE_GAP/);
-  assert.doesNotMatch(jsx, /DWELL/, 'the old fixed post-transition lock should be removed');
-  assert.match(jsx, /prefers-reduced-motion/);
+  assert.doesNotMatch(jsx, /from 'animejs'/, 'no Anime.js gallery transition');
+  assert.doesNotMatch(jsx, /WHEEL_GESTURE_GAP|DWELL|reveal: '/, 'no wheel-driven reveals');
+  assert.match(jsx, /showcaseProjects\.filter\(\(project\) => !project\.featured\)/);
 });
 

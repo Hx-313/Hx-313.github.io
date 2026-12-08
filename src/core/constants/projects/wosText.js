@@ -1,5 +1,6 @@
 export const WOS_TEXT = Object.freeze({
   nav: Object.freeze({
+    aria: 'Project navigation',
     backLabel: 'Back to projects',
     backHref: '/projects',
   }),
@@ -37,6 +38,7 @@ export const WOS_TEXT = Object.freeze({
     heading: 'My Role',
     title: 'Full-Stack Developer',
     client: 'Webticians, Pakistan',
+    aria: 'Responsibilities on this project',
     scope: Object.freeze([
       'Designed and built the entire 4-surface system architecture',
       'Built the Node.js backend, real-time order pipeline, and multi-tenant data layer',
@@ -78,6 +80,8 @@ export const WOS_TEXT = Object.freeze({
   surfaces: Object.freeze({
     heading: 'Product Surfaces',
     aria: 'WOS product surface screenshots',
+    live: 'Live',
+    liveAria: 'view live',
     items: Object.freeze([
       {
         id: 'admin',

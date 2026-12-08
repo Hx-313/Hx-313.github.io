@@ -14,7 +14,7 @@ export const routes = [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
-      { path: 'projects', element: <ProjectsPage theme="dark" setTheme={() => {}} onNavigate={() => {}} /> },
+      { path: 'projects', element: <ProjectsPage /> },
       { path: '404', element: <NotFound /> },
       {
         path: 'projects/:slug',

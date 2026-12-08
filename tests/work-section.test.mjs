@@ -5,14 +5,14 @@ import { resolve } from 'node:path';
 import { WORK_TEXT } from '../src/core/constants/work/workText.js';
 
 const read = (p) => readFileSync(resolve(p), 'utf8');
-const projectsSource = read('src/data/projects.js');
+const projectsSource = read('src/data/projects.js').split('export const showcaseProjects')[0];
 const homeIds = ['readmate', 'dietify', 'speak', 'expenseflow', 'wos'];
 
 test('home projects are ordered as the mockup grid, with WOS featured and every card toned', () => {
   const positions = homeIds.map((id) => projectsSource.indexOf(`id: '${id}'`));
   assert.ok(positions.every((p) => p >= 0), 'all home projects are present');
   assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'order is readmate, dietify, speak, expenseflow, wos');
-  assert.equal((projectsSource.match(/featured: true/g) ?? []).length, 1, 'exactly one featured record');
+  assert.equal((projectsSource.match(/featured: true/g) ?? []).length, 1, 'exactly one featured home record');
   for (const id of homeIds) {
     const start = projectsSource.indexOf(`id: '${id}'`);
     const record = projectsSource.slice(start, projectsSource.indexOf('\n  },', start));
