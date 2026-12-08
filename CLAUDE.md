@@ -34,9 +34,9 @@ There is no linter or formatter configured. CI (`.github/workflows/ci.yml`) runs
 
 ## How the app is built (big picture)
 - **Static site generation, not a SPA entry.** `src/main.jsx` calls `ViteReactSSG({ routes })`. `src/app/App.jsx` exports the `routes` array; its default `App` component returns `null` and is unused. Every route is pre-rendered at build. Dynamic routes, such as `projects/:slug`, are only pre-rendered if listed in that route's `getStaticPaths`. A new project page needs its slug added there, or it won't exist in `dist/`.
-- **SSR-safe code required.** Pages render in Node during build (`ssgOptions.mock: true`). Guard `window`, `document`, `localStorage`, and `matchMedia` behind effects or client checks. `HomePage` uses an `isClient` flag for this.
-- **Layout shell:** `src/app/Layout.jsx` wraps every route with the background, `SiteHeader`, `<main>`, and `SiteFooter`. Theme state comes from `src/shared/theme/useTheme.js` (System/Light/Dark, stored in `localStorage` key `portfolio-theme`). Colors are CSS variables in `src/shared/theme/tokens.css`.
-- **Home page** (`src/modules/home/presentation/HomePage.jsx`) mounts the sections in a fixed order. That order is locked and asserted by `tests/portfolio-flow.test.mjs`.
+- **SSR-safe code required.** Pages render in Node during build (`ssgOptions.mock: true`). Guard `window`, `document`, `localStorage`, and `matchMedia` behind effects (see `SectionReveal`, `ScrollToTop`, `useTheme`).
+- **Layout shell:** `src/app/Layout.jsx` wraps every route with the background, `ScrollToTop`, `SiteHeader`, `<main>`, and `SiteFooter`. Theme state comes from `src/shared/theme/useTheme.js` (System/Light/Dark, stored in `localStorage` key `portfolio-theme`). Colors are CSS variables in `src/shared/theme/tokens.css`.
+- **Home page** (`src/modules/home/presentation/HomePage.jsx`) mounts `Hero`, the sections inside `SectionReveal`, and `WelcomeCenter`, in a fixed order. That order is locked and asserted by `tests/portfolio-flow.test.mjs`.
 - **Feature modules** (`src/modules/<feature>/`) use `domain/` (data), `application/` (hooks), and `presentation/` (JSX plus co-located CSS). Standalone routes live in `src/pages/`. The WOS case study is `src/pages/projects/wos.jsx`, selected inside `ProjectDetailPage` when `slug === 'wos'`.
 - **Content pipeline:**
   - All user-facing copy lives in `src/core/constants/<module>/*Text.js` as frozen objects, re-exported from `src/core/constants/index.js`.
@@ -49,11 +49,7 @@ There is no linter or formatter configured. CI (`.github/workflows/ci.yml`) runs
 ## Tests are source-contract tests
 `tests/*.test.mjs` do not render React. They read source files as text (`readFileSync`) and assert on markers, regexes, ordering, and constants. Renaming a component, moving a file, or rewording a constant can fail tests even when the UI is fine. When refactoring, update the matching test in the same change.
 
-Two kinds of file in `tests/` don't run under `npm test`:
-- the `*.py` Playwright scripts
-- the `*.mjs` files without `.test`
-
-Some tests only check components that are no longer mounted.
+Every file in `tests/` is a `*.test.mjs` contract test (the old Playwright scripts for retired components were removed in Phase 7).
 
 ## Redesign v2 in progress (read before UI work)
 The current dark-green HUD, globe, and command-center look is being replaced. The approved direction, phases, and parked decisions are in:
@@ -61,9 +57,9 @@ The current dark-green HUD, globe, and command-center look is being replaced. Th
 - `memory/decisions.md`, the owner's decision log.
 - Mockup: https://claude.ai/artifact/LobU9yFpxtyQMK7RtEwHiE
 
-Fixed inputs: content and section order stay. Visuals, both themes, section treatment, and motion are being replaced. There is no intro sequence. Dash and Aero mascots stay but are redrawn as SVG. Package detail pages are added. Niche SEO comes in Stage 2.
+Fixed inputs: content and section order stay. Visuals, both themes, section treatment, and motion are being replaced. There is no intro sequence (removed in Phase 7, together with `animejs`). Dash and Aero mascots stay as the v1 art on v2 tokens. Package detail pages are added (Phase 6b). Niche SEO comes in Stage 2.
 
-About a third of `src/` is unreachable from `src/main.jsx`. Examples: `src/components/Mascots.jsx`, `MascotCrew.jsx`, `HolographicGlobe.jsx` (the only `three` import), and the thesis and client-story sections. The `motion` dependency has zero imports. Check reachability before editing a file you think is live.
+Status (2026-12-08): Phases 0–7 are done on `redesign/v2-*` branches; Phase 6b (packages, route parked), Phase 8 (QA and release) and Stage 2 remain. Dependencies are down to react, react-dom, react-router-dom and react-icons. Check `docs/component-registry.md` before editing a file you think is live.
 
 ## Product direction
 HX313 is Hafiz Ali Abdullah's software-engineering portfolio for potential clients and employers evaluating shipped mobile, SaaS, backend, and product-engineering work. It must stay professional, legible, accessible, and conversion-oriented. The v2 language mixes several sources:

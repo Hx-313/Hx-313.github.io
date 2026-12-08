@@ -1,4 +1,6 @@
 export const SEO_TEXT = Object.freeze({
+  homeTitle: 'Hafiz Ali Abdullah — Flutter & Node.js Developer',
+  homeDescription: 'Hafiz Ali Abdullah — Flutter developer & Node.js engineer. Production apps for Android and iOS, plus APIs and dashboards. 15+ apps shipped, 100K+ downloads.',
   defaultTitle: 'Hafiz Ali Abdullah | Mobile + Node.js Developer',
   defaultDescription:
     'Hafiz Ali Abdullah builds Flutter mobile applications, Node.js backends, APIs, dashboards, and connected operational systems.',

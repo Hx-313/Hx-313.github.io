@@ -12,7 +12,7 @@ const tokens = read('src/shared/theme/tokens.css');
 
 test('v2 mascots replace the v1 components but keep the v1 art', () => {
   assert.equal(existsSync(resolve('src/components/mascots')), false, 'v1 files are retired');
-  assert.match(read('src/modules/home/presentation/opening/OpeningExperience.jsx'), /from '\.\.\/\.\.\/\.\.\/\.\.\/shared\/mascots\/index\.js'/);
+  assert.equal(existsSync(resolve('src/modules/home/presentation/opening')), false, 'the intro is retired (Phase 7)');
   // Signature v1 parts, by the owner's decision ("old design with some improvements").
   for (const marker of ['Jet thruster trails', 'Cyber antennae', 'Rear wing fins', 'HX313']) assert.ok(dash.includes(marker), `Dash keeps: ${marker}`);
   for (const marker of ['Floating halo', 'Ear pods', 'Titanium sphere', 'Hx313']) assert.ok(aero.includes(marker), `Aero keeps: ${marker}`);
@@ -27,7 +27,7 @@ test('each mascot keeps only the expressions in use, with the shared names alias
   for (const src of [dash, aero]) {
     assert.match(src, /export default function \w+\(\{ expression = 'idle', pose, size = 160, label, animated = true, className \}\)/);
     assert.match(src, /<BlinkEyes /, 'open-eyed faces have a blink frame');
-    assert.match(src, /data-opening-arm="(dash|aero)"/, 'the intro can still find the presenting arm');
+    assert.doesNotMatch(src, /data-opening/, 'no intro hooks left in the art');
   }
 });
 

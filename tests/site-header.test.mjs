@@ -74,8 +74,7 @@ test('header.css is sticky, on tokens, and collapses to the menu button under 90
   assert.deepEqual(remOutsideType, [], 'spacing comes from --space-* tokens');
 });
 
-test('home.css no longer styles the header or the theme toggle', () => {
+test('home.css no longer styles the header, the theme toggle or the intro shell', () => {
   assert.ok(!/\.theme-toggle/.test(homeCss), 'theme toggle styles live in header.css');
-  assert.ok(!/heroContentAssemble/.test(homeCss), 'the undefined header keyframe is gone');
-  assert.match(homeCss, /\.site-experience\.is-ready\s*\{[\s\S]*?transform:\s*none/, 'ready experience releases its transform containing block');
+  assert.ok(!/heroContentAssemble|site-experience/.test(homeCss), 'the intro shell and its keyframe are gone');
 });

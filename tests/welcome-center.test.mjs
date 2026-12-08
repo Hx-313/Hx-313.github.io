@@ -56,7 +56,7 @@ test('Welcome Center is an accessible modal that never opens itself', () => {
   assert.match(jsx, /sessionStorage/);
   assert.equal((jsx.match(/showModal\(\)/g) || []).length, 1, 'only the launcher opens the dialog');
   assert.doesNotMatch(jsx, /useEffect\(\(\) => \{[^}]*showModal/, 'never auto-opens');
-  assert.match(read('src/modules/home/presentation/HomePage.jsx'), /\{isSiteReady && <WelcomeCenter \/>\}/);
+  assert.match(read('src/modules/home/presentation/HomePage.jsx'), /<WelcomeCenter \/>/);
 });
 
 test('Welcome Center copy and colors come from constants and tokens', () => {

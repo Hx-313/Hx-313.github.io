@@ -41,20 +41,18 @@ test('portfolio sections are honest, accessible, and motion-addressable', () => 
   assert.doesNotMatch(read('src/modules/home/presentation/HomePage.jsx'), /TestimonialsSection/);
 });
 
-test('section motion exposes subject-specific choreography with a reduced-motion path', () => {
+test('section motion reveals each section once, on tokens, with a reduced-motion path', () => {
   const jsx = read('src/shared/motion/SectionReveal.jsx');
   const css = read('src/shared/motion/section-motion.css');
 
-  for (const subject of ['projects', 'about', 'services', 'domains', 'certifications', 'tools', 'contact']) {
-    assert.match(jsx, new RegExp(subject), `${subject} should be a supported motion subject`);
-    assert.match(css, new RegExp(`section-reveal--${subject}`), `${subject} should have its own motion treatment`);
-  }
-
   assert.match(jsx, /IntersectionObserver/);
-  assert.match(jsx, /setIsVisible\(entry\.isIntersecting\)/, 'section choreography should replay when sections re-enter the viewport');
+  assert.match(jsx, /observer\.disconnect\(\);\s*\}/, 'reveal happens once: the observer disconnects after the first entry');
   assert.match(jsx, /prefers-reduced-motion/);
+  assert.match(jsx, /data-reveal=\{state\}/, 'state rides on a data attribute so the pre-rendered HTML stays visible');
+  assert.doesNotMatch(jsx, /subject|SECTION_SUBJECTS/, 'per-subject choreography is gone');
+  assert.match(css, /\.section-reveal\[data-reveal='visible'\] \{[\s\S]*?600ms var\(--ease-out-expo\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /animation-delay/);
+  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}|cubic-bezier|will-change/, 'tokens only');
 });
 
 test('the projects archive is static: no gallery scrubbing or wheel gestures', () => {

@@ -131,7 +131,7 @@ export default function Aero({ expression = 'idle', pose, size = 160, label, ani
 
             {/* Ear pods with fins and beacons; the right one presents */}
             <Pod x={56} flip={1} />
-            <g data-opening-arm="aero" transform={presenting ? 'rotate(-18 272 169)' : undefined}>
+            <g transform={presenting ? 'rotate(-18 272 169)' : undefined}>
               <Pod x={264} flip={-1} />
             </g>
 

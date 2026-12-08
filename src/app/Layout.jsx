@@ -12,13 +12,11 @@ export default function Layout() {
     <div className="home-page">
       <AmbientBackground />
       <ScrollToTop />
-      <div className="site-experience is-ready">
-        <SiteHeader theme={theme} setTheme={setTheme} />
-        <main id="top">
-          <Outlet />
-        </main>
-        <SiteFooter />
-      </div>
+      <SiteHeader theme={theme} setTheme={setTheme} />
+      <main id="top">
+        <Outlet />
+      </main>
+      <SiteFooter />
     </div>
   );
 }

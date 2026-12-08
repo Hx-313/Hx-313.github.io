@@ -1,51 +1,12 @@
+/* Home shell: the page sits on the ambient background; sections bring their own styles. */
 .home-page {
   min-height: 100dvh;
   overflow-x: clip;
   background: transparent;
-  color: var(--color-foreground);
-  transition: color 350ms ease;
+  color: var(--on-surface);
 }
 
-.site-experience {
-  opacity: 0;
-  transform: translate3d(0, 8vh, 0) scale(0.965);
-  filter: blur(8px);
-  pointer-events: none;
-  will-change: transform, opacity, filter;
-}
-
-.site-experience.is-handoff {
-  opacity: 0.9;
-  transform: translate3d(0, 1vh, 0) scale(0.994);
-  filter: blur(1.5px);
-  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out), filter 600ms var(--ease-out);
-}
-
-.site-experience.is-handoff .site-header,
-.site-experience.is-handoff .hero-content,
-.site-experience.is-handoff .hero-crew,
-.site-experience.is-handoff .hero-proof {
-  opacity: 0;
-}
-
-.site-experience.is-ready {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  pointer-events: auto;
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), filter 320ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-experience,
-  .site-experience.is-handoff,
-  .site-experience.is-ready {
-    transition-duration: 160ms;
-  }
-
-  .site-experience.is-handoff,
-  .site-experience.is-ready {
-    transform: none;
-    filter: none;
-  }
+.section-anchor-compat {
+  display: block;
+  height: 0;
 }

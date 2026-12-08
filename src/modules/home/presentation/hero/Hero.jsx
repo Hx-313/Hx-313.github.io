@@ -7,12 +7,9 @@ import './hero.css';
 
 const openWelcome = () => window.dispatchEvent(new Event(WELCOME_OPEN_EVENT));
 
-export default function Hero({ revealed = false, transitioning = false }) {
+export default function Hero() {
   return (
-    <section
-      className={`hero ${revealed ? 'is-revealed' : ''} ${transitioning ? 'is-transitioning' : ''}`}
-      aria-labelledby="hero-title"
-    >
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
         <div className="hero-crew hero-crew--aero" data-hero-enter style={{ '--hero-enter-delay': '120ms' }}>
           <button type="button" className="hero-crew__button" aria-label={HERO_TEXT.crew.aria} onClick={openWelcome}>

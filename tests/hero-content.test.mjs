@@ -37,8 +37,7 @@ test('Hero uses the mascot crew as its visual and routes Aero to the Welcome Cen
   assert.match(hero, /<button type="button" className="hero-crew__button" aria-label=\{HERO_TEXT\.crew\.aria\}/);
   assert.match(hero, /WELCOME_OPEN_EVENT/, 'Aero opens the Welcome Center through the shared event');
   assert.ok(!/HeroVisual|LoopVideo|HERO_GLOBE_VIDEO|marquee|orbitVisual/.test(hero), 'Globe, arcs and marquee are gone');
-  assert.ok(hero.includes("className={`hero ") && hero.includes('is-revealed') && hero.includes('is-transitioning'),
-    'Keeps the .hero class and the intro handoff states');
+  assert.match(hero, /<section className="hero" aria-labelledby="hero-title">/, 'No intro hand-off states: the hero enters on load');
 });
 
 test('HeroProof renders the profile facts and the shipped-apps strip from data', () => {
@@ -76,9 +75,10 @@ test('hero.css follows the theme, uses tokens only, and animates transform/opaci
   }
 });
 
-test('HomePage starts with opening intro hook experience', () => {
+test('HomePage mounts the sections directly, with no intro state', () => {
   const homePage = read('src/modules/home/presentation/HomePage.jsx');
 
-  assert.ok(homePage.includes("initialExperienceState = 'intro'"), 'Starts with the intro hook experience');
-  assert.ok(homePage.includes("transitioning={experienceState === 'handoff'}"), 'Passes handoff state into the hero');
+  assert.ok(!/OpeningExperience|experienceState|useState|isSiteReady/.test(homePage), 'No intro, no hand-off state');
+  assert.match(homePage, /<Hero \/>/);
+  assert.match(homePage, /<WelcomeCenter \/>/, 'The Welcome Center mounts with the page');
 });

@@ -128,7 +128,7 @@ export default function Dash({ expression = 'idle', pose, size = 160, label, ani
             <path d="M 62,216 L 52,205" stroke={T.armorNight} strokeWidth="4" strokeLinecap="round" />
 
             {/* Right arm: down at rest, raised to present */}
-            <g data-opening-arm="dash">
+            <g>
               <circle cx="218" cy="240" r="12" fill={white} stroke={T.shellLine} strokeWidth="1.5" />
               {raised ? (
                 <>
