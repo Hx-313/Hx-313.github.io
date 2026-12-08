@@ -329,6 +329,19 @@ a.contact-route:active {
   font-weight: var(--font-weight-semibold);
 }
 
+.contact-route__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-surface);
+  text-decoration: none;
+}
+
+.contact-route__mail:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .contact-route__value {
   color: var(--on-surface-muted);
   font-family: var(--font-mono);

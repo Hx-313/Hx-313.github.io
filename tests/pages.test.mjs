@@ -102,3 +102,22 @@ test('project detail pages render the record in a tinted card and WOS on tokens'
   assert.match(wosCss, /\.wos-hero-image-wrap\s*\{[\s\S]*?var\(--pastel-coral\)/, 'WOS keeps its coral tint');
   assert.ok(existsSync(resolve('public/assets/wos/hero.webp')));
 });
+
+test('Phase 8 QA: skip link, contact heading levels, email route target', () => {
+  const layout = read('src/app/Layout.jsx');
+  const ui = read('src/shared/ui/ui.css');
+  assert.match(layout, /<a className="ui-skip-link" href="#top">\{UI_TEXT\.skipLink\}<\/a>\s*<AmbientBackground \/>/, 'the skip link is the first thing in the page');
+  assert.match(layout, /<main id="top">/);
+  assert.match(ui, /\.ui-skip-link:focus-visible \{[\s\S]*?transform: none;/, 'skip link appears on focus');
+
+  const section = read('src/modules/contact/presentation/ContactSection.jsx');
+  assert.match(section, /const headingTag = titleTag === 'h1' \? 'h2' : 'h3';/);
+  assert.match(section, /<ContactForm headingTag=\{headingTag\} \/>/);
+  assert.match(section, /<ContactChannels headingTag=\{headingTag\} \/>/);
+  assert.match(read('src/modules/contact/presentation/ContactForm.jsx'), /<Heading className="contact-form__title"/);
+  assert.match(read('src/modules/contact/presentation/ContactChannels.jsx'), /<Heading className="ui-card__title contact-fast__title">/);
+  assert.match(read('src/modules/contact/presentation/contact.css'), /\.contact-route__mail \{[\s\S]*?min-height: 44px;/);
+
+  assert.equal(existsSync('src/core/constants/intro'), false, 'intro copy retired with the intro');
+});
+

@@ -80,7 +80,7 @@ test('ContactSection, ContactChannels and ContactForm render the v2 funnel from 
   assert.match(sectionJsx, /<section id="contact" className=\{`contact \$\{className\}`\.trim\(\)\} aria-labelledby="contact-heading" data-section="contact">/);
   assert.match(sectionJsx, /<ChapterHeader index=\{kickerIndex\} label=\{kickerLabel\} \/>/);
   assert.match(sectionJsx, /<span className="contact-title__pill">\{titleAccent\}<\/span>/);
-  assert.match(sectionJsx, /<ContactForm \/>\s*<ContactChannels \/>/);
+  assert.match(sectionJsx, /<ContactForm headingTag=\{headingTag\} \/>\s*<ContactChannels headingTag=\{headingTag\} \/>/, 'children take the heading level below the chapter title');
 
   // Routes column
   assert.match(channelsJsx, /<Card variant="filled" tone="lime" interactive className="contact-fast">/, 'the fast-track call is the one card');

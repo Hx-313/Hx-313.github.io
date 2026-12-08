@@ -1,4 +1,5 @@
 export const UI_TEXT = Object.freeze({
+  skipLink: 'Skip to content',
   copyEmail: Object.freeze({
     copy: 'Copy',
     copied: 'Copied ✓',

@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  INTRO_TEXT,
   HERO_TEXT,
   ABOUT_TEXT,
   SERVICES_TEXT,
@@ -17,7 +16,6 @@ import {
 } from '../src/core/constants/index.js';
 
 test('constants index exports all required feature constants', () => {
-  assert.ok(INTRO_TEXT, 'INTRO_TEXT should be exported');
   assert.ok(HERO_TEXT, 'HERO_TEXT should be exported');
   assert.ok(ABOUT_TEXT, 'ABOUT_TEXT should be exported');
   assert.ok(SERVICES_TEXT, 'SERVICES_TEXT should be exported');
@@ -33,7 +31,6 @@ test('constants index exports all required feature constants', () => {
 });
 
 test('constants contracts are immutable (frozen)', () => {
-  assert.ok(Object.isFrozen(INTRO_TEXT), 'INTRO_TEXT must be frozen');
   assert.ok(Object.isFrozen(HERO_TEXT), 'HERO_TEXT must be frozen');
   assert.ok(Object.isFrozen(ABOUT_TEXT), 'ABOUT_TEXT must be frozen');
   assert.ok(Object.isFrozen(SERVICES_TEXT), 'SERVICES_TEXT must be frozen');
@@ -50,8 +47,6 @@ test('hero and intro text structures contain essential properties', () => {
   assert.ok(typeof HERO_TEXT.kicker === 'string' && HERO_TEXT.kicker.length > 0);
   assert.ok(typeof HERO_TEXT.title.combined === 'string');
   assert.ok(Array.isArray(HERO_TEXT.facts) && HERO_TEXT.facts.length === 4);
-  assert.ok(Array.isArray(INTRO_TEXT.statements) && INTRO_TEXT.statements.length === 3);
-  assert.ok(typeof INTRO_TEXT.bootHud.ready === 'string');
 });
 
 test('seo text contains metadata for search indexing', () => {

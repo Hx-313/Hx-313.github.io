@@ -2,7 +2,6 @@
 export * from './links.js';
 
 // Module-wise text constants
-export * from './intro/introText.js';
 export * from './hero/heroText.js';
 export * from './about/aboutText.js';
 export * from './services/servicesText.js';

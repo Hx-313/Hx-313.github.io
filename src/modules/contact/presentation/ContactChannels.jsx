@@ -2,7 +2,7 @@ import { CONTACT_CHANNELS, CONTACT_TEXT, TELEMETRY_DATA } from '../domain/contac
 import Card from '../../../shared/ui/Card.jsx';
 import CopyEmail from '../../../shared/ui/CopyEmail.jsx';
 
-export default function ContactChannels() {
+export default function ContactChannels({ headingTag: Heading = 'h3' }) {
   const { meeting, whatsapp, phone, email, socials } = CONTACT_CHANNELS;
   const { routesIntro, telemetryLabels, aria } = CONTACT_TEXT;
 
@@ -14,7 +14,7 @@ export default function ContactChannels() {
 
       <Card variant="filled" tone="lime" interactive className="contact-fast">
         <span className="ui-card__label">{meeting.badge}</span>
-        <h3 className="ui-card__title contact-fast__title">
+        <Heading className="ui-card__title contact-fast__title">
           <a
             className="ui-card__link"
             href={meeting.link}
@@ -24,7 +24,7 @@ export default function ContactChannels() {
           >
             {meeting.title} <span className="ui-card__arrow" aria-hidden="true">↗</span>
           </a>
-        </h3>
+        </Heading>
         <p className="ui-card__text">{meeting.description}</p>
       </Card>
 

@@ -15,6 +15,8 @@ export default function ContactSection({
   className = '',
 } = {}) {
   const Title = titleTag;
+  // Headings inside the chapter sit one level below the chapter title (h2 on /contact, h3 on the home page).
+  const headingTag = titleTag === 'h1' ? 'h2' : 'h3';
 
   return (
     <section id="contact" className={`contact ${className}`.trim()} aria-labelledby="contact-heading" data-section="contact">
@@ -30,8 +32,8 @@ export default function ContactSection({
         </div>
 
         <div className="contact-grid">
-          <ContactForm />
-          <ContactChannels />
+          <ContactForm headingTag={headingTag} />
+          <ContactChannels headingTag={headingTag} />
         </div>
       </div>
     </section>

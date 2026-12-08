@@ -4,12 +4,14 @@ import SiteHeader from '../modules/home/presentation/header/SiteHeader.jsx';
 import SiteFooter from '../modules/footer/presentation/SiteFooter.jsx';
 import { useTheme } from '../shared/theme/useTheme.js';
 import ScrollToTop from './ScrollToTop.jsx';
+import { UI_TEXT } from '../core/constants/ui/uiText.js';
 
 export default function Layout() {
   const { theme, setTheme } = useTheme();
 
   return (
     <div className="home-page">
+      <a className="ui-skip-link" href="#top">{UI_TEXT.skipLink}</a>
       <AmbientBackground />
       <ScrollToTop />
       <SiteHeader theme={theme} setTheme={setTheme} />

@@ -2,14 +2,14 @@ import { useContactForm } from '../application/useContactForm.js';
 import { PROJECT_CATEGORIES, CONTACT_TEXT } from '../domain/contactData.js';
 import Button from '../../../shared/ui/Button.jsx';
 
-export default function ContactForm() {
+export default function ContactForm({ headingTag: Heading = 'h3' }) {
   const { formData, errors, isDraftReady, handleChange, handleSubmit } = useContactForm();
   const { form } = CONTACT_TEXT;
 
   return (
     <div className="contact-form">
       <div className="contact-form__header">
-        <h3 className="contact-form__title" id="contact-form-title">{form.title}</h3>
+        <Heading className="contact-form__title" id="contact-form-title">{form.title}</Heading>
         <p className="contact-form__subtitle">{form.subtitle}</p>
       </div>
 
