@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets for solithx.com (Workers Builds: hx-313-github-io).
+// Without this file Cloudflare guessed a single-page-app setup, so every unknown URL returned the home
+// page with status 200 (a soft 404 for search engines). Here unknown URLs get dist/404.html (written by
+// scripts/copy-404.mjs, noindex) with a real 404 status, and /about style paths redirect to /about/.
+{
+  "name": "hx-313-github-io",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
