@@ -2,76 +2,59 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { ABOUT_TEXT } from '../src/core/constants/about/aboutText.js';
 
-test('aboutData exports frozen contract with headline, paragraphs, stats, and metadata', async () => {
-  const { aboutData, aboutHeadline, aboutParagraphs, aboutStats } = await import(
-    '../src/modules/about/domain/aboutData.js'
-  );
+const read = (p) => readFileSync(resolve(p), 'utf8');
 
-  assert.ok(aboutData, 'aboutData is exported');
-  assert.ok(Object.isFrozen(aboutData), 'aboutData is frozen');
+test('ABOUT_TEXT keeps the approved headline, the pill sentence and the three stats', () => {
+  assert.equal(ABOUT_TEXT.headline.lead, 'Mobile first, systems included,');
+  assert.equal(ABOUT_TEXT.headline.soft, 'built to last.');
+  assert.equal(ABOUT_TEXT.headline.combined, `${ABOUT_TEXT.headline.lead} ${ABOUT_TEXT.headline.soft}`);
 
-  // Verify Headline
-  assert.equal(aboutHeadline.length, 3);
-  assert.equal(aboutHeadline[0], 'Mobile first,');
-  assert.equal(aboutHeadline[1], 'systems included,');
-  assert.equal(aboutHeadline[2], 'built to last.');
+  const pills = ABOUT_TEXT.spans.filter((part) => part.tone);
+  assert.deepEqual(pills.map((p) => p.text), ['customer-facing apps', 'internal workflows', 'dashboards', 'connected systems']);
+  assert.ok(pills.every((p) => ['lime', 'yellow', 'pink', 'sky', 'mint'].includes(p.tone)), 'pill tones are pastel roles');
+  assert.equal(ABOUT_TEXT.spans.map((p) => p.text + (p.after ?? '')).join(''),
+    'My work spans customer-facing apps, internal workflows, dashboards, and connected systems — always shaped around the way people actually use them.');
 
-  // Verify Body Copy
-  assert.equal(aboutParagraphs.length, 3);
-  assert.match(aboutParagraphs[0], /Flutter and native Android technologies/);
-  assert.match(aboutParagraphs[1], /customer-facing apps, internal workflows/);
-  assert.match(aboutParagraphs[2], /OnlineOrder\.pk \/ WOS/);
-
-  // Verify Stats
-  assert.equal(aboutStats.length, 3);
-  const systemsStat = aboutStats.find((s) => s.id === 'systems');
-  assert.ok(systemsStat);
-  assert.equal(systemsStat.targetNumber, 1);
-  assert.equal(systemsStat.highlight, true);
+  assert.deepEqual(ABOUT_TEXT.stats.map((s) => [s.label, s.value]),
+    [['Apps shipped', '15+'], ['Downloads', '100k+'], ['Connected system built', '01']]);
+  assert.match(ABOUT_TEXT.featured.product, /OnlineOrder\.pk \/ WOS/);
+  assert.equal(ABOUT_TEXT.featured.href, '/projects/wos/');
+  assert.equal(ABOUT_TEXT.chapter.index, '01');
 });
 
-test('AboutSection component renders headline, grid narrative, and technical kpi stats', () => {
-  const jsx = readFileSync(resolve('src/modules/about/presentation/AboutSection.jsx'), 'utf8');
+test('AboutSection renders chapter, headline, pill sentence, copy, credit and stats from constants', () => {
+  const jsx = read('src/modules/about/presentation/AboutSection.jsx');
 
-  assert.match(jsx, /id="about"/, 'Section must have #about id');
-  assert.match(jsx, /about-section/);
-  assert.match(jsx, /about-headline/);
-  assert.match(jsx, /about-grid/);
-  assert.match(jsx, /about-copy/);
-  assert.match(jsx, /about-credit/);
+  assert.match(jsx, /<section id="about" className="about" aria-labelledby="about-heading"/);
+  assert.match(jsx, /<ChapterHeader index=\{ABOUT_TEXT\.chapter\.index\} label=\{ABOUT_TEXT\.chapter\.label\}/);
+  assert.match(jsx, /<Heading id="about-heading" className="ui-chapter-title">/, 'heading tag is configurable for /about');
+  assert.match(jsx, /ABOUT_TEXT\.headline\.lead/);
+  assert.match(jsx, /ABOUT_TEXT\.spans\.map/);
+  assert.match(jsx, /about-pill--\$\{part\.tone\}/);
+  assert.match(jsx, /className="about-pill-group"[\s\S]*?\{part\.after\}/, 'punctuation stays glued to its pill');
+  assert.match(jsx, /ABOUT_TEXT\.paragraphs\.map/);
+  assert.match(jsx, /<Link to=\{ABOUT_TEXT\.featured\.href\} className="about-signal-closing">/);
   assert.match(jsx, /ABOUT_TEXT\.credit\.name/);
   assert.match(jsx, /ABOUT_TEXT\.credit\.title/);
-  assert.match(jsx, /about-kpis/);
-  assert.match(jsx, /about-signal-closing/);
+  assert.match(jsx, /<dl className="about-stats" aria-label=\{ABOUT_TEXT\.aria\.stats\}>/);
+  assert.ok(!/IntersectionObserver|requestAnimationFrame|useState/.test(jsx), 'no count-up script; the numbers are static');
+  assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy in JSX');
 });
 
-test('AboutSection and aboutData contain strictly zero // pseudo-comment text in UI copy', async () => {
-  const { aboutData } = await import('../src/modules/about/domain/aboutData.js');
-  const jsx = readFileSync(resolve('src/modules/about/presentation/AboutSection.jsx'), 'utf8');
+test('about.css uses tokens only and reads in both themes', () => {
+  const css = read('src/modules/about/presentation/about.css');
 
-  // Verify all string fields in exported domain data do not contain '//'
-  const checkStrings = (val) => {
-    if (typeof val === 'string') {
-      assert.ok(!val.includes('//'), `String in aboutData must not contain '//': ${val}`);
-    } else if (Array.isArray(val)) {
-      val.forEach(checkStrings);
-    } else if (val && typeof val === 'object') {
-      Object.values(val).forEach(checkStrings);
-    }
-  };
-
-  checkStrings(aboutData);
-
-  // Verify visible JSX text nodes don't contain raw `//`
-  const renderedTextOnly = jsx
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/\/\*[\s\S]*?\*\//g, '') // remove block comments
-    .replace(/\/\/.*/g, ''); // remove single-line comments in JS
-
-  assert.ok(
-    !renderedTextOnly.includes('//'),
-    'AboutSection JSX should not contain hardcoded "//" in visible markup'
-  );
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no hex colors');
+  assert.ok(!/var\(--(ref|color|ithx)-/.test(css), 'roles only, no reference or v1 tokens');
+  assert.match(css, /scroll-margin-top:\s*var\(--header-offset/);
+  for (const tone of ['sky', 'yellow', 'pink', 'lime']) {
+    assert.match(css, new RegExp(`\\.about-pill--${tone} \\{ background: var\\(--pastel-${tone}\\); \\}`));
+  }
+  assert.match(css, /\.about-pill\s*\{[\s\S]*?color: var\(--on-pastel\)/, 'pill text uses the on-pastel role');
+  assert.match(css, /\.about-stats\s*\{[\s\S]*?background: var\(--surface-raised\)/);
+  assert.match(css, /\.about-signal-closing:focus-visible/);
+  assert.match(css, /@media \(min-width: 768px\)[\s\S]*\.about-grid\s*\{[\s\S]*grid-template-columns: minmax\(0, 1\.2fr\)/, 'copy and stats sit side by side from 768px');
+  assert.ok(!/@keyframes/.test(css), 'no animation in the section itself (SectionReveal handles entry)');
 });

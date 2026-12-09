@@ -1,48 +1,5 @@
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { FiMail } from 'react-icons/fi';
-import { contactLinks, siteLinks } from '../../../../core/constants.js';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
-
-const SOCIAL_LINKS = [
-  {
-    label: HERO_TEXT.socials.github,
-    href: siteLinks.github,
-    icon: FaGithub,
-    external: true,
-  },
-  {
-    label: HERO_TEXT.socials.linkedin,
-    href: siteLinks.linkedin,
-    icon: FaLinkedinIn,
-    external: true,
-  },
-  {
-    label: HERO_TEXT.socials.email,
-    href: contactLinks.email,
-    icon: FiMail,
-    external: false,
-  },
-];
-
-export function HeroSocials() {
-  return (
-    <nav className="hero-socials" aria-label={HERO_TEXT.aria.socialLinks}>
-      {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-        <a
-          key={label}
-          className="hero-social-link"
-          href={href}
-          target={external ? '_blank' : undefined}
-          rel={external ? 'noopener noreferrer' : undefined}
-          aria-label={label}
-        >
-          <Icon aria-hidden="true" focusable="false" />
-          <span>{label}</span>
-        </a>
-      ))}
-    </nav>
-  );
-}
+import Button from '../../../../shared/ui/Button.jsx';
 
 export default function HeroContent() {
   return (
@@ -52,7 +9,7 @@ export default function HeroContent() {
       </p>
 
       <h1 id="hero-title" className="hero-title" data-hero-enter style={{ '--hero-enter-delay': '80ms' }}>
-        <span>{HERO_TEXT.title.prefix}</span>
+        <span>{HERO_TEXT.title.prefix}</span>{' '}
         <strong>{HERO_TEXT.title.highlight}</strong>
       </h1>
 
@@ -61,16 +18,13 @@ export default function HeroContent() {
       </p>
 
       <div className="hero-actions" data-hero-enter style={{ '--hero-enter-delay': '280ms' }}>
-        <a className="hero-action hero-action--primary" href="#projects">
-          <span>{HERO_TEXT.actions.seeWork}</span>
-          <span aria-hidden="true">↘</span>
-        </a>
-        <a className="hero-action hero-action--secondary" href="#contact">
-          <span>{HERO_TEXT.actions.letPlan}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <Button variant="glossy" className="hero-action" href="#projects" trailing="↘">
+          {HERO_TEXT.actions.seeWork}
+        </Button>
+        <Button variant="outline" className="hero-action" href="#contact" trailing="↗">
+          {HERO_TEXT.actions.letPlan}
+        </Button>
       </div>
-
     </div>
   );
 }

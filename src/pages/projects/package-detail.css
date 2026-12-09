@@ -1,0 +1,524 @@
+/* Package detail (/projects/<pub-name>): chapter, tinted install card with live stats, numbered sections. Tokens only. */
+.pkg {
+  color: var(--on-surface);
+}
+
+.pkg__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(var(--space-8), 5vw, var(--space-16)) var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-10), 5vw, var(--space-16));
+}
+
+.pkg__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.pkg__back:hover {
+  color: var(--on-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.pkg__back:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.pkg__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pkg__header > .ui-chapter {
+  margin: 0;
+}
+
+.pkg__title {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.75rem, 1rem + 3.2vw, 3.75rem);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.pkg__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ── Hero card: install, links, live stats ─────────── */
+.pkg-hero {
+  gap: var(--space-6);
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  border-radius: var(--radius-xl);
+}
+
+.pkg-install {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pkg-install__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.pkg-install__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+}
+
+.pkg-install__command {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Inside the tinted card the install pill is the ink surface, so the ink button flips to the card colour. */
+.pkg-install__row .ui-button--ink {
+  background: var(--card-bg);
+  color: var(--on-pastel);
+  border-color: var(--on-pastel);
+}
+
+.pkg-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pkg-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding-top: var(--space-5);
+  border-top: 1px dashed var(--on-pastel);
+}
+
+.pkg-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pkg-stat__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.pkg-stat__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pkg-stat__detail {
+  margin-left: var(--space-1);
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-label);
+  color: var(--on-surface-muted);
+}
+
+.pkg-stats__note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--on-surface-muted);
+}
+
+/* ── Facts row ─────────────────────────────────────── */
+.pkg-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.pkg-facts dt {
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pkg-facts dd {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.pkg-facts__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Sections ──────────────────────────────────────── */
+.pkg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.pkg-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.pkg-prose {
+  max-width: 68ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.pkg-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-feature {
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.pkg-feature__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.pkg-feature__text {
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.pkg-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.pkg-step__index {
+  display: inline-grid;
+  min-width: var(--space-10);
+  height: var(--space-10);
+  place-items: center;
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+.pkg-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.pkg-step__text {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.pkg-step__code {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.pkg-uses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-uses__item {
+  position: relative;
+  padding-left: var(--space-6);
+  line-height: 1.55;
+}
+
+.pkg-uses__item::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: var(--space-3);
+  height: var(--space-3);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+
+.pkg-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.pkg-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.pkg-table th,
+.pkg-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.pkg-table thead th {
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pkg-table tbody tr:last-child th,
+.pkg-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pkg-table tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.pkg-faq {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.pkg-faq__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.pkg-faq__question {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pkg-faq__answer {
+  margin: 0;
+  color: var(--on-surface-muted);
+  line-height: 1.55;
+}
+
+.pkg-related {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-related > li {
+  display: flex;
+}
+
+.pkg-related__card {
+  flex: 1;
+}
+
+.pkg-related__title {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Guides for this package: how-to and comparison cards. */
+.pkg-guides {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-guides > li {
+  display: flex;
+}
+
+.pkg-guide {
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.pkg-guide__title {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* ── CTA ───────────────────────────────────────────── */
+.pkg-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--lift-card);
+}
+
+.pkg-cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.pkg-cta__text {
+  max-width: 52ch;
+  margin: var(--space-2) 0 0;
+  color: var(--on-surface-muted);
+  line-height: 1.55;
+}
+
+.pkg-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Breakpoints ───────────────────────────────────── */
+@media (min-width: 700px) {
+  .pkg-features,
+  .pkg-faq,
+  .pkg-related,
+  .pkg-guides,
+  .pkg-uses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .pkg-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Wide enough for the command on one line: the install row becomes a pill, stats spread out. */
+@media (min-width: 700px) {
+  .pkg-install__row {
+    flex-wrap: nowrap;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+    border-radius: var(--radius-pill);
+  }
+
+  .pkg-install__command {
+    font-size: 0.95rem;
+  }
+
+  .pkg-stats {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}

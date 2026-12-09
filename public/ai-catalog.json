@@ -3,17 +3,21 @@
   "entity": {
     "type": "Person",
     "name": "Hafiz Ali Abdullah",
-    "alternateName": ["HX313", "HX"],
+    "alternateName": [
+      "HX313",
+      "HX"
+    ],
     "url": "https://solithx.com",
     "description": "Flutter developer and Node.js backend engineer building production mobile apps, APIs, and backend systems.",
     "jobTitle": "Flutter Developer & Node.js Backend Engineer",
     "location": "Pakistan",
     "availability": "Freelance & contract",
-    "contact": "https://solithx.com/contact",
+    "contact": "https://solithx.com/contact/",
     "profiles": {
       "github": "https://github.com/Hx-313",
       "linkedin": "https://www.linkedin.com/in/hafiz-ali-abdullah-660429207",
       "instagram": "https://www.instagram.com/ithx313/",
+      "upwork": "https://www.upwork.com/freelancers/~0179945c6161e50e59",
       "scheduling": "https://cal.com/hafiz-ali-abdullah-wb7fqf"
     }
   },
@@ -40,7 +44,7 @@
       "type": "Mobile App",
       "category": "Productivity",
       "platform": "Android",
-      "url": "https://solithx.com/projects",
+      "url": "https://solithx.com/projects/",
       "store": "https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader",
       "status": "shipped"
     },
@@ -59,7 +63,7 @@
         "https://onlineorder.pk/epos",
         "https://westcoastcoffee.pk/"
       ],
-      "portfolioUrl": "https://solithx.com/projects/wos",
+      "portfolioUrl": "https://solithx.com/projects/wos/",
       "status": "production"
     },
     {
@@ -67,7 +71,7 @@
       "type": "Mobile App",
       "category": "Health & Wellness",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/dietify",
+      "url": "https://solithx.com/projects/dietify/",
       "status": "shipped"
     },
     {
@@ -75,7 +79,7 @@
       "type": "Mobile App",
       "category": "Personal Finance",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/expenseflow",
+      "url": "https://solithx.com/projects/expenseflow/",
       "store": "https://play.google.com/store/apps/details?id=com.expensetracker.nextep.expenseflow",
       "status": "shipped"
     },
@@ -84,7 +88,7 @@
       "type": "Mobile App",
       "category": "Language, AI",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/speak-and-translate",
+      "url": "https://solithx.com/projects/speak-and-translate/",
       "store": "https://play.google.com/store/apps/details?id=com.nextep.alllanguage.translator.alllanguagetranslator",
       "status": "shipped"
     },
@@ -118,5 +122,43 @@
   "llmFiles": {
     "summary": "https://solithx.com/llms.txt",
     "full": "https://solithx.com/llms-full.txt"
-  }
+  },
+  "guides": [
+    {
+      "title": "How to add AdMob ads to a Flutter app",
+      "url": "https://solithx.com/guides/add-admob-ads-flutter/",
+      "package": "smart_google_ads",
+      "kind": "guide"
+    },
+    {
+      "title": "smart_google_ads vs google_mobile_ads: which should you use?",
+      "url": "https://solithx.com/guides/smart-google-ads-vs-google-mobile-ads/",
+      "package": "smart_google_ads",
+      "kind": "comparison"
+    },
+    {
+      "title": "How to add subscriptions and a premium paywall in Flutter",
+      "url": "https://solithx.com/guides/flutter-subscriptions-paywall/",
+      "package": "smart_inapp_purchase",
+      "kind": "guide"
+    },
+    {
+      "title": "smart_inapp_purchase vs in_app_purchase: which should you use?",
+      "url": "https://solithx.com/guides/smart-inapp-purchase-vs-in-app-purchase/",
+      "package": "smart_inapp_purchase",
+      "kind": "comparison"
+    },
+    {
+      "title": "How to schedule local notifications in Flutter",
+      "url": "https://solithx.com/guides/schedule-local-notifications-flutter/",
+      "package": "flutter_local_smart_notifications",
+      "kind": "guide"
+    },
+    {
+      "title": "flutter_local_smart_notifications vs flutter_local_notifications: which should you use?",
+      "url": "https://solithx.com/guides/flutter-local-smart-notifications-vs-flutter-local-notifications/",
+      "package": "flutter_local_smart_notifications",
+      "kind": "comparison"
+    }
+  ]
 }

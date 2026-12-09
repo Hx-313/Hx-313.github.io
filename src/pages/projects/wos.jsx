@@ -1,5 +1,10 @@
+import { Link } from 'react-router-dom';
 import { WOS_TEXT } from '../../core/constants/projects/wosText.js';
+import Card from '../../shared/ui/Card.jsx';
+import Tag from '../../shared/ui/Tag.jsx';
 import './wos.css';
+
+const DECISION_TONES = ['lime', 'sky', 'pink', 'yellow'];
 
 export default function WosCaseStudy() {
   const { nav, hero, problem, role, architecture, surfaces, engineering, outcomes, liveProduct, cta } = WOS_TEXT;
@@ -7,11 +12,11 @@ export default function WosCaseStudy() {
   return (
     <article className="wos-page">
       {/* Back navigation */}
-      <nav className="wos-back-nav" aria-label="Project navigation">
-        <a href={nav.backHref} className="wos-back-link">
+      <nav className="wos-back-nav" aria-label={nav.aria}>
+        <Link to={nav.backHref} className="wos-back-link">
           <span aria-hidden="true">←</span>
           <span>{nav.backLabel}</span>
-        </a>
+        </Link>
       </nav>
 
       {/* Hero */}
@@ -20,7 +25,7 @@ export default function WosCaseStudy() {
           <p className="wos-kicker">{hero.kicker}</p>
           <div className="wos-hero-title-row">
             <h1 className="wos-title">{hero.title}</h1>
-            <span className="wos-client-badge">{hero.client}</span>
+            <Tag tone="coral" className="wos-client-badge">{hero.client}</Tag>
           </div>
           <p className="wos-subtitle">{hero.subtitle}</p>
           <p className="wos-hero-description">{hero.description}</p>
@@ -66,7 +71,7 @@ export default function WosCaseStudy() {
             <p className="wos-role-title">{role.title}</p>
             <p className="wos-role-client">{role.client}</p>
           </div>
-          <ul className="wos-role-scope" aria-label="Responsibilities on this project">
+          <ul className="wos-role-scope" aria-label={role.aria}>
             {role.scope.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -81,10 +86,10 @@ export default function WosCaseStudy() {
           <p className="wos-section-lead">{architecture.description}</p>
           <div className="wos-arch-grid">
             {architecture.layers.map(({ id, label, description }) => (
-              <div key={id} className="wos-arch-card">
+              <Card key={id} variant="outlined" className="wos-arch-card">
                 <h3 className="wos-arch-label">{label}</h3>
                 <p className="wos-arch-desc">{description}</p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -103,7 +108,7 @@ export default function WosCaseStudy() {
                     className="wos-surface-image-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${label} — view live`}
+                    aria-label={`${label} — ${surfaces.liveAria}`}
                   >
                     <img src={image} alt={caption} className="wos-surface-image" loading="lazy" />
                   </a>
@@ -112,7 +117,7 @@ export default function WosCaseStudy() {
                 )}
                 <figcaption className="wos-surface-caption">
                   <span className="wos-surface-label">{label}</span>
-                  {href && <span className="wos-surface-live" aria-hidden="true">↗ Live</span>}
+                  {href && <span className="wos-surface-live" aria-hidden="true">{surfaces.live} ↗</span>}
                 </figcaption>
               </figure>
             ))}
@@ -125,11 +130,11 @@ export default function WosCaseStudy() {
         <div className="wos-section-inner">
           <h2 id="wos-eng-heading" className="wos-section-heading">{engineering.heading}</h2>
           <div className="wos-decisions-grid">
-            {engineering.decisions.map(({ id, title, body }) => (
-              <div key={id} className="wos-decision-card">
+            {engineering.decisions.map(({ id, title, body }, index) => (
+              <Card key={id} variant="filled" tone={DECISION_TONES[index % DECISION_TONES.length]} className="wos-decision-card">
                 <h3 className="wos-decision-title">{title}</h3>
                 <p className="wos-decision-body">{body}</p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -150,7 +155,7 @@ export default function WosCaseStudy() {
           </dl>
           <div className="wos-clients-grid">
             {outcomes.clients.map(({ id, name, location, stats }) => (
-              <div key={id} className="wos-client-card">
+              <Card key={id} variant="outlined" className="wos-client-card">
                 <div className="wos-client-header">
                   <h3 className="wos-client-name">{name}</h3>
                   <p className="wos-client-location">{location}</p>
@@ -163,7 +168,7 @@ export default function WosCaseStudy() {
                     </div>
                   ))}
                 </dl>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -197,8 +202,13 @@ export default function WosCaseStudy() {
           <h2 id="wos-cta-heading" className="wos-cta-heading">{cta.heading}</h2>
           <p className="wos-cta-body">{cta.body}</p>
           <div className="wos-cta-actions">
-            <a href={cta.primary.href} className="wos-cta-primary">{cta.primary.label}</a>
-            <a href={cta.secondary.href} className="wos-cta-secondary">{cta.secondary.label}</a>
+            <Link to={cta.primary.href} className="ui-button ui-button--glossy ui-button--md">
+              <span className="ui-button__label">{cta.primary.label}</span>
+              <span className="ui-button__trailing" aria-hidden="true">↗</span>
+            </Link>
+            <Link to={cta.secondary.href} className="ui-button ui-button--outline ui-button--md">
+              <span className="ui-button__label">{cta.secondary.label}</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,57 +1,28 @@
 import { useParams } from 'react-router-dom';
-import { projects } from '../../data/projects.js';
 import NotFound from '../not-found/NotFound.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
-import { breadcrumbSchema, softwareAppSchema, wosEntitySchemas } from '../../core/constants/seo/schemas.js';
+import { wosEntitySchemas } from '../../core/constants/seo/schemas.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import WosCaseStudy from './wos.jsx';
+import PackageDetailPage from './PackageDetailPage.jsx';
+import { findPackage } from '../../data/packages.js';
+import AppDetailPage from './AppDetailPage.jsx';
+import { findAppPage } from '../../data/appPages.js';
 
-const PROJECT_SLUG_ALIASES = Object.freeze({
-  'speak-and-translate': 'speak',
-});
-
+// /projects/<slug>: packages render PackageDetailPage, every app renders the full AppDetailPage
+// (src/data/appPages.js), and WOS keeps its own case study. Anything else is a 404.
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const project = projects.find(({ id }) => id === (PROJECT_SLUG_ALIASES[slug] ?? slug));
-
-  if (!project) return <NotFound />;
-
-  const detailSchemas = slug === 'wos'
-    ? [...wosEntitySchemas]
-    : [
-        breadcrumbSchema([
-          { name: 'Home', url: '/' },
-          { name: 'Projects', url: '/projects' },
-          { name: project.name, url: `/projects/${slug}` },
-        ]),
-        softwareAppSchema({ ...project, id: slug }),
-      ];
-
-  const isWos = slug === 'wos';
+  const pkg = findPackage(slug);
+  if (pkg) return <PackageDetailPage pkg={pkg} />;
+  const appPage = findAppPage(slug);
+  if (appPage) return <AppDetailPage app={appPage} />;
+  if (slug !== 'wos') return <NotFound />;
 
   return (
     <>
-      <SEO
-        title={isWos ? SEO_TEXT.wosTitle : `${project.name} — Project by Hafiz Ali Abdullah`}
-        description={isWos ? SEO_TEXT.wosDescription : project.description}
-        schemas={detailSchemas}
-        ogType="article"
-      />
-      {isWos ? (
-        <WosCaseStudy />
-      ) : (
-        <div style={{ minHeight: '80vh', padding: '120px 2rem 4rem', maxWidth: '1200px', margin: '0 auto' }}>
-          <h1>{project.name}</h1>
-          <p>{project.description}</p>
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            width={project.imageWidth}
-            height={project.imageHeight}
-            fetchpriority="high"
-          />
-        </div>
-      )}
+      <SEO title={SEO_TEXT.wosTitle} description={SEO_TEXT.wosDescription} schemas={[...wosEntitySchemas]} ogType="article" />
+      <WosCaseStudy />
     </>
   );
 }

@@ -1,8 +1,18 @@
 export const SOLUTIONS_TEXT = Object.freeze({
-  kicker: 'Services in domains',
-  heading: 'Bring the workflow. I’ll build the system around it.',
+  chapter: Object.freeze({ index: '04', label: 'Services in domains' }),
+
+  headline: Object.freeze({
+    lead: 'Bring the workflow.',
+    soft: 'I’ll build the system around it.',
+  }),
+
   intro:
     'The same technical range can serve a university farewell, a government event, a new startup, or a business that needs its own operational app.',
+
+  aria: Object.freeze({
+    list: 'Domains I build for',
+  }),
+
   items: Object.freeze([
     Object.freeze({
       number: '01',

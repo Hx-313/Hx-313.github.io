@@ -5,7 +5,7 @@ import test from 'node:test';
 test('services text constants are imported before render use', async () => {
   const source = await readFile(new URL('../src/modules/home/presentation/services/Services.jsx', import.meta.url), 'utf8');
 
-  assert.match(source, /import\s*\{[^}]*SERVICES_TEXT[^}]*\}\s*from\s*['"]\.\/servicesData\.js['"]/);
+  assert.match(source, /import\s*\{\s*SERVICES_TEXT\s*\}\s*from\s*['"]\.\.\/\.\.\/\.\.\/\.\.\/core\/constants\/services\/servicesText\.js['"]/);
 });
 
 test('contact text constants are imported before render use', async () => {

@@ -1,119 +1,18 @@
+/* Home shell: the page sits on the ambient background; sections bring their own styles. */
 .home-page {
   min-height: 100dvh;
   overflow-x: clip;
   background: transparent;
-  color: var(--color-foreground);
-  transition: color 350ms ease;
+  color: var(--on-surface);
 }
 
-.site-experience {
-  opacity: 0;
-  transform: translate3d(0, 8vh, 0) scale(0.965);
-  filter: blur(8px);
-  pointer-events: none;
-  will-change: transform, opacity, filter;
+.section-anchor-compat {
+  display: block;
+  height: 0;
 }
 
-.site-experience.is-handoff {
-  opacity: 0.9;
-  transform: translate3d(0, 1vh, 0) scale(0.994);
-  filter: blur(1.5px);
-  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out), filter 600ms var(--ease-out);
-}
-
-.site-experience.is-handoff .site-header,
-.site-experience.is-handoff .hero-content,
-.site-experience.is-handoff .hero-visual-stats,
-.site-experience.is-handoff .hero-visual-readout,
-.site-experience.is-handoff .hero-marquee {
-  opacity: 0;
-}
-
-.site-experience.is-ready .site-header {
-  animation: heroContentAssemble 320ms var(--ease-out) both;
-  animation-delay: 0ms;
-}
-
-.site-experience.is-ready {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  pointer-events: auto;
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), filter 320ms var(--ease-out);
-}
-
-
-.command-center-portal-section {
+/* Main paints above the fixed ambient background (z-index: var(--z-base)): positioned, no z-index,
+   so it joins the same layer in DOM order without trapping the Welcome Center or menus in a stacking context. */
+.home-page > main {
   position: relative;
-  scroll-margin-top: 5rem;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 2.5rem 0 5rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
-  background: transparent;
-  transition: border-color 350ms ease;
-}
-
-:root[data-theme='light'] .command-center-portal-section {
-  background: transparent;
-  border-top-color: color-mix(in srgb, var(--color-border) 72%, transparent);
-}
-
-
-.theme-toggle {
-  display: flex;
-  gap: 0.2rem;
-  padding: 0.2rem;
-  border: 1px solid var(--color-border);
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--ithx-shadow-color) 20%, transparent);
-}
-
-:root[data-theme='light'] .theme-toggle {
-  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
-  border-color: color-mix(in srgb, var(--color-border) 72%, transparent);
-}
-
-.theme-toggle button {
-  border: 0;
-  border-radius: 99px;
-  padding: 0.35rem 0.5rem;
-  background: transparent;
-  color: var(--color-muted-foreground);
-  cursor: pointer;
-  font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: all 180ms ease;
-}
-
-:root[data-theme='light'] .theme-toggle button {
-  color: var(--color-muted-foreground);
-}
-
-.theme-toggle button.is-active {
-  background: var(--color-foreground);
-  color: var(--color-background);
-}
-
-:root[data-theme='light'] .theme-toggle button.is-active {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-accent) 30%, transparent);
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .site-experience,
-  .site-experience.is-handoff,
-  .site-experience.is-ready {
-    transition-duration: 160ms;
-  }
-
-  .site-experience.is-handoff,
-  .site-experience.is-ready {
-    transform: none;
-    filter: none;
-  }
 }
