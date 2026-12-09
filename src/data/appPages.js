@@ -219,7 +219,9 @@ export const appPages = [
       { question: 'Will I get reminded about hearings?', answer: 'Yes. Reminders are set on your phone and still arrive after a restart.' },
       { question: 'When can I download it?', answer: 'It is in development for Android. This page will link to the store listing once it is released.' },
     ],
-    screenshots: [],
+    screenshots: [
+      { src: assetPath('/assets/advocate/screen-1.webp'), width: 362, height: 716, alt: 'Opening screen: legal practice and case management, with the workspace syncing over an encrypted connection.' },
+    ],
     storeLinks: {},
     related: ['habit-tracker', 'nextep-vpn'],
   },
