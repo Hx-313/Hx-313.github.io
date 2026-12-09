@@ -27,7 +27,7 @@ test('CopyGuard deters copying and screenshots without blocking keyboard or assi
 test('the projects page wraps its archive in the guard and marks every image', () => {
   const jsx = read('src/pages/projects/ProjectsPage.jsx');
   assert.match(jsx, /<CopyGuard notice=\{guard\.notice\} className="projects-page__inner">/);
-  assert.equal((jsx.match(/data-guard-media data-watermark=\{guard\.watermark\}|data-guard-media\n\s*data-watermark=\{guard\.watermark\}/g) || []).length, 2, 'featured and row media are guarded');
+  assert.equal((jsx.match(/data-guard-media data-watermark=\{guard\.watermark\}|data-guard-media\r?\n\s*data-watermark=\{guard\.watermark\}/g) || []).length, 2, 'featured and row media are guarded');
   assert.ok(PROJECTS_PAGE_TEXT.guard.watermark.includes('solithx.com'));
   assert.ok(PROJECTS_PAGE_TEXT.guard.notice.startsWith('Source: https://solithx.com/projects'));
 });

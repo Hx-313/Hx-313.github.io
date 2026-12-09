@@ -77,7 +77,7 @@ test('the /hire page answers a planner in one quotable block, with FAQ and Servi
   assert.match(page, /faqSchema\(faq\.items\)/);
   assert.match(page, /<h1 id="hire-heading"/);
   const copy = read('src/core/constants/hire/hireText.js');
-  assert.match(copy, /answer:\n\s+'Hafiz Ali Abdullah is a freelance Flutter and Node\.js developer/);
+  assert.match(copy, /answer:\r?\n\s+'Hafiz Ali Abdullah is a freelance Flutter and Node\.js developer/);
   assert.match(read('src/core/constants/navigation/footerText.js'), /label: 'Hire me', href: '\/hire\/'/);
   assert.match(read('public/llms.txt'), /Hire page: https:\/\/solithx\.com\/hire\//);
 });
