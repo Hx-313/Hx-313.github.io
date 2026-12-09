@@ -2,7 +2,7 @@ export const WOS_TEXT = Object.freeze({
   nav: Object.freeze({
     aria: 'Project navigation',
     backLabel: 'Back to projects',
-    backHref: '/projects',
+    backHref: '/projects/',
   }),
   hero: Object.freeze({
     kicker: 'Case Study',
@@ -192,7 +192,7 @@ export const WOS_TEXT = Object.freeze({
   cta: Object.freeze({
     heading: 'Want something like this built?',
     body: 'I design and build operational systems — multi-surface products with backends that handle real load and interfaces that teams actually use.',
-    primary: Object.freeze({ label: 'Start a project brief', href: '/#contact' }),
-    secondary: Object.freeze({ label: 'View all projects', href: '/projects/' }),
+    primary: Object.freeze({ label: 'Start a project brief', href: '/contact/' }),
+    secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
   }),
 });

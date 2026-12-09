@@ -6,6 +6,33 @@ import { resolve } from 'node:path';
 const read = (p) => readFileSync(resolve(p), 'utf8');
 const UPWORK = 'https://www.upwork.com/freelancers/~0179945c6161e50e59';
 
+test('every title and description fits a search result without being cut off', async () => {
+  const { SEO_TEXT } = await import('../src/core/constants/seo/seoText.js');
+  for (const key of Object.keys(SEO_TEXT).filter((k) => k.endsWith('Title'))) {
+    assert.ok(SEO_TEXT[key].length <= 60, `${key} is ${SEO_TEXT[key].length} chars`);
+  }
+  for (const key of Object.keys(SEO_TEXT).filter((k) => k.endsWith('Description'))) {
+    assert.ok(SEO_TEXT[key].length >= 110 && SEO_TEXT[key].length <= 165, `${key} is ${SEO_TEXT[key].length} chars`);
+  }
+  const { packages } = await import('../src/data/packages.js');
+  const page = read('src/pages/projects/PackageDetailPage.jsx');
+  assert.ok(page.includes('return full.length <= 60 ? full : `${name} — ${SEO_TEXT.packageSuffixShort}`;'), 'long package names use the short suffix');
+  for (const { name } of packages) assert.ok(`${name} — ${SEO_TEXT.packageSuffixShort}`.length <= 60, `${name} title fits`);
+  const { guides } = await import('../src/data/guides.js');
+  for (const g of guides) assert.ok(g.description.length >= 110 && g.description.length <= 165, `${g.slug} description is ${g.description.length} chars`);
+  assert.match(read('package.json'), /"seo:audit": "node scripts\/seo-audit\.mjs dist"/);
+});
+
+test('pages that lack a next step get one: About and WOS point to contact and hire', async () => {
+  const { ABOUT_TEXT } = await import('../src/core/constants/about/aboutText.js');
+  assert.equal(ABOUT_TEXT.pageCta.primary.href, '/contact/');
+  assert.equal(ABOUT_TEXT.pageCta.secondary.href, '/hire/');
+  assert.ok(read('src/pages/about/AboutPage.jsx').includes('className="about-page-cta ui-cta"'));
+  const { WOS_TEXT } = await import('../src/core/constants/projects/wosText.js');
+  assert.equal(WOS_TEXT.cta.primary.href, '/contact/');
+  assert.equal(WOS_TEXT.cta.secondary.href, '/hire/');
+});
+
 test('canonical, schema and sitemap URLs share one trailing-slash rule', async () => {
   const { pageUrl } = await import('../src/core/constants/seo/schemas.js');
   assert.equal(pageUrl('/'), 'https://solithx.com/');

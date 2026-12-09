@@ -36,6 +36,42 @@
   padding-top: var(--space-20);
 }
 
+/* ── Call to action box (closing "next step" on a page) ── */
+.ui-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--lift-card);
+}
+
+.ui-cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ui-cta__text {
+  max-width: 52ch;
+  margin: var(--space-2) 0 0;
+  color: var(--on-surface-muted);
+  line-height: 1.55;
+}
+
+.ui-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 /* ── Button ─────────────────────────────────────────── */
 .ui-button {
   display: inline-flex;

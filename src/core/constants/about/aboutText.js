@@ -46,4 +46,12 @@ export const ABOUT_TEXT = Object.freeze({
     Object.freeze({ id: 'downloads', label: 'Downloads', value: '100k+' }),
     Object.freeze({ id: 'systems', label: 'Connected system built', value: '01' }),
   ]),
+
+  // /about/ only: the next step after reading who I am.
+  pageCta: Object.freeze({
+    heading: 'Planning an app or a system?',
+    text: 'Tell me what it has to do. I usually reply within about two hours, and the first 30-minute scoping call is free.',
+    primary: Object.freeze({ label: 'Start a project', href: '/contact/' }),
+    secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
+  }),
 });

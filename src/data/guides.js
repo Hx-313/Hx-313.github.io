@@ -270,7 +270,7 @@ await ads.showRewarded(
     title: 'smart_google_ads vs google_mobile_ads: which should you use?',
     seoTitle: 'smart_google_ads vs google_mobile_ads: which to use in Flutter',
     description:
-      'An honest comparison of Google’s google_mobile_ads plugin and smart_google_ads, the layer built on it: formats, consent, frequency caps, mediation, and when to use each.',
+      'Honest comparison of Google’s google_mobile_ads plugin and smart_google_ads, the layer built on it: formats, consent, frequency caps, mediation, which to use.',
     disclosure:
       'I wrote and maintain smart_google_ads. google_mobile_ads is Google’s official plugin and my package depends on it, so read this as the author’s view and check both READMEs before you decide.',
     answer:
@@ -585,7 +585,7 @@ await secureService.initialize();`,
     title: 'smart_inapp_purchase vs in_app_purchase: which should you use?',
     seoTitle: 'smart_inapp_purchase vs in_app_purchase for Flutter apps',
     description:
-      'An honest comparison of the Flutter team’s in_app_purchase plugin and smart_inapp_purchase, the entitlement layer built on it: what each handles and when to pick which.',
+      'Honest comparison of the Flutter team’s in_app_purchase plugin and smart_inapp_purchase, the entitlement layer built on it: what each handles, which to pick.',
     disclosure:
       'I wrote and maintain smart_inapp_purchase. in_app_purchase is maintained by the Flutter team and my package is built on it, so this is the author’s view; check both READMEs before you decide.',
     answer:

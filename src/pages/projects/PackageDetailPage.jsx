@@ -13,6 +13,12 @@ import Tag from '../../shared/ui/Tag.jsx';
 import breakable from '../../shared/ui/breakable.jsx';
 import './package-detail.css';
 
+/** Full suffix when it fits in 60 characters, the short one for long package names. */
+const packageTitle = (name) => {
+  const full = `${name} — ${SEO_TEXT.packageSuffix}`;
+  return full.length <= 60 ? full : `${name} — ${SEO_TEXT.packageSuffixShort}`;
+};
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // Deterministic formatting (UTC, en digits) so the pre-rendered HTML matches hydration everywhere.
@@ -62,7 +68,7 @@ export default function PackageDetailPage({ pkg }) {
 
   return (
     <article className="ui-page pkg" aria-labelledby="package-title">
-      <SEO title={`${pkg.name} — ${SEO_TEXT.packageSuffix}`} description={pkg.summary} schemas={schemas} ogType="article" />
+      <SEO title={packageTitle(pkg.name)} description={pkg.summary} schemas={schemas} ogType="article" />
 
       <div className="pkg__inner">
         <Link to={back.href} className="pkg__back">
