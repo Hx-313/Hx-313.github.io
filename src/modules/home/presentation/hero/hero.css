@@ -108,14 +108,23 @@
   color: var(--on-surface);
 }
 
-.hero-title strong {
-  font-weight: inherit;
-  padding: 0 0.18em;
+/* One highlight per word. inline-block gives each its own box, and the block margin opens a gap
+   between two highlights on consecutive lines (the headline's leading is below 1). */
+.hero-title__mark {
+  display: inline-block;
+  margin-block: 0.07em;
+  padding: 0.02em 0.18em 0.06em;
   border-radius: 0.22em;
+  font-weight: inherit;
+  line-height: 1;
   background: var(--pastel-lime);
   color: var(--on-pastel);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  transform: rotate(-1.2deg);
+}
+
+.hero-title__mark--2 {
+  background: var(--pastel-pink);
+  transform: rotate(1deg);
 }
 
 .hero-description {

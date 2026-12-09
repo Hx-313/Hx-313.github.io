@@ -27,19 +27,22 @@ function toRgb(value) {
   return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 }
 
+// Particle palette and strength come from the --ambient-particle-* tokens of the active theme.
 function readColors() {
   const style = getComputedStyle(document.documentElement);
-  const surface = toRgb(style.getPropertyValue('--surface'));
-  const isLight = surface[0] * 0.3 + surface[1] * 0.6 + surface[2] * 0.1 > 0.5;
+  const color = (name) => toRgb(style.getPropertyValue(`--ambient-particle-${name}`));
   return {
-    a: toRgb(style.getPropertyValue('--on-surface-muted')),
-    b: toRgb(style.getPropertyValue('--primary')),
-    alpha: isLight ? 0.42 : 0.55,
+    a: color('a'),
+    b: color('b'),
+    c: color('c'),
+    d: color('d'),
+    alpha: Number.parseFloat(style.getPropertyValue('--ambient-particle-alpha')) || 0.6,
   };
 }
 
-/** Fixed site background: a static poster, upgraded to the particle field when the budget allows. */
+/** Fixed site background: drifting colour glows, plus the particle field when the budget allows. */
 export default function AmbientBackground() {
+  const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const engineRef = useRef(null);
   const { pathname } = useLocation();
@@ -48,6 +51,9 @@ export default function AmbientBackground() {
     const canvas = canvasRef.current;
     if (!canvas || !canAnimate()) return undefined;
 
+    // Same budget switches the slow glow drift on (CSS, transform only).
+    const root = rootRef.current;
+    if (root) root.dataset.motion = 'on';
     let cancelled = false;
     const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
     const cancelIdle = window.cancelIdleCallback || clearTimeout;
@@ -57,6 +63,7 @@ export default function AmbientBackground() {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotionChange = () => {
       if (!motionQuery.matches) return;
+      if (root) delete root.dataset.motion;
       engineRef.current?.destroy();
       engineRef.current = null;
       canvas.dataset.state = 'off';
@@ -77,6 +84,7 @@ export default function AmbientBackground() {
 
     return () => {
       cancelled = true;
+      if (root) delete root.dataset.motion;
       cancelIdle(handle);
       themeObserver.disconnect();
       darkQuery.removeEventListener('change', refreshColors);
@@ -113,7 +121,10 @@ export default function AmbientBackground() {
   }, [pathname]);
 
   return (
-    <div className="ambient-background" aria-hidden="true">
+    <div ref={rootRef} className="ambient-background" aria-hidden="true">
+      <span className="ambient-background__glow ambient-background__glow--a" />
+      <span className="ambient-background__glow ambient-background__glow--b" />
+      <span className="ambient-background__glow ambient-background__glow--c" />
       <canvas ref={canvasRef} className="ambient-background__canvas" />
     </div>
   );

@@ -33,6 +33,15 @@ test('pages that lack a next step get one: About and WOS point to contact and hi
   assert.equal(WOS_TEXT.cta.secondary.href, '/hire/');
 });
 
+test('Cloudflare Workers serves a real 404 for unknown URLs, never the home page', () => {
+  const config = JSON.parse(read('wrangler.jsonc').replace(/^\s*\/\/.*$/gm, ''));
+  assert.equal(config.name, 'hx-313-github-io', 'same Worker as the existing Workers Build');
+  assert.equal(config.assets.directory, './dist');
+  assert.equal(config.assets.not_found_handling, '404-page', 'not the single-page-app fallback (soft 404)');
+  assert.equal(config.assets.html_handling, 'auto-trailing-slash');
+  assert.match(read('scripts/copy-404.mjs'), /copyFileSync\(source, 'dist\/404\.html'\)/);
+});
+
 test('canonical, schema and sitemap URLs share one trailing-slash rule', async () => {
   const { pageUrl } = await import('../src/core/constants/seo/schemas.js');
   assert.equal(pageUrl('/'), 'https://solithx.com/');

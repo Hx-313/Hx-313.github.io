@@ -4,8 +4,8 @@
   "description": "Portfolio of Hafiz Ali Abdullah — Flutter developer and Node.js backend engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0f0e",
-  "theme_color": "#0b0f0e",
+  "background_color": "#0F0F1A",
+  "theme_color": "#0F0F1A",
   "icons": [
     {
       "src": "/favicon.png",

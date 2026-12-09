@@ -44,7 +44,7 @@ export const ABOUT_TEXT = Object.freeze({
   stats: Object.freeze([
     Object.freeze({ id: 'apps', label: 'Apps shipped', value: '15+' }),
     Object.freeze({ id: 'downloads', label: 'Downloads', value: '100k+' }),
-    Object.freeze({ id: 'systems', label: 'Connected system built', value: '01' }),
+    Object.freeze({ id: 'systems', label: 'Connected systems built', value: '03' }),
   ]),
 
   // /about/ only: the next step after reading who I am.

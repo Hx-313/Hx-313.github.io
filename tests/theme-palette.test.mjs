@@ -93,7 +93,14 @@ test('theme-color meta stays in sync with the theme hook', () => {
   const useThemeJs = readFileSync(resolve('src/shared/theme/useTheme.js'), 'utf8');
   const indexHtml = readFileSync(resolve('index.html'), 'utf8');
   assert.match(useThemeJs, /meta\[name="theme-color"\]/);
-  assert.match(indexHtml, /<meta name="theme-color" content="#F6F5F0"/);
+  // Dark is the default theme: the static value is the dark page background, and the hook keeps it in
+  // step from the live --surface token (the retired --color-background alias resolved to nothing).
+  assert.match(indexHtml, /<meta name="theme-color" content="#0F0F1A"/);
+  assert.match(indexHtml, /<html lang="en" data-theme="dark">/);
+  assert.ok(useThemeJs.includes("getPropertyValue('--surface')"), 'theme-color follows the page background token');
+  assert.ok(!useThemeJs.includes('--color-background'), 'no retired alias');
+  assert.match(readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8'), /--ref-night:\s*#0F0F1A;/i);
+  assert.match(readFileSync(resolve('public/site.webmanifest'), 'utf8'), /"theme_color": "#0F0F1A"/);
 });
 
 test('fonts are self-hosted: preloaded, declared in tokens, licensed, nothing from Google', () => {

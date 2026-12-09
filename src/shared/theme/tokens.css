@@ -380,6 +380,17 @@
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* ── Component: ambient background (light) ───────────── */
+  --ambient-glow-a: var(--ref-mint);
+  --ambient-glow-b: var(--ref-periwinkle);
+  --ambient-glow-c: var(--ref-peach);
+  --ambient-glow-strength: 0.6;
+  --ambient-particle-a: var(--ref-gray-600);
+  --ambient-particle-b: var(--ref-brand-hi);
+  --ambient-particle-c: var(--ref-blue);
+  --ambient-particle-d: var(--ref-mint-deep);
+  --ambient-particle-alpha: 0.5;
+
   /* ── Layering ────────────────────────────────────────── */
   --z-background: -1;
   --z-base: 0;
@@ -457,6 +468,15 @@
   --scrim: rgb(5 5 10 / 64%);
   --icon-brand-vercel: #FFFFFF;
   --icon-brand-github: #F0F6FC;
+  --ambient-glow-a: var(--ref-brand-hi);
+  --ambient-glow-b: var(--ref-blue);
+  --ambient-glow-c: var(--ref-periwinkle);
+  --ambient-glow-strength: 0.36;
+  --ambient-particle-a: var(--ref-mist);
+  --ambient-particle-b: var(--ref-sage);
+  --ambient-particle-c: var(--ref-lime);
+  --ambient-particle-d: var(--ref-periwinkle);
+  --ambient-particle-alpha: 0.78;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -488,5 +508,14 @@
     --scrim: rgb(5 5 10 / 64%);
     --icon-brand-vercel: #FFFFFF;
     --icon-brand-github: #F0F6FC;
+    --ambient-glow-a: var(--ref-brand-hi);
+    --ambient-glow-b: var(--ref-blue);
+    --ambient-glow-c: var(--ref-periwinkle);
+    --ambient-glow-strength: 0.36;
+    --ambient-particle-a: var(--ref-mist);
+    --ambient-particle-b: var(--ref-sage);
+    --ambient-particle-c: var(--ref-lime);
+    --ambient-particle-d: var(--ref-periwinkle);
+    --ambient-particle-alpha: 0.78;
   }
 }
