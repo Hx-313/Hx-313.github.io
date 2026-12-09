@@ -20,3 +20,4 @@ export * from './projects/packagesText.js';
 export * from './projects/appPageText.js';
 export * from './projects/wosText.js';
 export * from './not-found/notFoundText.js';
+export * from './hire/hireText.js';

@@ -2,6 +2,7 @@ export const siteLinks = Object.freeze({
   github: 'https://github.com/Hx-313',
   linkedin: 'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
   instagram: 'https://www.instagram.com/ithx313/',
+  upwork: 'https://www.upwork.com/freelancers/~0179945c6161e50e59',
 });
 
 export const contactLinks = Object.freeze({

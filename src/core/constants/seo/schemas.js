@@ -1,4 +1,12 @@
 const SITE_URL = 'https://solithx.com';
+
+// The host serves each pre-rendered page at its directory URL (/about/) and redirects /about there,
+// so canonicals, schema URLs and the sitemap all use the trailing slash. A #fragment is kept.
+export function pageUrl(path = '/') {
+  const [pathname, hash] = path.split('#');
+  const clean = !pathname || pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return `${SITE_URL}${clean}${hash ? `#${hash}` : ''}`;
+}
 const AUTHOR_NAME = 'Hafiz Ali Abdullah';
 
 export function breadcrumbSchema(items) {
@@ -9,7 +17,7 @@ export function breadcrumbSchema(items) {
       '@type': 'ListItem',
       position: index + 1,
       name,
-      item: `${SITE_URL}${url}`,
+      item: pageUrl(url),
     })),
   };
 }
@@ -28,6 +36,7 @@ export const profilePageSchema = Object.freeze({
     sameAs: [
       'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
       'https://github.com/Hx-313',
+      'https://www.upwork.com/freelancers/~0179945c6161e50e59',
       'https://www.instagram.com/ithx313/',
     ],
   },
@@ -42,6 +51,7 @@ export const personSchema = Object.freeze({
   sameAs: [
     'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
     'https://github.com/Hx-313',
+    'https://www.upwork.com/freelancers/~0179945c6161e50e59',
   ],
 });
 
@@ -53,7 +63,7 @@ export function softwareAppSchema(project) {
     description: project.description,
     applicationCategory: 'MobileApplication',
     operatingSystem: project.platforms.join(', '),
-    url: `${SITE_URL}/projects/${project.id}`,
+    url: pageUrl(`/projects/${project.id}`),
     author: {
       '@type': 'Person',
       name: AUTHOR_NAME,
@@ -77,7 +87,7 @@ export const wosEntitySchemas = Object.freeze([
     description:
       'Full-stack restaurant operating system connecting customer ordering, administration, ePOS terminals, and payment processing. Designed and built by Hafiz Ali Abdullah for Webticians.',
     url: 'https://onlineorder.pk',
-    sameAs: [`${SITE_URL}/projects/wos`, 'https://onlineorder.pk/wos/admin'],
+    sameAs: [pageUrl('/projects/wos'), 'https://onlineorder.pk/wos/admin'],
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Android, iOS',
     author: {
@@ -87,6 +97,7 @@ export const wosEntitySchemas = Object.freeze([
       sameAs: [
         'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
         'https://github.com/Hx-313',
+        'https://www.upwork.com/freelancers/~0179945c6161e50e59',
       ],
     },
     creator: {
@@ -99,7 +110,7 @@ export const wosEntitySchemas = Object.freeze([
       name: 'Webticians',
       url: 'https://webticians.com',
     },
-    mainEntityOfPage: `${SITE_URL}/projects/wos`,
+    mainEntityOfPage: pageUrl('/projects/wos'),
   },
   {
     '@context': 'https://schema.org',
@@ -122,9 +133,9 @@ export const wosEntitySchemas = Object.freeze([
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
-      { '@type': 'ListItem', position: 3, name: 'WOS', item: `${SITE_URL}/projects/wos` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: pageUrl('/projects') },
+      { '@type': 'ListItem', position: 3, name: 'WOS', item: pageUrl('/projects/wos') },
     ],
   },
 ]);
@@ -134,12 +145,12 @@ export function projectsItemListSchema(projectList) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Projects by ${AUTHOR_NAME}`,
-    url: `${SITE_URL}/projects`,
+    url: pageUrl('/projects'),
     itemListElement: projectList.map(({ name, id, detailHref }, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name,
-      url: detailHref ? `${SITE_URL}${detailHref}` : `${SITE_URL}/projects#${id}`,
+      url: pageUrl(detailHref ?? `/projects#${id}`),
     })),
   };
 }
@@ -151,7 +162,7 @@ export function softwareSourceCodeSchema(pkg) {
     '@type': 'SoftwareSourceCode',
     name: pkg.name,
     description: pkg.summary,
-    url: `${SITE_URL}${pkg.detailHref}`,
+    url: pageUrl(pkg.detailHref),
     codeRepository: pkg.links.repo,
     programmingLanguage: 'Dart',
     runtimePlatform: 'Flutter',
@@ -165,6 +176,33 @@ export function softwareSourceCodeSchema(pkg) {
       '@type': 'Person',
       name: AUTHOR_NAME,
       url: SITE_URL,
+    },
+  };
+}
+
+// /hire: the offer as a Service, provided by the site's Person, one entry per kind of build.
+export function hireServiceSchema(builds) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Mobile app and backend development',
+    serviceType: 'Mobile application development',
+    url: pageUrl('/hire'),
+    areaServed: 'Worldwide',
+    availableLanguage: 'English',
+    provider: {
+      '@type': 'Person',
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+      jobTitle: 'Flutter Developer & Node.js Backend Engineer',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'What I build',
+      itemListElement: builds.map(({ name, text }) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name, description: text },
+      })),
     },
   };
 }

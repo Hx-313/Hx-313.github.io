@@ -1,5 +1,6 @@
 import { Head } from 'vite-react-ssg';
 import { useLocation } from 'react-router-dom';
+import { pageUrl } from '../../core/constants/seo/schemas.js';
 
 export default function SEO({
   title,
@@ -11,8 +12,7 @@ export default function SEO({
   imageAlt,
 }) {
   const { pathname } = useLocation();
-  const canonicalPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
-  const canonicalUrl = `https://solithx.com${canonicalPath || '/'}`;
+  const canonicalUrl = pageUrl(pathname);
   const shareImageUrl = 'https://solithx.com/og-image.png';
   const allSchemas = [
     ...(schema ? [schema] : []),

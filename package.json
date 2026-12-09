@@ -20,6 +20,8 @@
     "pub-stats": "node scripts/fetch-pub-stats.mjs",
     "prebuild": "node scripts/fetch-pub-stats.mjs",
     "build": "vite-react-ssg build",
+    "postbuild": "node scripts/copy-404.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"
   },

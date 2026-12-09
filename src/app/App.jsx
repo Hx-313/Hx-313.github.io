@@ -5,6 +5,7 @@ import ContactPage from '../pages/contact/ContactPage.jsx';
 import ProjectsPage from '../pages/projects/ProjectsPage.jsx';
 import ProjectDetailPage from '../pages/projects/ProjectDetailPage.jsx';
 import NotFound from '../pages/not-found/NotFound.jsx';
+import HirePage from '../pages/hire/HirePage.jsx';
 
 export const routes = [
   {
@@ -14,6 +15,7 @@ export const routes = [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
+      { path: 'hire', element: <HirePage /> },
       { path: 'projects', element: <ProjectsPage /> },
       { path: '404', element: <NotFound /> },
       {

@@ -9,11 +9,12 @@
     "jobTitle": "Flutter Developer & Node.js Backend Engineer",
     "location": "Pakistan",
     "availability": "Freelance & contract",
-    "contact": "https://solithx.com/contact",
+    "contact": "https://solithx.com/contact/",
     "profiles": {
       "github": "https://github.com/Hx-313",
       "linkedin": "https://www.linkedin.com/in/hafiz-ali-abdullah-660429207",
       "instagram": "https://www.instagram.com/ithx313/",
+      "upwork": "https://www.upwork.com/freelancers/~0179945c6161e50e59",
       "scheduling": "https://cal.com/hafiz-ali-abdullah-wb7fqf"
     }
   },
@@ -40,7 +41,7 @@
       "type": "Mobile App",
       "category": "Productivity",
       "platform": "Android",
-      "url": "https://solithx.com/projects",
+      "url": "https://solithx.com/projects/",
       "store": "https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader",
       "status": "shipped"
     },
@@ -59,7 +60,7 @@
         "https://onlineorder.pk/epos",
         "https://westcoastcoffee.pk/"
       ],
-      "portfolioUrl": "https://solithx.com/projects/wos",
+      "portfolioUrl": "https://solithx.com/projects/wos/",
       "status": "production"
     },
     {
@@ -67,7 +68,7 @@
       "type": "Mobile App",
       "category": "Health & Wellness",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/dietify",
+      "url": "https://solithx.com/projects/dietify/",
       "status": "shipped"
     },
     {
@@ -75,7 +76,7 @@
       "type": "Mobile App",
       "category": "Personal Finance",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/expenseflow",
+      "url": "https://solithx.com/projects/expenseflow/",
       "store": "https://play.google.com/store/apps/details?id=com.expensetracker.nextep.expenseflow",
       "status": "shipped"
     },
@@ -84,7 +85,7 @@
       "type": "Mobile App",
       "category": "Language, AI",
       "platform": "Android, iOS",
-      "url": "https://solithx.com/projects/speak-and-translate",
+      "url": "https://solithx.com/projects/speak-and-translate/",
       "store": "https://play.google.com/store/apps/details?id=com.nextep.alllanguage.translator.alllanguagetranslator",
       "status": "shipped"
     },

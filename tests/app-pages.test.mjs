@@ -47,7 +47,7 @@ test('package-style routing, pre-rendering and discovery for the app pages', () 
   const llmsFull = read('public/llms-full.txt');
   for (const slug of SLUGS) {
     assert.ok(app.includes(`'/projects/${slug}'`), `${slug} in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}</loc>`), `${slug} in the sitemap`);
+    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}/</loc>`), `${slug} in the sitemap`);
     assert.ok(llms.includes(`https://solithx.com/projects/${slug}`) && llmsFull.includes(`https://solithx.com/projects/${slug}`), `${slug} in llms files`);
   }
   const detail = read('src/pages/projects/ProjectDetailPage.jsx');

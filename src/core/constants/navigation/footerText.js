@@ -21,6 +21,7 @@ export const FOOTER_TEXT = Object.freeze({
         Object.freeze({ label: 'Overview', href: '/' }),
         Object.freeze({ label: 'About', href: '/about' }),
         Object.freeze({ label: 'Projects', href: '/projects' }),
+        Object.freeze({ label: 'Hire me', href: '/hire' }),
         Object.freeze({ label: 'Contact', href: '/contact' }),
       ]),
     }),
@@ -52,6 +53,7 @@ export const FOOTER_TEXT = Object.freeze({
   socials: Object.freeze([
     Object.freeze({ id: 'github', name: 'GitHub', handle: 'Hx-313', url: siteLinks.github }),
     Object.freeze({ id: 'linkedin', name: 'LinkedIn', handle: 'Hafiz Ali Abdullah', url: siteLinks.linkedin }),
+    Object.freeze({ id: 'upwork', name: 'Upwork', handle: 'Hafiz Ali Abdullah', url: siteLinks.upwork }),
     Object.freeze({ id: 'instagram', name: 'Instagram', handle: '@ithx313', url: siteLinks.instagram }),
   ]),
   backToTop: 'Back to top',

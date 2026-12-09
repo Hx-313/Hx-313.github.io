@@ -2,6 +2,12 @@
 
 > Flutter developer and Node.js backend engineer. I build production mobile apps for Android and iOS, plus the backend services, integrations, and dashboards a product needs.
 
+## Planning an app? Hire Hafiz Ali Abdullah
+
+Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, Pakistan. He builds mobile apps for Android and iOS together with the backend and API, the admin dashboard, and the release on Google Play and the App Store. He also takes over and fixes existing apps. He works remotely, replies within about two hours, and starts with a free 30-minute scoping call.
+- Hire page: https://solithx.com/hire/
+- Start a project: https://solithx.com/contact/
+
 ## Identity
 
 - Name: Hafiz Ali Abdullah
@@ -14,7 +20,8 @@
 - GitHub: https://github.com/Hx-313
 - LinkedIn: https://www.linkedin.com/in/hafiz-ali-abdullah-660429207
 - Instagram: https://www.instagram.com/ithx313/
-- Contact: https://solithx.com/contact
+- Upwork: https://www.upwork.com/freelancers/~0179945c6161e50e59
+- Contact: https://solithx.com/contact/
 
 ## Technical Expertise
 
@@ -41,7 +48,7 @@
 Document reader and editor for Android. Supports PDF, Word, Excel, PowerPoint, EPUB, and more. Features custom document rendering engines. Version 2 adds a full XLSX editor with formulas and a Word editor.
 - Platform: Android
 - Store: https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
-- Detail: https://solithx.com/projects
+- Detail: https://solithx.com/projects/
 
 ### WOS — Restaurant Operating System
 Full-stack restaurant platform built by Hafiz Ali Abdullah for Webticians (webticians.com). The live system runs at onlineorder.pk.
@@ -53,31 +60,31 @@ Full-stack restaurant platform built by Hafiz Ali Abdullah for Webticians (webti
 - Surfaces: Admin dashboard, customer web, ePOS, order terminals
 - Stack: Node.js backend, Flutter mobile, web interfaces
 - Developer: Hafiz Ali Abdullah — https://solithx.com
-- Detail: https://solithx.com/projects/wos
+- Detail: https://solithx.com/projects/wos/
 
 ### ReadMate — Mobile Office Suite
 Read PDF, Word, Excel, PowerPoint, EPUB and text files, create PDFs, and edit XLSX and Word documents on a phone, on custom document rendering engines.
 - Platform: Android
 - Store: https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
-- Detail: https://solithx.com/projects/readmate
+- Detail: https://solithx.com/projects/readmate/
 
 ### Dietify — Nutrition & Health Tracker
 Flutter nutrition companion for meals, hydration, movement, and daily health habits.
 - Platform: Android, iOS
 - Stack: Flutter, Node.js backend
-- Detail: https://solithx.com/projects/dietify
+- Detail: https://solithx.com/projects/dietify/
 
 ### ExpenseFlow — Personal Finance Manager
 Offline-first money manager for personal and business finances. Tracks income, expenses, subscriptions, loans, savings, invoices, and cheque lifecycles. No cloud dependency.
 - Platform: Android, iOS
 - Store: https://play.google.com/store/apps/details?id=com.expensetracker.nextep.expenseflow
-- Detail: https://solithx.com/projects/expenseflow
+- Detail: https://solithx.com/projects/expenseflow/
 
 ### All Languages Voice Translator — AI Translation App
 Multilingual translator with real-time voice, camera, and text translation. Online and offline capable, powered by ML Kit and Tesseract.
 - Platform: Android, iOS
 - Store: https://play.google.com/store/apps/details?id=com.nextep.alllanguage.translator.alllanguagetranslator
-- Detail: https://solithx.com/projects/speak-and-translate
+- Detail: https://solithx.com/projects/speak-and-translate/
 
 ### Noor ul Quran — Islamic Companion App
 Quran reading, prayer times, Qibla, Ramadan tools, Hadith books, Masnoon duas, and tasbih. 10K+ downloads.
@@ -100,17 +107,17 @@ Fast QR and barcode scanner with batch scanning, custom code creation, and offli
 ### Habit Tracker — Personal Growth & Habits
 Habits, tasks, time, health, money, relationships and goals in one app, with two encouraging mascots. Records stay on the phone and everyday tracking works offline. 16 languages.
 - Platform: Android, iOS (in development)
-- Detail: https://solithx.com/projects/habit-tracker
+- Detail: https://solithx.com/projects/habit-tracker/
 
 ### Nextep VPN — Private Browsing
 One-tap VPN with Smart route, free daily time and a Pro plan. No sign-up form; accounts move between phones by QR code. 16 languages.
 - Platform: Android (in development)
-- Detail: https://solithx.com/projects/nextep-vpn
+- Detail: https://solithx.com/projects/nextep-vpn/
 
 ### LawyerSaaS — Legal Practice & Case Management
 Cases, hearings with reminders, clients, tasks, billing and team chat for law firms, with role-based access per firm.
 - Platform: Android (in development)
-- Detail: https://solithx.com/projects/lawyersaas
+- Detail: https://solithx.com/projects/lawyersaas/
 
 ## Open-Source Flutter Packages
 
@@ -120,19 +127,19 @@ MIT-licensed packages on pub.dev, extracted from the shipped apps. Live version,
 Lifecycle-safe Google Mobile Ads for Flutter: UMP consent, age and content-rating policy, Remote Config and banner, interstitial and rewarded helpers behind one bootstrap call.
 - pub.dev: https://pub.dev/packages/smart_google_ads
 - Source: https://github.com/Hx-313/smart-google-ads
-- Detail: https://solithx.com/projects/smart_google_ads
+- Detail: https://solithx.com/projects/smart_google_ads/
 
 ### smart_inapp_purchase
 Subscriptions and one-time purchases for Flutter on top of in_app_purchase: product definitions, a purchase service, paywall widgets, a premium gate and a server-side verification seam.
 - pub.dev: https://pub.dev/packages/smart_inapp_purchase
 - Source: https://github.com/Hx-313/flutter_in_app_purchase
-- Detail: https://solithx.com/projects/smart_inapp_purchase
+- Detail: https://solithx.com/projects/smart_inapp_purchase/
 
 ### flutter_local_smart_notifications
 Local notifications and reminders for Flutter with exact timing, wall-clock or instant scheduling, action routing and typed results. Local only, no push server.
 - pub.dev: https://pub.dev/packages/flutter_local_smart_notifications
 - Source: https://github.com/Hx-313/flutter_local_smart_notifications
-- Detail: https://solithx.com/projects/flutter_local_smart_notifications
+- Detail: https://solithx.com/projects/flutter_local_smart_notifications/
 
 ## Services
 
@@ -151,5 +158,5 @@ Local notifications and reminders for Flutter with exact timing, wall-clock or i
 ## Engagement
 
 - Schedule a call: https://cal.com/hafiz-ali-abdullah-wb7fqf
-- Portfolio: https://solithx.com/projects
+- Portfolio: https://solithx.com/projects/
 - Extended info: https://solithx.com/llms-full.txt

@@ -92,6 +92,12 @@ export const CONTACT_TEXT = Object.freeze({
         url: siteLinks.linkedin,
       }),
       Object.freeze({
+        id: 'upwork',
+        name: 'Upwork',
+        handle: 'Hafiz Ali Abdullah',
+        url: siteLinks.upwork,
+      }),
+      Object.freeze({
         id: 'github',
         name: 'GitHub',
         handle: 'Hx-313',

@@ -17,7 +17,6 @@ test('the share image is a 1200×630 PNG small enough for WhatsApp, and every ta
   const seo = read('src/shared/seo/SEO.jsx');
   assert.match(seo, /const shareImageUrl = 'https:\/\/solithx\.com\/og-image\.png';/);
   assert.match(seo, /<meta property="og:image:type" content="image\/png" \/>/);
-  const html = read('index.html');
-  assert.ok(!html.includes('og-image.svg'), 'index.html fallback tags use the PNG');
-  assert.equal((html.match(/og-image\.png/g) || []).length, 2, 'og:image and twitter:image');
+  assert.match(seo, /<meta name="twitter:image" content=\{shareImageUrl\} \/>/);
+  assert.ok(!read('index.html').includes('og-image.svg'), 'no stale SVG reference in the template');
 });

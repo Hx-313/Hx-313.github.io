@@ -67,7 +67,7 @@ test('package routes are pre-rendered, listed and described', () => {
   const llmsFull = read('public/llms-full.txt');
   for (const name of PUB_NAMES) {
     assert.ok(app.includes(`'/projects/${name}'`), `${name} in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${name}</loc>`), `${name} in the sitemap`);
+    assert.ok(sitemap.includes(`https://solithx.com/projects/${name}/</loc>`), `${name} in the sitemap`);
     assert.ok(llms.includes(`### ${name}`) && llmsFull.includes(`### ${name}`), `${name} in llms files`);
   }
   const detail = read('src/pages/projects/ProjectDetailPage.jsx');
@@ -109,12 +109,12 @@ test('schemas describe packages as SoftwareSourceCode with a FAQPage', async () 
   assert.equal(schema.codeRepository, packages[0].links.repo);
   assert.equal(schema.license, 'https://opensource.org/licenses/MIT');
   assert.equal(schema.version, packages[0].stats.version);
-  assert.equal(schema.url, `https://solithx.com/projects/${packages[0].id}`);
+  assert.equal(schema.url, `https://solithx.com/projects/${packages[0].id}/`);
   const faq = faqSchema(packages[0].faq);
   assert.equal(faq['@type'], 'FAQPage');
   assert.equal(faq.mainEntity.length, packages[0].faq.length);
   const list = projectsItemListSchema([{ name: 'A', id: 'a', detailHref: '/projects/a' }, { name: 'B', id: 'b' }]);
-  assert.deepEqual(list.itemListElement.map((i) => i.url), ['https://solithx.com/projects/a', 'https://solithx.com/projects#b']);
+  assert.deepEqual(list.itemListElement.map((i) => i.url), ['https://solithx.com/projects/a/', 'https://solithx.com/projects/#b']);
 });
 
 test('archive filter and home open-source row are wired to the package records', () => {

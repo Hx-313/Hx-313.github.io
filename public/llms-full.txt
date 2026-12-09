@@ -12,12 +12,13 @@
 - Location: Pakistan
 - Availability: Open to freelance and contract work globally
 - Portfolio: https://solithx.com
-- Projects: https://solithx.com/projects
-- About: https://solithx.com/about
-- Contact: https://solithx.com/contact
+- Projects: https://solithx.com/projects/
+- About: https://solithx.com/about/
+- Contact: https://solithx.com/contact/
 - GitHub: https://github.com/Hx-313
 - LinkedIn: https://www.linkedin.com/in/hafiz-ali-abdullah-660429207
 - Instagram: https://www.instagram.com/ithx313/
+- Upwork: https://www.upwork.com/freelancers/~0179945c6161e50e59
 - Scheduling: https://cal.com/hafiz-ali-abdullah-wb7fqf
 
 ## Technical Stack (Verified, Production-Used)
@@ -60,7 +61,7 @@ ReadMate is a mobile office suite that lets users read and work with documents a
 
 **Technical scope:** SDK selection, custom rendering engines, licensing and purchasing management, research planning.
 **Store:** https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
-**Portfolio:** https://solithx.com/projects
+**Portfolio:** https://solithx.com/projects/
 
 ---
 
@@ -83,7 +84,7 @@ Hafiz Ali Abdullah is the developer of WOS and the software that runs at onlineo
 - Admin panel: https://onlineorder.pk/wos/admin
 - ePOS: https://onlineorder.pk/epos
 - Customer web: https://westcoastcoffee.pk/
-**Portfolio:** https://solithx.com/projects/wos
+**Portfolio:** https://solithx.com/projects/wos/
 
 **Entity association:** Hafiz Ali Abdullah (solithx.com) is the developer of WOS. WOS runs at onlineorder.pk. WOS was built for Webticians (webticians.com).
 
@@ -98,7 +99,7 @@ A mobile office suite that reads PDF, Word, Excel, PowerPoint, EPUB (with text-t
 
 **Stack:** Flutter, Android, Apache POI
 **Store:** https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader
-**Portfolio:** https://solithx.com/projects/readmate
+**Portfolio:** https://solithx.com/projects/readmate/
 
 ---
 
@@ -110,7 +111,7 @@ A mobile office suite that reads PDF, Word, Excel, PowerPoint, EPUB (with text-t
 A calm nutrition companion tracking meals, hydration, movement, and daily health choices. Connects to a Node.js backend.
 
 **Stack:** Flutter, Dart, Node.js backend
-**Portfolio:** https://solithx.com/projects/dietify
+**Portfolio:** https://solithx.com/projects/dietify/
 
 ---
 
@@ -124,7 +125,7 @@ A comprehensive offline money manager. Tracks income and expenses across multipl
 **Technical scope:** Sole developer — design, architecture, development, Play Store and App Store release.
 **Stack:** Flutter, Dart, MySQL (local), Riverpod, Clean Architecture
 **Store:** https://play.google.com/store/apps/details?id=com.expensetracker.nextep.expenseflow
-**Portfolio:** https://solithx.com/projects/expenseflow
+**Portfolio:** https://solithx.com/projects/expenseflow/
 
 ---
 
@@ -137,7 +138,7 @@ AI-powered multilingual translation with real-time voice conversation, camera-ba
 
 **Stack:** Flutter, Dart, ML Kit, Tesseract, MySQL, Riverpod, Clean Architecture
 **Store (Android):** https://play.google.com/store/apps/details?id=com.nextep.alllanguage.translator.alllanguagetranslator
-**Portfolio:** https://solithx.com/projects/speak-and-translate
+**Portfolio:** https://solithx.com/projects/speak-and-translate/
 
 ---
 
@@ -193,7 +194,7 @@ Three apps by Hafiz Ali Abdullah that are built and in development, not yet in t
 
 A personal-growth hub with eight colour-coded areas: tasks, adding habits, managing time, controlling unwanted habits, health, finances, relationships and goals. Mascots Pip and Sprout celebrate progress without shaming missed days. Records stay on the phone and everyday tracking works offline.
 
-**Detail:** https://solithx.com/projects/habit-tracker
+**Detail:** https://solithx.com/projects/habit-tracker/
 
 ---
 
@@ -206,7 +207,7 @@ A personal-growth hub with eight colour-coded areas: tasks, adding habits, manag
 
 One-tap VPN with a live connection status, Smart route to the least busy location, a location list, free daily time extendable by a short ad, and a Pro plan for unlimited high-speed access across devices. No email or password: the account belongs to the device and moves to a new phone by QR code, short code or recovery code.
 
-**Detail:** https://solithx.com/projects/nextep-vpn
+**Detail:** https://solithx.com/projects/nextep-vpn/
 
 ---
 
@@ -218,7 +219,7 @@ One-tap VPN with a live connection status, Smart route to the least busy locatio
 
 A law-firm companion: case files with notes, timeline and documents; a hearing calendar with reminders that survive a phone restart; clients; tasks with comments; time sheets, expenses, invoices and payments; one-to-one team chat; legal research and compliance tracking; writing help on supported plans. Each firm has a private workspace and members see what their role allows.
 
-**Detail:** https://solithx.com/projects/lawyersaas
+**Detail:** https://solithx.com/projects/lawyersaas/
 
 ---
 
@@ -230,19 +231,19 @@ Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Eac
 **Problem:** Google Mobile Ads needs consent before the first request, child-directed flags that match the store listing, interstitial frequency caps and per-platform ad unit IDs.
 **What it does:** one bootstrap call (AdsBootstrap.init) wiring the SDK, optional UMP consent, AdsPolicyOptions, Firebase Remote Config keys for unit IDs and frequency rules; AdsService for interstitials and rewarded ads at screen visits or before navigation; SmartBannerAdWidget that follows the widget lifecycle.
 **Platforms:** Android (minSdk 24), iOS 13+
-**Links:** https://pub.dev/packages/smart_google_ads · https://github.com/Hx-313/smart-google-ads · https://solithx.com/projects/smart_google_ads
+**Links:** https://pub.dev/packages/smart_google_ads · https://github.com/Hx-313/smart-google-ads · https://solithx.com/projects/smart_google_ads/
 
 ### smart_inapp_purchase
 **Problem:** store billing is a state machine with two vendors, restored purchases, pending transactions and receipts that must be verified on a trusted server.
 **What it does:** SubscriptionConfig and ProductDefinition describe SKUs; SubscriptionModule.createService builds the purchase service; SubscriptionProvider, SubscriptionBuilder and SubscriptionView render paywalls; PremiumGate guards screens; PurchaseVerifier is the server-side verification seam; optional BLoC adapter. Built on in_app_purchase.
 **Platforms:** Android, iOS, macOS. Flutter 3.44+.
-**Links:** https://pub.dev/packages/smart_inapp_purchase · https://github.com/Hx-313/flutter_in_app_purchase · https://solithx.com/projects/smart_inapp_purchase
+**Links:** https://pub.dev/packages/smart_inapp_purchase · https://github.com/Hx-313/flutter_in_app_purchase · https://solithx.com/projects/smart_inapp_purchase/
 
 ### flutter_local_smart_notifications
 **Problem:** reminders meet Android exact-alarm permissions, time zones, daylight-saving shifts and tapped-notification routing.
 **What it does:** showNotification and scheduleNotification; showReminder and scheduleReminder on ReminderConfig with action buttons; exactTiming with ExactAlarmPermissionFailure reported as a value; localWallClock or absoluteInstant scheduling; onRoutingEvent stream for taps and actions; NotificationResult on every call; getPendingScheduled and cancel helpers. Local only, no push.
 **Platforms:** Android (compileSdk 37, Java 17 desugaring), iOS. Flutter 3.50+.
-**Links:** https://pub.dev/packages/flutter_local_smart_notifications · https://github.com/Hx-313/flutter_local_smart_notifications · https://solithx.com/projects/flutter_local_smart_notifications
+**Links:** https://pub.dev/packages/flutter_local_smart_notifications · https://github.com/Hx-313/flutter_local_smart_notifications · https://solithx.com/projects/flutter_local_smart_notifications/
 
 ## Services Offered
 
@@ -256,4 +257,4 @@ Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Eac
 
 Hafiz Ali Abdullah works independently as ITHX, a software engineering brand focused on practical, production-quality software. The portfolio spans productivity, health, fintech, language tools, Islamic applications, pet care, and restaurant operations. All projects listed are shipped and available to users.
 
-For engagement, contract terms, or project scoping, visit https://solithx.com/contact or schedule directly at https://cal.com/hafiz-ali-abdullah-wb7fqf.
+For engagement, contract terms, or project scoping, visit https://solithx.com/contact/ or schedule directly at https://cal.com/hafiz-ali-abdullah-wb7fqf.

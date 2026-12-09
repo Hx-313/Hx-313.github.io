@@ -30,7 +30,7 @@ test('every home project detail route is pre-rendered and listed', () => {
   const slugs = [...projectsSource.matchAll(/detailHref: '\/projects\/([a-z-]+)'/g)].map((m) => m[1]);
   for (const slug of new Set(slugs)) {
     assert.ok(app.includes(`'/projects/${slug}'`), `${slug} is in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}</loc>`), `${slug} is in the sitemap`);
+    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}/</loc>`), `${slug} is in the sitemap`);
   }
 });
 
