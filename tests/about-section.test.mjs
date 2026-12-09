@@ -18,7 +18,7 @@ test('ABOUT_TEXT keeps the approved headline, the pill sentence and the three st
     'My work spans customer-facing apps, internal workflows, dashboards, and connected systems — always shaped around the way people actually use them.');
 
   assert.deepEqual(ABOUT_TEXT.stats.map((s) => [s.label, s.value]),
-    [['Apps shipped', '15+'], ['Downloads', '100k+'], ['Connected system built', '01']]);
+    [['Apps shipped', '15+'], ['Downloads', '100k+'], ['Connected systems built', '03']]);
   assert.match(ABOUT_TEXT.featured.product, /OnlineOrder\.pk \/ WOS/);
   assert.equal(ABOUT_TEXT.featured.href, '/projects/wos/');
   assert.equal(ABOUT_TEXT.chapter.index, '01');
