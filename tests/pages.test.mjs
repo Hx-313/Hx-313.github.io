@@ -61,9 +61,9 @@ test('projects archive is a featured card plus an outlined grid, all data-driven
 
   const showcase = data.slice(data.indexOf('export const showcaseProjects'));
   const ids = [...showcase.matchAll(/    id: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['readmate', 'expenseflow', 'translator', 'noor-ul-quran', 'pet-care', 'quickscan']);
-  assert.equal((showcase.match(/    summary:/g) || []).length, 6, 'every archive record has a summary');
-  assert.equal((showcase.match(/    tone: '(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)'/g) || []).length, 6, 'every archive record has a tone');
+  assert.deepEqual(ids, ['readmate', 'wos', 'expenseflow', 'translator', 'noor-ul-quran', 'pet-care', 'quickscan']);
+  assert.equal((showcase.match(/    summary:/g) || []).length, 7, 'every archive record has a summary');
+  assert.equal((showcase.match(/    tone: '(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)'/g) || []).length, 7, 'every archive record has a tone');
   assert.equal((showcase.match(/    featured: true/g) || []).length, 1, 'one featured archive project');
   assert.equal(PROJECTS_PAGE_TEXT.chapter.index, '02');
 

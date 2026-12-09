@@ -278,3 +278,74 @@
 .projects-page .contact-inner {
   border-top: 1px solid var(--outline-variant);
 }
+
+/* ── Kind filter (Apps / Packages / Systems) ───────── */
+.archive-filter {
+  align-self: flex-start;
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.archive-filter__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .archive-filter__option:not([aria-pressed='true']):hover {
+    background: var(--surface-container);
+  }
+}
+
+.archive-filter__option[aria-pressed='true'] {
+  background: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+}
+
+.archive-filter__option:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Package cards: name mark instead of a screenshot ── */
+.archive-card__media--mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  color: var(--on-pastel);
+}
+
+.archive-card__mark-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-pastel-muted);
+}
+
+.archive-card__mark {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-filter__option {
+    transition: none;
+  }
+}

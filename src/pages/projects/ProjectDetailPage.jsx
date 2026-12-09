@@ -10,6 +10,8 @@ import { breadcrumbSchema, softwareAppSchema, wosEntitySchemas } from '../../cor
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageText.js';
 import WosCaseStudy from './wos.jsx';
+import PackageDetailPage from './PackageDetailPage.jsx';
+import { findPackage } from '../../data/packages.js';
 import { getStoreLinks } from './storeLinks.js';
 import './project-detail.css';
 
@@ -22,6 +24,9 @@ const SHOWCASE_IDS = Object.freeze({ speak: 'translator' });
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+  const pkg = findPackage(slug);
+  if (pkg) return <PackageDetailPage pkg={pkg} />;
+
   const project = projects.find(({ id }) => id === (PROJECT_SLUG_ALIASES[slug] ?? slug));
 
   if (!project) return <NotFound />;

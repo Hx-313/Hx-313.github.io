@@ -77,4 +77,5 @@ test('header.css is sticky, on tokens, and collapses to the menu button under 90
 test('home.css no longer styles the header, the theme toggle or the intro shell', () => {
   assert.ok(!/\.theme-toggle/.test(homeCss), 'theme toggle styles live in header.css');
   assert.ok(!/heroContentAssemble|site-experience/.test(homeCss), 'the intro shell and its keyframe are gone');
+  assert.match(homeCss, /\.home-page > main \{\s*position: relative;\s*\}/, 'page content paints above the fixed ambient background');
 });

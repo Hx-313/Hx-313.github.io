@@ -60,6 +60,6 @@ test('the projects archive is static: no gallery scrubbing or wheel gestures', (
 
   assert.doesNotMatch(jsx, /from 'animejs'/, 'no Anime.js gallery transition');
   assert.doesNotMatch(jsx, /WHEEL_GESTURE_GAP|DWELL|reveal: '/, 'no wheel-driven reveals');
-  assert.match(jsx, /showcaseProjects\.filter\(\(project\) => !project\.featured\)/);
+  assert.match(jsx, /const archive = visible\.filter\(\(project\) => project !== featured\);/, 'the grid is every visible record except the featured one');
 });
 

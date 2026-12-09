@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { WORK_TEXT } from '../../../../core/constants/work/workText.js';
 import { projects } from '../../../../data/projects.js';
+import { packages } from '../../../../data/packages.js';
 import Card from '../../../../shared/ui/Card.jsx';
 import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import Tag from '../../../../shared/ui/Tag.jsx';
@@ -81,6 +82,33 @@ export default function WorkSection() {
             </li>
           ))}
         </ul>
+
+        <div className="work-oss">
+          <div className="work-oss__heading">
+            <h3 id="work-oss-heading" className="work-oss__title">{WORK_TEXT.openSource.heading}</h3>
+            <p className="work-oss__text">{WORK_TEXT.openSource.text}</p>
+          </div>
+          <ul className="work-oss__grid" aria-labelledby="work-oss-heading">
+            {packages.map((pkg) => (
+              <li key={pkg.id}>
+                <Card variant="outlined" interactive className="work-oss-card">
+                  <span className="ui-card__label">{pkg.category}</span>
+                  <h4 className="work-oss-card__title">
+                    <Link className="ui-card__link" to={pkg.detailHref}>{pkg.name}</Link>
+                  </h4>
+                  <p className="ui-card__text">{pkg.summary}</p>
+                  <ul className="work-oss-card__meta" aria-label={WORK_TEXT.aria.openSource}>
+                    <li><Tag tone={pkg.tone}>v{pkg.stats.version}</Tag></li>
+                    <li><Tag>{pkg.stats.grantedPoints}/{pkg.stats.maxPoints} {WORK_TEXT.openSource.points}</Tag></li>
+                  </ul>
+                  <span className="ui-card__action" aria-hidden="true">
+                    {WORK_TEXT.openSource.cta} <span className="ui-card__arrow">↗</span>
+                  </span>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

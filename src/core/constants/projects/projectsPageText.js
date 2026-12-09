@@ -4,14 +4,21 @@ export const PROJECTS_PAGE_TEXT = Object.freeze({
     lead: 'Shipped products,',
     soft: 'in people’s hands.',
   }),
-  lead: 'Mobile products built for everyday life, from money and language to faith, care and work. Designed, engineered and shipped with a focus on useful details.',
+  lead: 'Mobile products built for everyday life, from money and language to faith, care and work, plus the restaurant system and the open-source Flutter packages behind them. Designed, engineered and shipped with a focus on useful details.',
+  filter: Object.freeze({
+    aria: 'Filter projects by kind',
+    all: 'All',
+    app: 'Apps',
+    package: 'Packages',
+    system: 'Systems',
+  }),
   featured: Object.freeze({
     label: 'Featured',
     scope: 'Scope',
   }),
   archive: Object.freeze({
     heading: 'More from the portfolio',
-    description: 'Products and platforms, each shaped around a real workflow.',
+    description: 'Products, platforms and packages, each shaped around a real workflow.',
     countSuffix: 'projects',
     aria: 'Project archive',
   }),
@@ -21,6 +28,9 @@ export const PROJECTS_PAGE_TEXT = Object.freeze({
     platforms: 'Platforms',
     tools: 'Tools',
     details: 'Project details',
+    view: 'View project',
+    viewPackage: 'View package',
+    pub: 'pub.dev',
   }),
   store: Object.freeze({
     googlePlay: 'Google Play',

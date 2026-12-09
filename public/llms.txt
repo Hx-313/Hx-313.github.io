@@ -95,6 +95,28 @@ Fast QR and barcode scanner with batch scanning, custom code creation, and offli
 - Platform: Android
 - Store: https://play.google.com/store/apps/details?id=quickscan
 
+## Open-Source Flutter Packages
+
+MIT-licensed packages on pub.dev, extracted from the shipped apps. Live version, pub points and download counts are on each page.
+
+### smart_google_ads
+Lifecycle-safe Google Mobile Ads for Flutter: UMP consent, age and content-rating policy, Remote Config and banner, interstitial and rewarded helpers behind one bootstrap call.
+- pub.dev: https://pub.dev/packages/smart_google_ads
+- Source: https://github.com/Hx-313/smart-google-ads
+- Detail: https://solithx.com/projects/smart_google_ads
+
+### smart_inapp_purchase
+Subscriptions and one-time purchases for Flutter on top of in_app_purchase: product definitions, a purchase service, paywall widgets, a premium gate and a server-side verification seam.
+- pub.dev: https://pub.dev/packages/smart_inapp_purchase
+- Source: https://github.com/Hx-313/flutter_in_app_purchase
+- Detail: https://solithx.com/projects/smart_inapp_purchase
+
+### flutter_local_smart_notifications
+Local notifications and reminders for Flutter with exact timing, wall-clock or instant scheduling, action routing and typed results. Local only, no push server.
+- pub.dev: https://pub.dev/packages/flutter_local_smart_notifications
+- Source: https://github.com/Hx-313/flutter_local_smart_notifications
+- Detail: https://solithx.com/projects/flutter_local_smart_notifications
+
 ## Services
 
 - Flutter mobile app development (Android & iOS)

@@ -135,11 +135,48 @@ export function projectsItemListSchema(projectList) {
     '@type': 'ItemList',
     name: `Projects by ${AUTHOR_NAME}`,
     url: `${SITE_URL}/projects`,
-    itemListElement: projectList.map(({ name, id }, index) => ({
+    itemListElement: projectList.map(({ name, id, detailHref }, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name,
-      url: `${SITE_URL}/projects/${id}`,
+      url: detailHref ? `${SITE_URL}${detailHref}` : `${SITE_URL}/projects#${id}`,
+    })),
+  };
+}
+
+// Open-source package page: the code entity, with the live pub.dev version and license.
+export function softwareSourceCodeSchema(pkg) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: pkg.name,
+    description: pkg.summary,
+    url: `${SITE_URL}${pkg.detailHref}`,
+    codeRepository: pkg.links.repo,
+    programmingLanguage: 'Dart',
+    runtimePlatform: 'Flutter',
+    operatingSystem: pkg.platforms.join(', '),
+    license: `https://opensource.org/licenses/${pkg.license}`,
+    version: pkg.stats.version,
+    datePublished: pkg.stats.published,
+    downloadUrl: pkg.links.pub,
+    sameAs: [pkg.links.pub, pkg.links.repo],
+    author: {
+      '@type': 'Person',
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+  };
+}
+
+export function faqSchema(faq) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   };
 }

@@ -10,3 +10,9 @@
   display: block;
   height: 0;
 }
+
+/* Main paints above the fixed ambient background (z-index: var(--z-base)): positioned, no z-index,
+   so it joins the same layer in DOM order without trapping the Welcome Center or menus in a stacking context. */
+.home-page > main {
+  position: relative;
+}

@@ -4,6 +4,7 @@ import { wosLinks } from '../core/constants.js';
 export const projects = [
   {
     id: 'readmate',
+    kind: 'app',
     name: 'ReadMate',
     category: 'Mobile office suite',
     type: 'Productivity · Mobile App',
@@ -21,6 +22,7 @@ export const projects = [
   },
   {
     id: 'dietify',
+    kind: 'app',
     name: 'Dietify',
     category: 'Health & wellness',
     type: 'Health · Mobile App',
@@ -38,6 +40,7 @@ export const projects = [
   },
   {
     id: 'speak',
+    kind: 'app',
     name: 'Speak & Translate',
     category: 'Language & AI',
     type: 'Language · AI Voice',
@@ -55,6 +58,7 @@ export const projects = [
   },
   {
     id: 'expenseflow',
+    kind: 'app',
     name: 'ExpenseFlow',
     category: 'Personal finance',
     type: 'Finance · Mobile App',
@@ -72,6 +76,7 @@ export const projects = [
   },
   {
     id: 'wos',
+    kind: 'system',
     name: 'WOS',
     category: 'Restaurant operations',
     type: 'Full-stack system · POS',
@@ -101,6 +106,8 @@ export const projects = [
 export const showcaseProjects = [
   {
     id: 'readmate',
+    kind: 'app',
+    detailHref: '/projects/readmate',
     summary:
       'Your documents, together in one place. Read PDF, Word, Excel, PowerPoint, EPUB, and more; turn images and scans into password-protected PDFs; then work in the full XLSX editor and basic Word editor added in version 2.',
     tone: 'periwinkle',
@@ -132,7 +139,37 @@ export const showcaseProjects = [
     actionHref: '#readmate',
   },
   {
+    id: 'wos',
+    kind: 'system',
+    detailHref: '/projects/wos',
+    summary:
+      'A restaurant operating system for Webticians: customer ordering, admin, ePOS and order terminals on one Node.js backend, live at onlineorder.pk.',
+    tone: 'coral',
+    name: 'WOS',
+    eyebrow: 'RESTAURANT OPERATIONS · FULL-STACK SYSTEM',
+    category: 'Restaurant operating system',
+    type: 'Full-stack system · POS',
+    status: 'production',
+    description:
+      'A full-stack restaurant operating system connecting customer ordering, administration, order terminals, ePOS and service workflows. Built for Webticians and running in production for restaurants in Pakistan, the UK and the USA.',
+    role: 'Full-Stack Developer · Architecture & Delivery',
+    tech: 'Node.js, React, Flutter, MySQL',
+    toolsLabel: 'Surfaces',
+    tools: 'Admin dashboard · ePOS · order terminal · customer web',
+    platforms: ['Web', 'Android', 'iOS', 'Payment terminal'],
+    image: assetPath('/assets/wos/hero.webp'),
+    imageWidth: 1672,
+    imageHeight: 941,
+    imageAlt: 'WOS restaurant operating system shown across an admin laptop, tablets, phone, and payment terminal',
+    theme: 'dark',
+    flip: true,
+    actionText: 'Explore the build',
+    actionHref: '/projects/wos',
+  },
+  {
     id: 'expenseflow',
+    kind: 'app',
+    detailHref: '/projects/expenseflow',
     summary:
       'One offline-first workspace for personal and business finances, from daily spending to cheque lifecycles.',
     tone: 'aqua',
@@ -162,6 +199,8 @@ export const showcaseProjects = [
   },
   {
     id: 'translator',
+    kind: 'app',
+    detailHref: '/projects/speak-and-translate',
     summary:
       'Voice, conversation, camera, and text translation for online and offline communication.',
     tone: 'sky',
@@ -191,6 +230,7 @@ export const showcaseProjects = [
   },
   {
     id: 'noor-ul-quran',
+    kind: 'app',
     summary:
       'Quran reading, prayer times, Qibla, and Ramadan tools in one Islamic app, with 10K+ downloads across Android and iOS.',
     tone: 'mint',
@@ -221,6 +261,7 @@ export const showcaseProjects = [
   },
   {
     id: 'pet-care',
+    kind: 'app',
     summary:
       'On-device profiles, care history, daily routines, and reminders for multi-pet households.',
     tone: 'peach',
@@ -250,6 +291,7 @@ export const showcaseProjects = [
   },
   {
     id: 'quickscan',
+    kind: 'app',
     summary:
       'Scan QR codes and barcodes, open the right action, or create your own. Works offline on Android, with 10K+ Google Play downloads.',
     tone: 'yellow',

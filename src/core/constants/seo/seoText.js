@@ -6,7 +6,7 @@ export const SEO_TEXT = Object.freeze({
     'Hafiz Ali Abdullah builds Flutter mobile applications, Node.js backends, APIs, dashboards, and connected operational systems.',
   projectsTitle: 'Projects by Hafiz Ali Abdullah — Flutter & Node.js Apps',
   projectsDescription:
-    'Flutter and Node.js apps by Hafiz Ali Abdullah: ReadMate, ExpenseFlow, Voice Translator, Noor ul Quran, Pet Care & QuickScan. Android, iOS, and web apps.',
+    'Flutter apps by Hafiz Ali Abdullah: ReadMate, ExpenseFlow, Voice Translator, Noor ul Quran, Pet Care, QuickScan and WOS, plus open-source Flutter packages on pub.dev.',
   aboutTitle: 'About Hafiz Ali Abdullah — Flutter Developer',
   aboutDescription:
     'Hafiz Ali Abdullah is a Flutter and Node.js developer based in Pakistan. I build mobile applications, REST APIs, and backend systems for production use.',

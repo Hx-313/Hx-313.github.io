@@ -1,22 +1,42 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageText.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { breadcrumbSchema, projectsItemListSchema } from '../../core/constants/seo/schemas.js';
 import { showcaseProjects } from '../../data/projects.js';
+import { packages } from '../../data/packages.js';
 import ContactSection from '../../modules/contact/presentation/ContactSection.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
+import Pill from '../../shared/ui/Pill.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
+// Apps and the WOS system come from showcaseProjects; open-source packages from packages.js.
+const archiveRecords = [...showcaseProjects, ...packages];
+const FILTER_KINDS = ['all', 'app', 'package', 'system'];
+
 function StoreLinks({ project, featured = false }) {
   const links = getStoreLinks(project);
-  if (links.length === 0) return null;
+  const { card, store } = PROJECTS_PAGE_TEXT;
+  if (links.length === 0 && !project.detailHref && !project.links?.pub) return null;
 
   return (
     <div className="archive-card__stores">
+      {project.detailHref && (
+        <Link to={project.detailHref} className={`ui-button ui-button--${featured ? 'ink' : 'outline'} ui-button--${featured ? 'md' : 'sm'}`}>
+          <span className="ui-button__label">{project.kind === 'package' ? card.viewPackage : card.view}</span>
+          <span className="ui-button__trailing" aria-hidden="true">→</span>
+        </Link>
+      )}
+      {project.links?.pub && (
+        <Button href={project.links.pub} external variant="outline" size={featured ? 'md' : 'sm'} trailing="↗" aria-label={`${card.pub} (${store.aria})`}>
+          {card.pub}
+        </Button>
+      )}
       {links.map(({ key, href, label }) => (
         <Button
           key={key}
@@ -25,9 +45,9 @@ function StoreLinks({ project, featured = false }) {
           variant={featured ? 'ink' : 'outline'}
           size={featured ? 'md' : 'sm'}
           trailing="↗"
-          aria-label={`${label} (${PROJECTS_PAGE_TEXT.store.aria})`}
+          aria-label={`${label} (${store.aria})`}
         >
-          {featured ? `${PROJECTS_PAGE_TEXT.store.prefix} ${label}` : label}
+          {featured ? `${store.prefix} ${label}` : label}
         </Button>
       ))}
     </div>
@@ -70,9 +90,10 @@ function ProjectDetails({ project }) {
   );
 }
 
-function ProjectCard({ project }) {
-  return (
-    <Card as="li" variant="outlined" className="archive-card" id={project.id} aria-labelledby={`${project.id}-title`}>
+// Packages have no screenshots: the media slot carries the pub name and live version instead.
+function CardMedia({ project }) {
+  if (project.image) {
+    return (
       <div className={`ui-card__media archive-card__media archive-card__media--${project.tone}`}>
         <img
           src={project.image}
@@ -83,6 +104,22 @@ function ProjectCard({ project }) {
           decoding="async"
         />
       </div>
+    );
+  }
+  return (
+    <div className={`ui-card__media archive-card__media archive-card__media--${project.tone} archive-card__media--mark`} aria-hidden="true">
+      <span className="archive-card__mark-kicker">
+        {PROJECTS_PAGE_TEXT.card.pub} · v{project.stats.version}
+      </span>
+      <span className="archive-card__mark">{project.name}</span>
+    </div>
+  );
+}
+
+function ProjectCard({ project }) {
+  return (
+    <Card as="li" variant="outlined" className="archive-card" id={project.id} aria-labelledby={`${project.id}-title`}>
+      <CardMedia project={project} />
       <p className="archive-card__label">
         <Tag tone={project.tone}>{project.category}</Tag>
       </p>
@@ -95,17 +132,38 @@ function ProjectCard({ project }) {
   );
 }
 
+function KindFilter({ value, onChange }) {
+  const { filter } = PROJECTS_PAGE_TEXT;
+  return (
+    <Pill as="div" role="group" aria-label={filter.aria} className="archive-filter">
+      {FILTER_KINDS.map((kind) => (
+        <button
+          key={kind}
+          type="button"
+          className="archive-filter__option"
+          aria-pressed={value === kind}
+          onClick={() => onChange(kind)}
+        >
+          {filter[kind]}
+        </button>
+      ))}
+    </Pill>
+  );
+}
+
 const projectsSchemas = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Projects', url: '/projects' },
   ]),
-  projectsItemListSchema(showcaseProjects.map(({ name, id }) => ({ name, id }))),
+  projectsItemListSchema(archiveRecords.map(({ name, id, detailHref }) => ({ name, id, detailHref }))),
 ];
 
 export default function ProjectsPage() {
-  const featured = showcaseProjects.find((project) => project.featured);
-  const archive = showcaseProjects.filter((project) => !project.featured);
+  const [kind, setKind] = useState('all');
+  const visible = kind === 'all' ? archiveRecords : archiveRecords.filter((project) => project.kind === kind);
+  const featured = visible.find((project) => project.featured);
+  const archive = visible.filter((project) => project !== featured);
   const { chapter, headline, lead, featured: featuredText, archive: archiveText, contact } = PROJECTS_PAGE_TEXT;
 
   return (
@@ -119,6 +177,7 @@ export default function ProjectsPage() {
             {headline.lead} <span className="ui-chapter-title__soft">{headline.soft}</span>
           </h1>
           <p className="projects-page__lead">{lead}</p>
+          <KindFilter value={kind} onChange={setKind} />
         </header>
 
         {featured && (
@@ -157,7 +216,7 @@ export default function ProjectsPage() {
               <h2 id="project-archive-title" className="archive__title">{archiveText.heading}</h2>
               <p className="archive__text">{archiveText.description}</p>
             </div>
-            <span className="archive__count">
+            <span className="archive__count" aria-live="polite">
               {String(archive.length).padStart(2, '0')} {archiveText.countSuffix}
             </span>
           </div>

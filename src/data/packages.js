@@ -54,9 +54,9 @@ export const packages = [
       'Teams that tune ad placement and unit IDs from Remote Config without shipping a build.',
     ],
     platformSupport: [
-      { platform: 'Android', support: 'Supported', notes: 'minSdk 24 or later.' },
-      { platform: 'iOS', support: 'Supported', notes: 'iOS 13 or later.' },
-      { platform: 'Web and desktop', support: 'Not supported', notes: 'The Google Mobile Ads SDK is mobile-only.' },
+      { platform: 'Android', level: 'full', support: 'Supported', notes: 'minSdk 24 or later.' },
+      { platform: 'iOS', level: 'full', support: 'Supported', notes: 'iOS 13 or later.' },
+      { platform: 'Web and desktop', level: 'none', support: 'Not supported', notes: 'The Google Mobile Ads SDK is mobile-only.' },
     ],
     faq: [
       { question: 'Does it replace google_mobile_ads?', answer: 'No. It sits on top of the official SDK and adds the consent, policy and lifecycle layer around it.' },
@@ -111,10 +111,10 @@ export const packages = [
       'Products shipping to Android, iOS and macOS from one codebase.',
     ],
     platformSupport: [
-      { platform: 'Android', support: 'Supported', notes: 'Google Play Billing through in_app_purchase.' },
-      { platform: 'iOS', support: 'Supported', notes: 'StoreKit through in_app_purchase.' },
-      { platform: 'macOS', support: 'Supported', notes: 'StoreKit through in_app_purchase.' },
-      { platform: 'Web', support: 'Not supported', notes: 'There is no store billing on the web.' },
+      { platform: 'Android', level: 'full', support: 'Supported', notes: 'Google Play Billing through in_app_purchase.' },
+      { platform: 'iOS', level: 'full', support: 'Supported', notes: 'StoreKit through in_app_purchase.' },
+      { platform: 'macOS', level: 'full', support: 'Supported', notes: 'StoreKit through in_app_purchase.' },
+      { platform: 'Web', level: 'none', support: 'Not supported', notes: 'There is no store billing on the web.' },
     ],
     faq: [
       { question: 'Does it verify receipts for me?', answer: 'No. It gives you the PurchaseVerifier seam; verification belongs on a server you control.' },
@@ -169,9 +169,9 @@ export const packages = [
       'Any screen that must route the user from a notification tap.',
     ],
     platformSupport: [
-      { platform: 'Android', support: 'Supported', notes: 'compileSdk 37, Java 17 desugaring; exact alarms on request.' },
-      { platform: 'iOS', support: 'Supported', notes: 'Local notifications with actions.' },
-      { platform: 'Web', support: 'Limited', notes: 'Listed as a pub.dev platform tag; reminders and exact timing target Android and iOS.' },
+      { platform: 'Android', level: 'full', support: 'Supported', notes: 'compileSdk 37, Java 17 desugaring; exact alarms on request.' },
+      { platform: 'iOS', level: 'full', support: 'Supported', notes: 'Local notifications with actions.' },
+      { platform: 'Web', level: 'partial', support: 'Limited', notes: 'Listed as a pub.dev platform tag; reminders and exact timing target Android and iOS.' },
     ],
     faq: [
       { question: 'Does it send push notifications?', answer: 'No. It is local-only: everything is scheduled on the device, with no server involved.' },

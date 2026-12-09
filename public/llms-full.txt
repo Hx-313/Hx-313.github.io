@@ -180,6 +180,28 @@ Native Android QR and barcode scanner with smart action routing — opens links,
 
 ---
 
+## Open-Source Flutter Packages
+
+Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Each solves a problem that recurred across the shipped apps; the portfolio pages show live version, pub points, likes and 30-day downloads from the pub.dev API.
+
+### smart_google_ads
+**Problem:** Google Mobile Ads needs consent before the first request, child-directed flags that match the store listing, interstitial frequency caps and per-platform ad unit IDs.
+**What it does:** one bootstrap call (AdsBootstrap.init) wiring the SDK, optional UMP consent, AdsPolicyOptions, Firebase Remote Config keys for unit IDs and frequency rules; AdsService for interstitials and rewarded ads at screen visits or before navigation; SmartBannerAdWidget that follows the widget lifecycle.
+**Platforms:** Android (minSdk 24), iOS 13+
+**Links:** https://pub.dev/packages/smart_google_ads · https://github.com/Hx-313/smart-google-ads · https://solithx.com/projects/smart_google_ads
+
+### smart_inapp_purchase
+**Problem:** store billing is a state machine with two vendors, restored purchases, pending transactions and receipts that must be verified on a trusted server.
+**What it does:** SubscriptionConfig and ProductDefinition describe SKUs; SubscriptionModule.createService builds the purchase service; SubscriptionProvider, SubscriptionBuilder and SubscriptionView render paywalls; PremiumGate guards screens; PurchaseVerifier is the server-side verification seam; optional BLoC adapter. Built on in_app_purchase.
+**Platforms:** Android, iOS, macOS. Flutter 3.44+.
+**Links:** https://pub.dev/packages/smart_inapp_purchase · https://github.com/Hx-313/flutter_in_app_purchase · https://solithx.com/projects/smart_inapp_purchase
+
+### flutter_local_smart_notifications
+**Problem:** reminders meet Android exact-alarm permissions, time zones, daylight-saving shifts and tapped-notification routing.
+**What it does:** showNotification and scheduleNotification; showReminder and scheduleReminder on ReminderConfig with action buttons; exactTiming with ExactAlarmPermissionFailure reported as a value; localWallClock or absoluteInstant scheduling; onRoutingEvent stream for taps and actions; NotificationResult on every call; getPendingScheduled and cancel helpers. Local only, no push.
+**Platforms:** Android (compileSdk 37, Java 17 desugaring), iOS. Flutter 3.50+.
+**Links:** https://pub.dev/packages/flutter_local_smart_notifications · https://github.com/Hx-313/flutter_local_smart_notifications · https://solithx.com/projects/flutter_local_smart_notifications
+
 ## Services Offered
 
 1. **Flutter Mobile App Development** — end-to-end Android and iOS apps from architecture through Play Store / App Store release
