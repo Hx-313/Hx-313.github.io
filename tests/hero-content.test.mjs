@@ -27,15 +27,15 @@ test('HeroContent presents the approved punchline and conversion paths, primary 
   assert.ok(!/HERO_TEXT\.socials|react-icons/.test(content), 'Socials left the hero (header and footer carry them)');
 });
 
-test('Hero uses the mascot crew as its visual and routes Aero to the Welcome Center', () => {
+test('Hero uses the mascot crew as its visual and routes Dash, the primary mascot, to the Welcome Center', () => {
   const hero = read('src/modules/home/presentation/hero/Hero.jsx');
 
   assert.match(hero, /from '\.\.\/\.\.\/\.\.\/\.\.\/shared\/mascots\/index\.js'/);
-  assert.match(hero, /<Aero\s[^>]*expression="pointing"/);
-  assert.match(hero, /<Dash\s[^>]*expression="happy"/);
+  assert.match(hero, /hero-crew__button[\s\S]*?<Dash\s[^>]*expression="pointing"/, 'Dash, the primary mascot, leads and opens the Welcome Center');
+  assert.match(hero, /<Aero\s[^>]*expression="happy"/);
   assert.match(hero, /aria-labelledby="hero-title"/);
   assert.match(hero, /<button type="button" className="hero-crew__button" aria-label=\{HERO_TEXT\.crew\.aria\}/);
-  assert.match(hero, /WELCOME_OPEN_EVENT/, 'Aero opens the Welcome Center through the shared event');
+  assert.match(hero, /WELCOME_OPEN_EVENT/, 'Dash opens the Welcome Center through the shared event');
   assert.ok(!/HeroVisual|LoopVideo|HERO_GLOBE_VIDEO|marquee|orbitVisual/.test(hero), 'Globe, arcs and marquee are gone');
   assert.match(hero, /<section className="hero" aria-labelledby="hero-title">/, 'No intro hand-off states: the hero enters on load');
 });
@@ -66,7 +66,7 @@ test('hero.css follows the theme, uses tokens only, and animates transform/opaci
   assert.ok(!/heroArcTextSweep|heroMarqueeSweep|hero-globe|mask-image|filter:\s*blur/.test(css), 'v1 hero effects removed');
   assert.match(css, /\.hero-title strong\s*\{[\s\S]*?background:\s*var\(--pastel-lime\)/, 'Lime pill highlight');
   assert.match(css, /\.hero-crew__button:focus-visible\s*\{[\s\S]*?outline:/, 'Visible focus on the crew button');
-  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*grid-template-areas: 'aero content dash'/, 'Crew flanks the headline on desktop');
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*grid-template-areas: 'dash content aero'/, 'Crew flanks the headline on desktop');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   const keyframes = css.match(/@keyframes[\s\S]*?\}\s*\}/g) ?? [];
   for (const block of keyframes) {

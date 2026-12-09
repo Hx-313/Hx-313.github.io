@@ -90,7 +90,7 @@ export default function WelcomeCenter() {
         aria-expanded={isOpen}
         onClick={open}
       >
-        <Aero size={32} animated={false} className="welcome-launcher__mascot" />
+        <Dash size={32} animated={false} className="welcome-launcher__mascot" />
         <span className="welcome-launcher__label">{launcher.label}</span>
       </button>
 

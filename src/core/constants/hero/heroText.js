@@ -15,9 +15,9 @@ export const HERO_TEXT = Object.freeze({
     letPlan: "Let's Work Together",
   }),
 
-  // Aero opens the Welcome Center; Dash keeps him company.
+  // Dash, the primary mascot, opens the Welcome Center; Aero keeps him company.
   crew: Object.freeze({
-    aria: 'Ask Aero and Dash: a quick guide to this portfolio',
+    aria: 'Ask Dash and Aero: a quick guide to this portfolio',
     note: 'ask the crew',
   }),
 

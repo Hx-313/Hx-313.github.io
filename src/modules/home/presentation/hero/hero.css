@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
-    'aero dash'
+    'dash aero'
     'content content';
   gap: var(--space-12) var(--space-6);
   align-items: center;
@@ -24,8 +24,9 @@
   justify-content: center;
 }
 
-.hero-crew--aero { grid-area: aero; justify-self: end; }
-.hero-crew--dash { grid-area: dash; justify-self: start; }
+/* Dash is the primary mascot: he leads on the left and opens the Welcome Center. */
+.hero-crew--dash { grid-area: dash; justify-self: end; }
+.hero-crew--aero { grid-area: aero; justify-self: start; }
 
 .hero-crew__button {
   display: block;
@@ -224,7 +225,7 @@
 @media (min-width: 1024px) {
   .hero-stage {
     grid-template-columns: 240px minmax(0, 1fr) 240px;
-    grid-template-areas: 'aero content dash';
+    grid-template-areas: 'dash content aero';
     gap: var(--space-8);
   }
   .hero-crew--aero { justify-self: center; }

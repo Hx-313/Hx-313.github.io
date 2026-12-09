@@ -15,9 +15,10 @@ export const WELCOME_TEXT = Object.freeze({
     aeroLabel: 'Aero',
     dashLabel: 'Dash',
   }),
+  // Dash is the primary mascot and leads the conversation; Aero fills in the contact form.
   who: Object.freeze({
-    speaker: 'aero',
-    prompt: "Hi, I'm Aero. Dash and I can point you to the right part of this portfolio. Who's visiting?",
+    speaker: 'dash',
+    prompt: "Hi, I'm Dash. Aero and I can point you to the right part of this portfolio. Who's visiting?",
     options: Object.freeze([
       Object.freeze({ id: 'hiring', label: "I'm hiring" }),
       Object.freeze({ id: 'client', label: 'I have a project' }),
@@ -50,7 +51,7 @@ export const WELCOME_TEXT = Object.freeze({
     prompt: 'What kind of project is it? I will fill that in on the contact form for you.',
   }),
   facts: Object.freeze({
-    speaker: 'aero',
+    speaker: 'dash',
     prompt: 'The short version:',
     items: Object.freeze([
       'Mobile application developer: Flutter for Android and iOS, plus native Android in Java.',

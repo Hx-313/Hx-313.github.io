@@ -1,7 +1,7 @@
 import HeroContent from './HeroContent.jsx';
 import HeroProof from './HeroProof.jsx';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
-import { Aero, Dash } from '../../../../shared/mascots/index.js';
+import { Dash, Aero } from '../../../../shared/mascots/index.js';
 import { WELCOME_OPEN_EVENT } from '../../../welcome/domain/welcomeFlow.js';
 import './hero.css';
 
@@ -11,9 +11,9 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <div className="hero-crew hero-crew--aero" data-hero-enter style={{ '--hero-enter-delay': '120ms' }}>
+        <div className="hero-crew hero-crew--dash" data-hero-enter style={{ '--hero-enter-delay': '120ms' }}>
           <button type="button" className="hero-crew__button" aria-label={HERO_TEXT.crew.aria} onClick={openWelcome}>
-            <Aero expression="pointing" size={240} className="hero-crew__mascot" />
+            <Dash expression="pointing" size={240} className="hero-crew__mascot" />
           </button>
           <span className="hero-note" aria-hidden="true">
             {HERO_TEXT.crew.note}
@@ -25,8 +25,8 @@ export default function Hero() {
 
         <HeroContent />
 
-        <div className="hero-crew hero-crew--dash" aria-hidden="true" data-hero-enter style={{ '--hero-enter-delay': '200ms' }}>
-          <Dash expression="happy" size={240} className="hero-crew__mascot" />
+        <div className="hero-crew hero-crew--aero" aria-hidden="true" data-hero-enter style={{ '--hero-enter-delay': '200ms' }}>
+          <Aero expression="happy" size={240} className="hero-crew__mascot" />
         </div>
       </div>
 
