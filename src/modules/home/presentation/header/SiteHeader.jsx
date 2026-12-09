@@ -4,6 +4,7 @@ import { HEADER_TEXT } from '../../../../core/constants/navigation/headerText.js
 import ThemeToggle from '../../../../shared/theme/ThemeToggle.jsx';
 import Pill from '../../../../shared/ui/Pill.jsx';
 import CopyEmail from '../../../../shared/ui/CopyEmail.jsx';
+import BrandLogo from '../../../../shared/ui/BrandLogo.jsx';
 import './header.css';
 
 const NAV_ITEMS = HEADER_TEXT.navItems;
@@ -113,8 +114,7 @@ export default function SiteHeader({ theme, setTheme }) {
     <header className="site-header" ref={menuRef} aria-label={HEADER_TEXT.aria.header}>
       <div className="site-header__bar">
         <Link to="/" className="site-brand" aria-label={HEADER_TEXT.aria.brand} onClick={(event) => handleNavClick(event, '/')}>
-          <span className="site-brand__badge" aria-hidden="true">{HEADER_TEXT.brand.badge}</span>
-          <span className="site-brand__wordmark">{HEADER_TEXT.brand.wordmark}</span>
+          <BrandLogo size="sm" decorative />
         </Link>
 
         <Pill as="nav" className="site-nav" aria-label={HEADER_TEXT.aria.mainNav}>

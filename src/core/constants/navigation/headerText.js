@@ -3,17 +3,13 @@ import { contactLinks } from '../links.js';
 export const HEADER_TEXT = Object.freeze({
   aria: Object.freeze({
     header: 'Site header',
-    brand: 'HX313 — back to the overview',
+    brand: 'ITHX: back to the overview',
     mainNav: 'Primary',
     email: 'Email address',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     menuPanel: 'Site menu',
     menuNav: 'Site menu navigation',
-  }),
-  brand: Object.freeze({
-    badge: 'hx',
-    wordmark: 'HX313',
   }),
   themeToggle: Object.freeze({
     aria: 'Color theme',

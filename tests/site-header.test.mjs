@@ -29,15 +29,14 @@ test('HEADER_TEXT carries the five pills, the email and the menu copy', async ()
   assert.equal(HEADER_TEXT.email.mailto, contactLinks.email);
   assert.equal(`mailto:${HEADER_TEXT.email.address}`, contactLinks.email, 'the shown address matches the mailto link');
   assert.equal(HEADER_TEXT.cta.href, '/contact');
-  assert.equal(HEADER_TEXT.brand.wordmark, 'HX313');
+  assert.match(HEADER_TEXT.aria.brand, /^ITHX/, 'the logo link is named for the ITHX brand');
   assert.ok(HEADER_TEXT.aria.openMenu && HEADER_TEXT.aria.closeMenu && HEADER_TEXT.aria.mainNav);
   assert.ok(Object.isFrozen(HEADER_TEXT.navItems));
 });
 
-test('SiteHeader renders wordmark, pill nav, theme toggle and the copy-email pill from constants', () => {
+test('SiteHeader renders the ITHX logo, pill nav, theme toggle and the copy-email pill from constants', () => {
   assert.match(jsx, /HEADER_TEXT\.navItems/);
-  assert.match(jsx, /HEADER_TEXT\.brand\.badge/);
-  assert.match(jsx, /HEADER_TEXT\.brand\.wordmark/);
+  assert.match(jsx, /className="site-brand" aria-label=\{HEADER_TEXT\.aria\.brand\}[^\n]*\n\s*<BrandLogo size="sm" decorative \/>/, 'the brand link shows the ITHX logo');
   assert.match(jsx, /<Pill as="nav" className="site-nav" aria-label=\{HEADER_TEXT\.aria\.mainNav\}>/, 'the nav is an outlined Pill');
   assert.match(jsx, /<ThemeToggle theme=\{theme\} onChange=\{setTheme\} \/>/);
   assert.match(jsx, /<CopyEmail address=\{HEADER_TEXT\.email\.address\} mailto=\{HEADER_TEXT\.email\.mailto\} variant="ink"/, 'desktop copy button is the ink variant');
@@ -64,7 +63,7 @@ test('header.css is sticky, on tokens, and collapses to the menu button under 90
   assert.match(css, /z-index: var\(--z-header\)/);
   assert.match(css, /--header-offset: 84px/, 'sections scroll under the header by this offset');
   assert.match(css, /\.site-nav__link\.is-active \{\s*background: var\(--surface-inverse\);\s*color: var\(--on-surface-inverse\);/);
-  assert.match(css, /\.site-brand__badge \{[\s\S]*?background: var\(--pastel-lime\)/);
+  assert.match(read('src/shared/ui/ui.css'), /\.ui-brand \{[\s\S]*?background: var\(--brand-plate\)/, 'the logo sits on the brand plate');
   assert.match(css, /@media \(max-width: 899px\) \{[\s\S]*?\.site-nav,[\s\S]*?display: none;[\s\S]*?\.site-menu-toggle \{\s*display: inline-flex;/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no raw hex');

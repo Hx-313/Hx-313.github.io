@@ -64,6 +64,12 @@
   --on-surface: var(--ref-ink);
   --on-surface-muted: var(--ref-gray-700);
   --on-surface-inverse: var(--ref-paper);
+  /* Brand plate: the deep-green ground the ITHX logo needs. The same in both themes (not overridden below). */
+  --brand-plate: var(--ref-brand-lo);
+  --brand-plate-line: var(--ref-brand-mid);
+  --on-brand-plate: var(--ref-bone);
+  --on-brand-plate-muted: var(--ref-sage);
+  --brand-plate-accent: var(--ref-lime);
   --outline: var(--ref-ink);
   --outline-variant: var(--ref-line);
   --primary: var(--ref-brand);

@@ -37,18 +37,6 @@
   border-radius: var(--radius-sm);
 }
 
-.site-brand__badge {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: var(--stroke) solid var(--on-pastel);
-  border-radius: var(--radius-sm);
-  background: var(--pastel-lime);
-  color: var(--on-pastel);
-  font-size: 0.875rem;
-  letter-spacing: -0.02em;
-}
 
 .site-brand:focus-visible {
   outline: 3px solid var(--focus-ring);

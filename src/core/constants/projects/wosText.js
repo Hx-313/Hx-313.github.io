@@ -140,7 +140,7 @@ export const WOS_TEXT = Object.freeze({
   }),
   outcomes: Object.freeze({
     heading: 'Verified Outcomes',
-    intro: 'Results from active WOS clients, as published on onlineorder.pk.',
+    intro: 'Active WOS clients. Sales figures are as published on onlineorder.pk.',
     scale: Object.freeze([
       { value: '30+', label: 'Restaurants live' },
       { value: '12+', label: 'Cities in Pakistan' },
@@ -158,12 +158,12 @@ export const WOS_TEXT = Object.freeze({
         ]),
       },
       {
-        id: 'wildwings',
-        name: 'Wild Wings',
-        location: 'I-8, Islamabad',
+        id: 'westcoast',
+        name: 'The West Coast Coffee',
+        location: 'PECHS Block 4, Karachi',
         stats: Object.freeze([
-          { value: 'PKR 125K', label: 'monthly direct sales' },
-          { value: 'PKR 50K+', label: 'commission kept monthly' },
+          { value: 'Own site', label: 'branded ordering website' },
+          { value: 'Delivery', label: 'orders straight to the café' },
         ]),
       },
       {

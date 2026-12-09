@@ -1,45 +1,78 @@
-/* Footer v2: wordmark, routes, colophon. Tokens only. */
+/* Footer v2.1: a deep-green brand band in both themes (the ITHX logo needs a dark ground).
+   Brand block, link columns, Connect, lower bar. Tokens only. */
 .site-footer {
   position: relative;
   z-index: var(--z-raised);
+  margin-top: var(--space-16);
   padding: 0 var(--space-6);
-  border-top: 1px solid var(--outline-variant);
-  color: var(--on-surface);
+  border-top: var(--stroke) solid var(--brand-plate-line);
+  background: var(--brand-plate);
+  color: var(--on-brand-plate);
 }
 
 .site-footer__inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: var(--space-10) 0 var(--space-8);
+  /* Bottom clearance keeps the lower bar clear of the fixed Welcome Center launcher. */
+  padding: clamp(var(--space-12), 6vw, var(--space-16)) 0 calc(var(--space-16) + var(--space-6));
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: clamp(var(--space-10), 5vw, var(--space-16));
 }
 
-.site-footer__wordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-black);
-  font-size: clamp(4rem, 14vw, 12.5rem);
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: var(--on-surface);
+.site-footer__main {
+  display: grid;
+  gap: var(--space-10);
 }
 
-/* ── Routes ────────────────────────────────────────── */
-.site-footer__routes {
+/* ── Brand block ───────────────────────────────────── */
+.site-footer__brand {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--outline-variant);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-width: 400px;
+}
+
+.site-footer__home {
+  display: inline-flex;
+  border-radius: var(--radius-md);
+}
+
+.site-footer__pitch {
+  margin: 0;
+  color: var(--on-brand-plate-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ── Columns ───────────────────────────────────────── */
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+.site-footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.site-footer__heading {
+  margin: 0;
+  color: var(--brand-plate-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .site-footer__list {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
+  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -50,15 +83,20 @@
   align-items: center;
   gap: var(--space-1);
   min-height: 44px;
-  color: var(--on-surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  color: var(--on-brand-plate);
+  font-size: 0.9375rem;
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-standard);
 }
 
+.site-footer__link--email {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
 .site-footer__link:hover {
-  color: var(--on-surface);
+  color: var(--brand-plate-accent);
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -72,23 +110,28 @@
   transform: translate(2px, -2px);
 }
 
-/* ── Colophon ──────────────────────────────────────── */
-.site-footer__colophon {
+/* ── Lower bar ─────────────────────────────────────── */
+.site-footer__bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2) var(--space-6);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--outline-variant);
-  color: var(--on-surface-muted);
+  border-top: 1px solid var(--brand-plate-line);
+  color: var(--on-brand-plate-muted);
   font-family: var(--font-mono);
   font-size: var(--text-label);
 }
 
-.site-footer__author strong {
-  color: var(--on-surface);
-  font-weight: var(--font-weight-medium);
+.site-footer__legal,
+.site-footer__meta {
+  margin: 0;
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
 }
 
 .site-footer__top {
@@ -97,7 +140,7 @@
   gap: var(--space-1);
   min-height: 44px;
   margin-left: auto;
-  color: var(--on-surface);
+  color: var(--on-brand-plate);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
 }
@@ -107,14 +150,35 @@
 }
 
 .site-footer__link:focus-visible,
-.site-footer__top:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
+.site-footer__top:focus-visible,
+.site-footer__home:focus-visible,
+.site-footer__cta:focus-visible {
+  outline: 3px solid var(--brand-plate-accent);
+  outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
 
+@media (min-width: 700px) {
+  .site-footer__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__main {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+    gap: var(--space-16);
+  }
+}
+
+@media (max-width: 699px) {
+  .site-footer__column--connect {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 599px) {
-  .site-footer__colophon > * {
+  .site-footer__bar > * {
     flex: 1 1 100%;
   }
 

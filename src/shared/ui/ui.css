@@ -382,3 +382,36 @@
     transform: none;
   }
 }
+
+/* ── Brand logo (ITHX master lockup on the deep-green plate) ── */
+.ui-brand {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brand-plate-line);
+  border-radius: var(--radius-md);
+  background: var(--brand-plate);
+  line-height: 0;
+}
+
+.ui-brand__image {
+  display: block;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ui-brand--sm {
+  padding: var(--space-1) var(--space-3);
+}
+
+.ui-brand--sm .ui-brand__image {
+  width: 108px;
+}
+
+.ui-brand--lg {
+  padding: var(--space-3) var(--space-5);
+}
+
+.ui-brand--lg .ui-brand__image {
+  width: clamp(200px, 26vw, 280px);
+}
