@@ -64,7 +64,7 @@ test('hero.css follows the theme, uses tokens only, and animates transform/opaci
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'No hex colors');
   assert.ok(!/color-scheme:\s*dark|data-theme/.test(css), 'No forced-dark stage');
   assert.ok(!/heroArcTextSweep|heroMarqueeSweep|hero-globe|mask-image|filter:\s*blur/.test(css), 'v1 hero effects removed');
-  assert.match(css, /\.hero-title strong\s*\{[\s\S]*?background:\s*var\(--pastel-lime\)/, 'Lime pill highlight');
+  assert.match(css, /\.hero-title__mark\s*\{[\s\S]*?background:\s*var\(--pastel-lime\)/, 'Lime pill highlight');
   assert.match(css, /\.hero-crew__button:focus-visible\s*\{[\s\S]*?outline:/, 'Visible focus on the crew button');
   assert.match(css, /@media \(min-width: 1024px\)[\s\S]*grid-template-areas: 'dash content aero'/, 'Crew flanks the headline on desktop');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
@@ -81,4 +81,16 @@ test('HomePage mounts the sections directly, with no intro state', () => {
   assert.ok(!/OpeningExperience|experienceState|useState|isSiteReady/.test(homePage), 'No intro, no hand-off state');
   assert.match(homePage, /<Hero \/>/);
   assert.match(homePage, /<WelcomeCenter \/>/, 'The Welcome Center mounts with the page');
+});
+
+test('each punchline word is its own highlight: two colours, with a gap when the headline wraps', () => {
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+  assert.match(content, /HERO_TEXT\.title\.highlight\.split\(' '\)/, 'words come from the constant, not literals');
+  assert.match(content, /hero-title__mark hero-title__mark--\$\{index \+ 1\}/);
+  const mark = css.slice(css.indexOf('.hero-title__mark {'), css.indexOf('.hero-title__mark--2'));
+  assert.match(mark, /display:\s*inline-block/, 'separate boxes, so two highlights never fuse');
+  assert.match(mark, /margin-block:\s*0\.\d+em/, 'visible gap between highlights on consecutive lines');
+  assert.match(mark, /background:\s*var\(--pastel-lime\)/);
+  assert.match(css, /\.hero-title__mark--2 \{[^}]*background:\s*var\(--pastel-pink\)/, 'second word has its own colour');
 });

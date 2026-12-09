@@ -53,6 +53,17 @@
   opacity: calc(var(--ambient-glow-strength) * 0.5);
 }
 
+/* Phone screens show less of each glow, so they carry a little more strength there. */
+@media (max-width: 767px) {
+  .ambient-background__glow {
+    opacity: calc(var(--ambient-glow-strength) * 1.3);
+  }
+
+  .ambient-background__glow--c {
+    opacity: calc(var(--ambient-glow-strength) * 0.7);
+  }
+}
+
 /* Drift only runs when the component confirms the motion budget (data-motion='on'). */
 .ambient-background[data-motion='on'] .ambient-background__glow {
   will-change: transform;

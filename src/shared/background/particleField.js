@@ -4,7 +4,7 @@
 
 const VERT = `#version 300 es
 in vec4 aSeed;
-uniform float uTime, uFrom, uTo, uMix, uAspect, uPointSize, uOffsetX, uPointerOn;
+uniform float uTime, uFrom, uTo, uMix, uAspect, uPointSize, uOffsetX, uPointerOn, uFormDim;
 uniform vec2 uPointer;
 uniform vec3 uColorA, uColorB, uColorC, uColorD;
 out vec3 vColor;
@@ -68,7 +68,9 @@ void main() {
   gl_PointSize = uPointSize * scale * (0.6 + 1.1 * fract(k * 3.7)) * mix(1.0, 7.0, big) * (1.0 + near * 0.8);
   float tone = fract(k * 13.7 + s.z * 3.1);
   vColor = tone < 0.46 ? uColorA : tone < 0.74 ? uColorB : tone < 0.9 ? uColorC : uColorD;
-  vAlpha = (0.35 + 0.65 * s.z) * twinkle * mix(1.0, 0.2, big) * (1.0 + near * 0.9);
+  // On portrait screens the chapter formations sit behind the copy, so they are drawn fainter there;
+  // the open field (field = 1) keeps its full strength.
+  vAlpha = (0.35 + 0.65 * s.z) * twinkle * mix(1.0, 0.2, big) * (1.0 + near * 0.9) * mix(uFormDim, 1.0, field);
   vSoft = big;
 }`;
 
@@ -124,7 +126,7 @@ export function createParticleField(canvas, colors) {
   gl.vertexAttribPointer(aSeed, SEEDS_PER_POINT, gl.FLOAT, false, 0, 0);
 
   const u = {};
-  ['uTime', 'uFrom', 'uTo', 'uMix', 'uAspect', 'uPointSize', 'uOffsetX', 'uPointer', 'uPointerOn', 'uColorA', 'uColorB', 'uColorC', 'uColorD', 'uAlpha']
+  ['uTime', 'uFrom', 'uTo', 'uMix', 'uAspect', 'uPointSize', 'uOffsetX', 'uPointer', 'uPointerOn', 'uFormDim', 'uColorA', 'uColorB', 'uColorC', 'uColorD', 'uAlpha']
     .forEach((name) => { u[name] = gl.getUniformLocation(program, name); });
 
   gl.enable(gl.BLEND);
@@ -171,6 +173,7 @@ export function createParticleField(canvas, colors) {
     const aspect = width / height;
     gl.uniform1f(u.uAspect, aspect);
     gl.uniform1f(u.uOffsetX, aspect > 1.2 ? 0.42 : 0);
+    gl.uniform1f(u.uFormDim, aspect > 1.2 ? 1 : 0.4);
     gl.uniform1f(u.uPointSize, (viewWidth < 768 ? 3.4 : 4.4) * dpr);
   };
 

@@ -145,6 +145,25 @@
 /* Keep the footer's last row (back to top) clear of the launcher on small screens. */
 @media (max-width: 767px) {
   body:has(.welcome-launcher) .site-footer { padding-bottom: 88px; }
+
+  /* Phone: the launcher is the mascot alone, so it never covers centred buttons such as the hero
+     actions. The label stays in the accessibility tree (and the button keeps its aria-label). */
+  .welcome-launcher {
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .welcome-launcher__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* A section the guide just brought into view. Static ring, no animation. */

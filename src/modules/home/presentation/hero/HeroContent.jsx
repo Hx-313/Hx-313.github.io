@@ -1,5 +1,10 @@
+import { Fragment } from 'react';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
 import Button from '../../../../shared/ui/Button.jsx';
+
+// Each word of the punchline is its own highlight, so the two can differ in colour and never fuse
+// into one block when the headline wraps.
+const highlightWords = HERO_TEXT.title.highlight.split(' ');
 
 export default function HeroContent() {
   return (
@@ -10,7 +15,12 @@ export default function HeroContent() {
 
       <h1 id="hero-title" className="hero-title" data-hero-enter style={{ '--hero-enter-delay': '80ms' }}>
         <span>{HERO_TEXT.title.prefix}</span>{' '}
-        <strong>{HERO_TEXT.title.highlight}</strong>
+        {highlightWords.map((word, index) => (
+          <Fragment key={word}>
+            {index > 0 ? ' ' : null}
+            <strong className={`hero-title__mark hero-title__mark--${index + 1}`}>{word}</strong>
+          </Fragment>
+        ))}
       </h1>
 
       <p className="hero-description" data-hero-enter style={{ '--hero-enter-delay': '180ms' }}>

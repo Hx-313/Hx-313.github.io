@@ -70,3 +70,12 @@ test('cursor response is for fine pointers only and reads no layout', () => {
   assert.match(engine, /removeEventListener\('pointermove', onPointer\)/);
   assert.match(engine, /uniform2f\(u\.uPointer, pointerX, pointerY\)/);
 });
+
+test('phone: formations are dimmed behind copy and the launcher never covers centred buttons', () => {
+  assert.match(engine, /uniform1f\(u\.uFormDim, aspect > 1\.2 \? 1 : 0\.4\)/, 'portrait screens draw chapter formations fainter');
+  assert.match(engine, /mix\(uFormDim, 1\.0, field\)/, 'the open field keeps full strength');
+  const welcome = read('src/modules/welcome/presentation/welcome.css');
+  const phone = welcome.slice(welcome.indexOf('@media (max-width: 767px)'));
+  assert.match(phone, /\.welcome-launcher \{[^}]*width:\s*52px/, 'icon-only launcher on phones');
+  assert.match(phone, /\.welcome-launcher__label \{[^}]*clip-path:\s*inset\(50%\)/, 'label hidden visually, still read out');
+});
