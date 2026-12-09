@@ -7,7 +7,7 @@ import { FOOTER_TEXT } from '../src/core/constants/navigation/footerText.js';
 const read = (p) => readFileSync(resolve(p), 'utf8');
 
 test('FOOTER_TEXT carries the pitch, the link columns, Connect and the lower bar', () => {
-  assert.ok(FOOTER_TEXT.pitch.length > 40 && FOOTER_TEXT.cta.href === '/contact');
+  assert.ok(FOOTER_TEXT.pitch.length > 40 && FOOTER_TEXT.cta.href === '/contact/');
   assert.deepEqual(FOOTER_TEXT.columns.map((c) => c.id), ['explore', 'capabilities', 'work']);
   const links = FOOTER_TEXT.columns.flatMap((c) => c.links);
   for (const label of ['Projects', 'Services', 'Contact', 'How I Build', 'WOS']) {

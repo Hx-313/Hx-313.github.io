@@ -4,22 +4,33 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { appPages, findAppPage } from '../src/data/appPages.js';
 import { APP_PAGE_TEXT } from '../src/core/constants/projects/appPageText.js';
+import { getStoreLinks } from '../src/pages/projects/storeLinks.js';
+import { showcaseProjects } from '../src/data/projects.js';
+import { packages } from '../src/data/packages.js';
 
 const read = (p) => readFileSync(resolve(p), 'utf8');
-const SLUGS = ['habit-tracker', 'nextep-vpn', 'lawyersaas'];
+const SLUGS = ['readmate', 'expenseflow', 'speak-and-translate', 'noor-ul-quran', 'pet-care', 'quickscan', 'dietify', 'habit-tracker', 'nextep-vpn', 'lawyersaas'];
+const SHIPPED = SLUGS.slice(0, 7);
 
-test('three app pages with complete, user-facing records', () => {
+test('every app has a full page with a complete, user-facing record', () => {
   assert.deepEqual(appPages.map((a) => a.id), SLUGS);
   for (const app of appPages) {
     assert.equal(app.kind, 'app');
-    assert.equal(app.detailHref, `/projects/${app.id}`);
+    assert.equal(app.detailHref, `/projects/${app.id}/`);
     assert.ok(APP_PAGE_TEXT.status[app.status], `${app.id} has a known status`);
     assert.match(app.tone, /^(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)$/);
     assert.ok(app.summary.length >= 80 && app.summary.length <= 160, `${app.id} summary fits a meta description (${app.summary.length})`);
     assert.ok(app.overview.length >= 2, `${app.id} has an overview`);
-    assert.ok(app.highlights.length >= 6, `${app.id} lists highlights`);
-    assert.ok(app.audience.length >= 3 && app.trust.length >= 3 && app.faq.length >= 3);
-    assert.ok(app.platforms.length > 0 && app.languages && app.pricing && app.role);
+    // Dietify has no store listing, so its page stays short rather than invent features.
+    assert.ok(app.highlights.length >= 4, `${app.id} lists highlights`);
+    assert.ok(app.audience.length >= 3 && app.trust.length >= 2, `${app.id} has audience and trust`);
+    assert.ok(app.faq.length >= 3 && app.faq.length <= 5, `${app.id} has 3 to 5 questions`);
+    assert.ok(app.platforms.length > 0, `${app.id} names its platforms`);
+    for (const key of ['languages', 'pricing', 'role', 'seoTitle']) {
+      if (key in app) assert.ok(typeof app[key] === 'string' && app[key].length > 0, `${app.id} ${key} is filled in or left out`);
+    }
+    if (app.seoTitle) assert.ok(app.seoTitle.length <= 65 && app.seoTitle.startsWith(app.name), `${app.id} SEO title leads with the name and fits (${app.seoTitle.length})`);
+    if (getStoreLinks(app).length > 0) assert.equal(app.status, 'shipped', `${app.id} has a store listing, so it is shipped`);
     assert.ok(Array.isArray(app.screenshots), 'screenshots is a list (owner supplies them)');
     for (const shot of app.screenshots) {
       assert.ok(existsSync(resolve(`public${shot.src}`)), `${shot.src} exists`);
@@ -38,20 +49,44 @@ test('app copy stays in plain language: no architecture or stack internals (owne
     JSON.stringify({ summary, description, overview, highlights, audience, trust, faq, spotlight })).join('\n');
   const banned = /\b(architecture|backend|server-side|api|database|sqlite|drift|riverpod|bloc|hilt|room|retrofit|laravel|wireguard|multi-tenant|kotlin|jetpack|compose|dio|certificate|pinning|repository|state management)\b/i;
   assert.doesNotMatch(pageCopy, banned);
+  const stack = /\b(flutter|dart|mysql|node\.?js|tesseract|ml kit|sdk|apache|poi|codebase|rendering engines?|offline-first|clean architecture)\b/i;
+  assert.doesNotMatch(pageCopy, stack, 'no stack names: the archive `tech` field carries those');
+});
+
+test('shipped apps: Live status, store buttons from real listings, no app listed twice', () => {
+  for (const id of SHIPPED) {
+    const app = findAppPage(id);
+    assert.equal(app.status, 'shipped', `${id} is shipped`);
+    assert.equal(APP_PAGE_TEXT.status[app.status], 'Live');
+    assert.deepEqual(app.screenshots, [], `${id} waits for the owner's real screens`);
+  }
+  assert.deepEqual(getStoreLinks(findAppPage('noor-ul-quran')).map((l) => l.key), ['googlePlay', 'appStore']);
+  for (const id of ['readmate', 'expenseflow', 'speak-and-translate', 'pet-care']) {
+    assert.deepEqual(getStoreLinks(findAppPage(id)).map((l) => l.key), ['googlePlay'], `${id} links its Google Play listing`);
+  }
+  assert.ok(!('pricing' in findAppPage('dietify')), 'no listing to back a price for Dietify');
+  assert.equal(appPages.filter((app) => app.featured).length, 1, 'one featured archive record');
+  assert.ok(Array.isArray(findAppPage('readmate').proof), 'the featured card proof points are strings, apart from the highlight cards');
+
+  const archiveIds = [...showcaseProjects, ...appPages, ...packages].map(({ id }) => id);
+  assert.equal(new Set(archiveIds).size, archiveIds.length, 'every archive record is unique');
+  assert.deepEqual(showcaseProjects.map(({ id }) => id), ['wos'], 'apps are not duplicated in showcaseProjects');
 });
 
 test('package-style routing, pre-rendering and discovery for the app pages', () => {
   const app = read('src/app/App.jsx');
-  const sitemap = read('public/sitemap.xml');
+  assert.ok(app.includes("appPages.map(({ id }) => `/projects/${id}`)"), 'every app page is pre-rendered from the data');
+  assert.ok(app.includes("packages.map(({ id }) => `/projects/${id}`)"), 'every package is pre-rendered from the data');
   const llms = read('public/llms.txt');
   const llmsFull = read('public/llms-full.txt');
   for (const slug of SLUGS) {
-    assert.ok(app.includes(`'/projects/${slug}'`), `${slug} in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}/</loc>`), `${slug} in the sitemap`);
+    assert.ok(findAppPage(slug), `${slug} is an app page record, so it is pre-rendered and in the generated sitemap`);
     assert.ok(llms.includes(`https://solithx.com/projects/${slug}`) && llmsFull.includes(`https://solithx.com/projects/${slug}`), `${slug} in llms files`);
   }
   const detail = read('src/pages/projects/ProjectDetailPage.jsx');
   assert.match(detail, /const appPage = findAppPage\(slug\);\s*if \(appPage\) return <AppDetailPage app=\{appPage\} \/>;/);
+  assert.match(detail, /if \(slug !== 'wos'\) return <NotFound \/>;/, 'WOS keeps its case study; there is no stub page left');
+  assert.ok(!/PROJECT_SLUG_ALIASES|SHOWCASE_IDS|project-detail/.test(detail), 'the old stub path is gone');
   const archive = read('src/pages/projects/ProjectsPage.jsx');
   assert.match(archive, /const archiveRecords = \[\.\.\.showcaseProjects, \.\.\.appPages, \.\.\.packages\];/);
   assert.match(archive, /PROJECTS_PAGE_TEXT\.card\.inDevelopment/);
@@ -69,6 +104,8 @@ test('AppDetailPage template: hero with glance panel, sections, schemas, copy fr
   assert.match(jsx, /faqSchema\(app\.faq\)/);
   assert.match(jsx, /breadcrumbSchema\(/);
   assert.match(jsx, /SEO_TEXT\.projectSuffix/);
+  assert.match(jsx, /const seoTitle = app\.seoTitle \?\? /, 'the page title comes from the record when it has one');
+  assert.match(jsx, /\]\.filter\(\(\[, value\]\) => value\);/, 'glance rows without a source are left off');
   assert.match(jsx, /getStoreLinks\(app\)/, 'store buttons appear once real listings exist');
   for (const key of ['overview', 'highlights', 'audience', 'trust', 'spotlight', 'screenshots', 'faq', 'related']) assert.match(jsx, new RegExp(`sections\\.${key}\\b`));
   assert.ok(!/style=\{\{/.test(jsx), 'no inline styles');

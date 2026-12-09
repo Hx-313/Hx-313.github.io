@@ -428,6 +428,31 @@
   overflow-wrap: anywhere;
 }
 
+/* Guides for this package: how-to and comparison cards. */
+.pkg-guides {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pkg-guides > li {
+  display: flex;
+}
+
+.pkg-guide {
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.pkg-guide__title {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
 /* ── CTA ───────────────────────────────────────────── */
 .pkg-cta {
   display: flex;
@@ -469,6 +494,7 @@
   .pkg-features,
   .pkg-faq,
   .pkg-related,
+  .pkg-guides,
   .pkg-uses {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

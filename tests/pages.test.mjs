@@ -63,10 +63,12 @@ test('projects archive is a featured card plus alternating, interleaved rows, al
 
   const showcase = data.slice(data.indexOf('export const showcaseProjects'));
   const ids = [...showcase.matchAll(/    id: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['readmate', 'wos', 'expenseflow', 'translator', 'noor-ul-quran', 'pet-care', 'quickscan']);
-  assert.equal((showcase.match(/    summary:/g) || []).length, 7, 'every archive record has a summary');
-  assert.equal((showcase.match(/    tone: '(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)'/g) || []).length, 7, 'every archive record has a tone');
-  assert.equal((showcase.match(/    featured: true/g) || []).length, 1, 'one featured archive project');
+  assert.deepEqual(ids, ['wos'], 'apps live once, in appPages.js; showcaseProjects keeps archive-only records');
+  assert.equal((showcase.match(/    summary:/g) || []).length, 1, 'every archive record has a summary');
+  assert.equal((showcase.match(/    tone: '(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)'/g) || []).length, 1, 'every archive record has a tone');
+  const featuredCount = (source) => (source.match(/    featured: true/g) || []).length;
+  assert.equal(featuredCount(showcase) + featuredCount(read('src/data/appPages.js')), 1, 'one featured archive project');
+  assert.match(jsx, /featured\.proof\?\.map/, 'the featured card shows proof points, not the app page highlight cards');
   assert.equal(PROJECTS_PAGE_TEXT.chapter.index, '02');
 
   const css = read('src/pages/projects/projects-page.css');
@@ -84,14 +86,14 @@ test('store links only pass real https store listings', async () => {
   assert.deepEqual(getStoreLinks({}), []);
 });
 
-test('project detail pages render the record in a tinted card and WOS on tokens', () => {
+test('project detail route: apps and packages get full pages, WOS its case study on tokens', () => {
   const jsx = read('src/pages/projects/ProjectDetailPage.jsx');
-  assert.match(jsx, /<Card variant="filled" tone=\{project\.tone\} className="project-detail__hero">/);
-  assert.match(jsx, /<Link to=\{detail\.backHref\} className="project-detail__back">/);
-  assert.match(jsx, /getStoreLinks\(showcase\)/, 'store buttons come from the archive record');
-  assert.match(jsx, /SEO_TEXT\.projectSuffix/);
+  assert.match(jsx, /if \(slug !== 'wos'\) return <NotFound \/>;/, 'no stub page: unknown slugs are a 404');
+  assert.match(jsx, /<SEO title=\{SEO_TEXT\.wosTitle\} description=\{SEO_TEXT\.wosDescription\}/);
+  assert.match(jsx, /<WosCaseStudy \/>/);
   assert.ok(!/style=\{\{/.test(jsx), 'no inline styles');
-  noRefs(read('src/pages/projects/project-detail.css'), 'project-detail.css');
+  assert.ok(!existsSync(resolve('src/pages/projects/project-detail.css')), 'the stub stylesheet is retired');
+  assert.equal(PROJECTS_PAGE_TEXT.detail, undefined, 'stub copy retired with it');
 
   const wos = read('src/pages/projects/wos.jsx');
   assert.match(wos, /<Card key=\{id\} variant="outlined" className="wos-arch-card">/);

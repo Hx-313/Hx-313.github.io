@@ -51,12 +51,4 @@ export const PROJECTS_PAGE_TEXT = Object.freeze({
     titleAccent: 'Let’s build it.',
     lead: 'Tell me what you are working on. We can talk through the product, its constraints, and the right way to ship it.',
   }),
-  detail: Object.freeze({
-    back: 'Back to projects',
-    backHref: '/projects',
-    chapterLabel: 'Project',
-    platforms: 'Built on',
-    cta: Object.freeze({ label: 'Start a project like this', href: '/contact' }),
-    store: Object.freeze({ label: 'Get the app' }),
-  }),
 });

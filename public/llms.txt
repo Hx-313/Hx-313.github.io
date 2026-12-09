@@ -90,17 +90,19 @@ Multilingual translator with real-time voice, camera, and text translation. Onli
 Quran reading, prayer times, Qibla, Ramadan tools, Hadith books, Masnoon duas, and tasbih. 10K+ downloads.
 - Platform: Android, iOS
 - Store: https://play.google.com/store/apps/details?id=com.nextep.holyquran
+- Detail: https://solithx.com/projects/noor-ul-quran/
 - App Store: https://apps.apple.com/us/app/noor-ul-quran/id1459991877
 
 ### Pet Care & My Buddy — Pet Health Tracker
 Offline-first pet health app with profiles, vaccines, medications, routines, reminders, and PDF health exports.
 - Platform: Android, iOS
 - Store: https://play.google.com/store/apps/details?id=com.petcare.dailycare
+- Detail: https://solithx.com/projects/pet-care/
 
 ### QuickScan — QR & Barcode Scanner
 Fast QR and barcode scanner with batch scanning, custom code creation, and offline scan history. 10K+ downloads.
 - Platform: Android
-- Store: https://play.google.com/store/apps/details?id=quickscan
+- Detail: https://solithx.com/projects/quickscan/
 
 ## Apps in Development
 
@@ -130,7 +132,7 @@ Lifecycle-safe Google Mobile Ads for Flutter: UMP consent, age and content-ratin
 - Detail: https://solithx.com/projects/smart_google_ads/
 
 ### smart_inapp_purchase
-Subscriptions and one-time purchases for Flutter on top of in_app_purchase: product definitions, a purchase service, paywall widgets, a premium gate and a server-side verification seam.
+Subscriptions and one-time purchases for Flutter on top of in_app_purchase: product definitions, a purchase service, a subscription view, a premium gate and a server-side verification seam (paywall layouts are templates in the example app).
 - pub.dev: https://pub.dev/packages/smart_inapp_purchase
 - Source: https://github.com/Hx-313/flutter_in_app_purchase
 - Detail: https://solithx.com/projects/smart_inapp_purchase/
@@ -140,6 +142,17 @@ Local notifications and reminders for Flutter with exact timing, wall-clock or i
 - pub.dev: https://pub.dev/packages/flutter_local_smart_notifications
 - Source: https://github.com/Hx-313/flutter_local_smart_notifications
 - Detail: https://solithx.com/projects/flutter_local_smart_notifications/
+
+## Flutter Guides
+
+How-to guides and honest comparisons for the three packages, written by Hafiz Ali Abdullah. Snippets use only APIs from each package's README, and each page names the version it was written against.
+- Guides hub: https://solithx.com/guides/
+- [How to add AdMob ads to a Flutter app](https://solithx.com/guides/add-admob-ads-flutter/): Add AdMob banner, interstitial and rewarded ads to a Flutter app: app IDs, test ad units, release-build consent and interstitials capped by visit count.
+- [smart_google_ads vs google_mobile_ads: which should you use?](https://solithx.com/guides/smart-google-ads-vs-google-mobile-ads/): An honest comparison of Google’s google_mobile_ads plugin and smart_google_ads, the layer built on it: formats, consent, frequency caps, mediation, and when to use each.
+- [How to add subscriptions and a premium paywall in Flutter](https://solithx.com/guides/flutter-subscriptions-paywall/): Sell a monthly plan and a lifetime unlock in a Flutter app: define store products, provide a purchase service, draw your own paywall and lock premium screens.
+- [smart_inapp_purchase vs in_app_purchase: which should you use?](https://solithx.com/guides/smart-inapp-purchase-vs-in-app-purchase/): An honest comparison of the Flutter team’s in_app_purchase plugin and smart_inapp_purchase, the entitlement layer built on it: what each handles and when to pick which.
+- [How to schedule local notifications in Flutter](https://solithx.com/guides/schedule-local-notifications-flutter/): Schedule one-time and daily local notifications in Flutter: channels, permission, exact alarms on Android, time-zone-safe daily reminders and tap routing.
+- [flutter_local_smart_notifications vs flutter_local_notifications: which should you use?](https://solithx.com/guides/flutter-local-smart-notifications-vs-flutter-local-notifications/): An honest comparison of flutter_local_notifications, the Flutter Favorite plugin, and flutter_local_smart_notifications, a typed reminder layer built on it.
 
 ## Services
 

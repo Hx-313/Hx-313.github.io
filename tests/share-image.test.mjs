@@ -15,8 +15,9 @@ test('the share image is a 1200×630 PNG small enough for WhatsApp, and every ta
   assert.ok(!existsSync(resolve('public/og-image.svg')), 'the SVG card is retired: social apps do not render SVG previews');
 
   const seo = read('src/shared/seo/SEO.jsx');
-  assert.match(seo, /const shareImageUrl = 'https:\/\/solithx\.com\/og-image\.png';/);
-  assert.match(seo, /<meta property="og:image:type" content="image\/png" \/>/);
+  assert.match(seo, /const DEFAULT_SHARE_IMAGE = \{ url: `\$\{SITE\}\/og-image\.png`, type: 'image\/png' \};/);
+  assert.match(seo, /ogImages\[new URL\(canonicalUrl\)\.pathname\]/, 'per-page cards from the generated manifest');
+  assert.match(seo, /<meta property="og:image:type" content=\{share\.type\} \/>/);
   assert.match(seo, /<meta name="twitter:image" content=\{shareImageUrl\} \/>/);
   assert.ok(!read('index.html').includes('og-image.svg'), 'no stale SVG reference in the template');
 });

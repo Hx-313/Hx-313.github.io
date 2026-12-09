@@ -19,7 +19,7 @@ test('three package records at /projects/<pub-name>, complete and data-driven', 
   for (const pkg of packages) {
     assert.equal(pkg.kind, 'package');
     assert.equal(pkg.name, pkg.id, 'the pub name is the display name');
-    assert.equal(pkg.detailHref, `/projects/${pkg.id}`);
+    assert.equal(pkg.detailHref, `/projects/${pkg.id}/`);
     assert.match(pkg.tone, /^(lime|yellow|pink|sky|mint|periwinkle|peach|aqua|coral)$/);
     assert.ok(pkg.summary.length > 60 && pkg.summary.length < 200, `${pkg.id} summary is a one-liner`);
     assert.ok(pkg.problem.length > 120, `${pkg.id} explains the problem`);
@@ -62,12 +62,12 @@ test('live pub.dev stats come from the snapshot the prebuild script refreshes', 
 
 test('package routes are pre-rendered, listed and described', () => {
   const app = read('src/app/App.jsx');
-  const sitemap = read('public/sitemap.xml');
+  assert.ok(app.includes("appPages.map(({ id }) => `/projects/${id}`)"), 'every app page is pre-rendered from the data');
+  assert.ok(app.includes("packages.map(({ id }) => `/projects/${id}`)"), 'every package is pre-rendered from the data');
   const llms = read('public/llms.txt');
   const llmsFull = read('public/llms-full.txt');
   for (const name of PUB_NAMES) {
-    assert.ok(app.includes(`'/projects/${name}'`), `${name} in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${name}/</loc>`), `${name} in the sitemap`);
+    assert.ok(findPackage(name), `${name} is a package record, so it is pre-rendered and in the generated sitemap`);
     assert.ok(llms.includes(`### ${name}`) && llmsFull.includes(`### ${name}`), `${name} in llms files`);
   }
   const detail = read('src/pages/projects/ProjectDetailPage.jsx');
@@ -95,7 +95,7 @@ test('PackageDetailPage: install pill, live stats, sections, schemas, copy from 
   assert.ok(!/'Supported'|'Install'|'Copy'/.test(jsx), 'labels come from PACKAGES_TEXT');
   assert.equal(PACKAGES_TEXT.chapter.index, '02');
   assert.equal(PACKAGES_TEXT.install.command('x'), 'flutter pub add x');
-  assert.equal(PACKAGES_TEXT.cta.href, '/contact');
+  assert.equal(PACKAGES_TEXT.cta.href, '/contact/');
   noRefs(read('src/pages/projects/package-detail.css'), 'package-detail.css');
   assert.match(read('src/pages/projects/package-detail.css'), /\.pkg-table-wrap \{[\s\S]*?overflow-x: auto/, 'the table scrolls at 375px');
 });
@@ -126,9 +126,9 @@ test('archive filter and home open-source row are wired to the package records',
   assert.match(archive, /archive-card__media--mark/, 'packages get a name mark instead of a screenshot');
   assert.match(archive, /aria-live="polite"/, 'the count announces filter changes');
   const data = read('src/data/projects.js');
-  assert.equal((data.match(/kind: 'app'/g) || []).length, 10, 'four home apps + six archive apps');
+  assert.equal((data.match(/kind: 'app'/g) || []).length, 4, 'four home apps; archive app records live in appPages.js');
   assert.equal((data.match(/kind: 'system'/g) || []).length, 2, 'WOS on the home list and in the archive');
-  assert.match(data, /id: 'wos',\s*kind: 'system',\s*detailHref: '\/projects\/wos',\s*summary:/, 'WOS has an archive record');
+  assert.match(data, /id: 'wos',\s*kind: 'system',\s*detailHref: '\/projects\/wos\/',\s*summary:/, 'WOS has an archive record');
 
   const work = read('src/modules/home/presentation/work/WorkSection.jsx');
   assert.match(work, /import \{ packages \} from '\.\.\/\.\.\/\.\.\/\.\.\/data\/packages\.js';/);

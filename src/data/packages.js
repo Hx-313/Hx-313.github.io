@@ -20,9 +20,9 @@ export const packages = [
     summary:
       'Lifecycle-safe Google Mobile Ads for Flutter: consent, age policy, Remote Config and ready-made ad widgets behind one bootstrap call.',
     description:
-      'A Flutter package that puts the operational side of Google Mobile Ads in one place: UMP consent before the first request, child-directed and content-rating flags, ad unit IDs and frequency rules from Firebase Remote Config, and banner, interstitial and rewarded helpers that follow the widget lifecycle.',
+      'A Flutter package that puts the operational side of Google Mobile Ads in one place: UMP consent before the first request, age-restricted treatment and content-rating settings, ad unit IDs and frequency rules from Firebase Remote Config, and banner, interstitial and rewarded helpers that follow the widget lifecycle.',
     problem:
-      'Google Mobile Ads is easy to add and hard to run well. Consent has to be collected before the first request, child-directed flags have to match the store listing, interstitials need frequency caps, and ad unit IDs differ per platform and per release. That logic was rewritten and re-debugged in every ad-supported app I shipped. smart_google_ads is that logic, extracted once and kept under test.',
+      'Google Mobile Ads is easy to add and hard to run well. Consent has to be collected before the first request, age and content-rating settings have to match the store listing, interstitials need frequency caps, and ad unit IDs differ per platform and per release. That logic was rewritten and re-debugged in every ad-supported app I shipped. smart_google_ads is that logic, extracted once and kept under test.',
     role: 'Author & maintainer',
     tech: 'Dart, Flutter, Google Mobile Ads SDK',
     toolsLabel: 'Scope',
@@ -31,12 +31,12 @@ export const packages = [
     license: 'MIT',
     requires: 'Flutter · Android minSdk 24 · iOS 13+',
     links: packageLinks.smart_google_ads,
-    detailHref: '/projects/smart_google_ads',
+    detailHref: '/projects/smart_google_ads/',
     stats: stats('smart_google_ads'),
     features: [
       { title: 'One bootstrap', text: 'AdsBootstrap.init wires the SDK, consent, policy flags and Remote Config in a single call at app start.' },
       { title: 'Consent built in', text: 'An optional UMP consent flow runs before any ad request leaves the device, with a hook to reset it from settings.' },
-      { title: 'Age and policy flags', text: 'Child-directed, under-age-of-consent and maximum content rating travel together as AdsPolicyOptions, matched to the store listing.' },
+      { title: 'Age and policy settings', text: 'Age-restricted treatment and the maximum content rating travel together as AdsPolicyOptions, matched to the store listing.' },
       { title: 'Remote Config aware', text: 'Ad unit IDs and frequency rules can be read from Firebase Remote Config keys, so a misbehaving unit is swapped without a release.' },
       { title: 'Interstitials with manners', text: 'Screen-visit counting and show-before-navigation helpers put interstitials at natural breaks instead of on every tap.' },
       { title: 'Banner widget', text: 'SmartBannerAdWidget loads, sizes and disposes with the widget tree, so no banner outlives its screen.' },
@@ -50,7 +50,7 @@ export const packages = [
     useCases: [
       'Free apps that rely on banner and interstitial revenue.',
       'Apps distributed in the EEA and UK that must collect consent before the first request.',
-      'Family and education apps that have to set child-directed flags correctly.',
+      'Family and education apps that have to get age and content-rating settings right.',
       'Teams that tune ad placement and unit IDs from Remote Config without shipping a build.',
     ],
     platformSupport: [
@@ -75,7 +75,7 @@ export const packages = [
     status: 'published',
     tone: 'pink',
     summary:
-      'Subscriptions and one-time purchases for Flutter: product definitions, a verifier seam, a premium gate and paywall widgets on top of in_app_purchase.',
+      'Subscriptions and one-time purchases for Flutter: product definitions, a verifier seam, a subscription view and a premium gate on top of in_app_purchase.',
     description:
       'A Flutter package that turns store billing into a module: declare products once, create a purchase service, render paywalls and entitlement-aware screens with the included widgets, and verify receipts through your own backend.',
     problem:
@@ -83,12 +83,12 @@ export const packages = [
     role: 'Author & maintainer',
     tech: 'Dart, Flutter, in_app_purchase',
     toolsLabel: 'Scope',
-    tools: 'Product config · purchase service · paywall widgets · verification seam',
+    tools: 'Product config · purchase service · premium gate · verification seam',
     platforms: ['Android', 'iOS', 'macOS'],
     license: 'MIT',
     requires: 'Flutter 3.44+ · in_app_purchase',
     links: packageLinks.smart_inapp_purchase,
-    detailHref: '/projects/smart_inapp_purchase',
+    detailHref: '/projects/smart_inapp_purchase/',
     stats: stats('smart_inapp_purchase'),
     features: [
       { title: 'Declarative products', text: 'SubscriptionConfig and ProductDefinition describe every SKU, its ProductType and tier in one place.' },
@@ -146,7 +146,7 @@ export const packages = [
     license: 'MIT',
     requires: 'Flutter 3.50+ · Android compileSdk 37 with Java 17 desugaring',
     links: packageLinks.flutter_local_smart_notifications,
-    detailHref: '/projects/flutter_local_smart_notifications',
+    detailHref: '/projects/flutter_local_smart_notifications/',
     stats: stats('flutter_local_smart_notifications'),
     features: [
       { title: 'Show and schedule', text: 'showNotification and scheduleNotification cover the immediate and the future case with one typed API.' },

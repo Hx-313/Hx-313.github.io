@@ -3,12 +3,14 @@ import { PACKAGES_TEXT } from '../../core/constants/projects/packagesText.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { breadcrumbSchema, faqSchema, softwareSourceCodeSchema } from '../../core/constants/seo/schemas.js';
 import { findPackage, packageStatsMeta } from '../../data/packages.js';
+import { guidePath, guidesForPackage } from '../../data/guides.js';
 import SEO from '../../shared/seo/SEO.jsx';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
 import CopyButton from '../../shared/ui/CopyButton.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
+import breakable from '../../shared/ui/breakable.jsx';
 import './package-detail.css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -44,13 +46,14 @@ function Section({ id, title, children, className = '' }) {
 // Open-source package page at /projects/<pub-name>. Content from src/data/packages.js, chrome from PACKAGES_TEXT,
 // numbers from the pub.dev snapshot refreshed at build time.
 export default function PackageDetailPage({ pkg }) {
-  const { install, links, stats: statsText, facts, sections, platformsTable, quickStart, related, cta, back, chapter, kind } = PACKAGES_TEXT;
+  const { install, links, stats: statsText, facts, sections, platformsTable, quickStart, related, guides: guidesText, cta, back, chapter, kind } = PACKAGES_TEXT;
   const installCommand = install.command(pkg.id);
   const relatedPackages = pkg.related.map(findPackage).filter(Boolean);
+  const packageGuides = guidesForPackage(pkg.id);
   const schemas = [
     breadcrumbSchema([
       { name: 'Home', url: '/' },
-      { name: 'Projects', url: '/projects' },
+      { name: 'Projects', url: '/projects/' },
       { name: pkg.name, url: pkg.detailHref },
     ]),
     softwareSourceCodeSchema(pkg),
@@ -68,7 +71,7 @@ export default function PackageDetailPage({ pkg }) {
 
         <header className="pkg__header">
           <ChapterHeader index={chapter.index} label={`${chapter.label} · ${kind}`} />
-          <h1 id="package-title" className="ui-chapter-title pkg__title">{pkg.name}</h1>
+          <h1 id="package-title" className="ui-chapter-title pkg__title">{breakable(pkg.name)}</h1>
           <p className="pkg__lead">{pkg.summary}</p>
         </header>
 
@@ -155,6 +158,27 @@ export default function PackageDetailPage({ pkg }) {
             ))}
           </ol>
         </Section>
+
+        {packageGuides.length > 0 && (
+          <Section id="pkg-guides" title={sections.guides}>
+            <ul className="pkg-guides">
+              {packageGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <Card variant="outlined" interactive className="pkg-guide">
+                    <span className="ui-card__label">{guidesText[guide.kind]}</span>
+                    <h3 className="ui-card__title pkg-guide__title">
+                      <Link className="ui-card__link" to={guidePath(guide.slug)}>{breakable(guide.title)}</Link>
+                    </h3>
+                    <p className="ui-card__text">{guide.description}</p>
+                    <span className="ui-card__action" aria-hidden="true">
+                      {guidesText.cta} <span className="ui-card__arrow">↗</span>
+                    </span>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         <Section id="pkg-use-cases" title={sections.useCases}>
           <ul className="pkg-uses">

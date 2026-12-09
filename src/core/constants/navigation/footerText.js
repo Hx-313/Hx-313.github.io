@@ -12,17 +12,18 @@ export const FOOTER_TEXT = Object.freeze({
     opensNewTab: 'opens in a new tab',
   }),
   pitch: 'Flutter and Node.js developer. I build mobile apps and the backends behind them, for products that have to hold together in real use.',
-  cta: Object.freeze({ label: 'Start a project', href: '/contact' }),
+  cta: Object.freeze({ label: 'Start a project', href: '/contact/' }),
   columns: Object.freeze([
     Object.freeze({
       id: 'explore',
       heading: 'Explore',
       links: Object.freeze([
         Object.freeze({ label: 'Overview', href: '/' }),
-        Object.freeze({ label: 'About', href: '/about' }),
-        Object.freeze({ label: 'Projects', href: '/projects' }),
-        Object.freeze({ label: 'Hire me', href: '/hire' }),
-        Object.freeze({ label: 'Contact', href: '/contact' }),
+        Object.freeze({ label: 'About', href: '/about/' }),
+        Object.freeze({ label: 'Projects', href: '/projects/' }),
+        Object.freeze({ label: 'Guides', href: '/guides/' }),
+        Object.freeze({ label: 'Hire me', href: '/hire/' }),
+        Object.freeze({ label: 'Contact', href: '/contact/' }),
       ]),
     }),
     Object.freeze({
@@ -39,10 +40,10 @@ export const FOOTER_TEXT = Object.freeze({
       id: 'work',
       heading: 'Selected work',
       links: Object.freeze([
-        Object.freeze({ label: 'WOS', href: '/projects/wos' }),
-        Object.freeze({ label: 'ReadMate', href: '/projects/readmate' }),
-        Object.freeze({ label: 'Habit Tracker', href: '/projects/habit-tracker' }),
-        Object.freeze({ label: 'Nextep VPN', href: '/projects/nextep-vpn' }),
+        Object.freeze({ label: 'WOS', href: '/projects/wos/' }),
+        Object.freeze({ label: 'ReadMate', href: '/projects/readmate/' }),
+        Object.freeze({ label: 'Habit Tracker', href: '/projects/habit-tracker/' }),
+        Object.freeze({ label: 'Nextep VPN', href: '/projects/nextep-vpn/' }),
       ]),
     }),
   ]),

@@ -26,11 +26,10 @@ test('home projects are ordered as the mockup grid, with WOS featured and every 
 
 test('every home project detail route is pre-rendered and listed', () => {
   const app = read('src/app/App.jsx');
-  const sitemap = read('public/sitemap.xml');
   const slugs = [...projectsSource.matchAll(/detailHref: '\/projects\/([a-z-]+)'/g)].map((m) => m[1]);
   for (const slug of new Set(slugs)) {
-    assert.ok(app.includes(`'/projects/${slug}'`), `${slug} is in getStaticPaths`);
-    assert.ok(sitemap.includes(`https://solithx.com/projects/${slug}/</loc>`), `${slug} is in the sitemap`);
+    const fromData = slug === 'wos' ? app.includes("'/projects/wos'") : readFileSync(resolve('src/data/appPages.js'), 'utf8').includes(`id: '${slug}'`);
+    assert.ok(fromData, `${slug} is pre-rendered from the data`);
   }
 });
 

@@ -29,7 +29,7 @@ export const ABOUT_TEXT = Object.freeze({
     product: 'OnlineOrder.pk / WOS',
     text: 'is a restaurant ordering and POS system I built for Webticians.',
     closing: 'The work connected mobile, backend, and operations.',
-    href: '/projects/wos',
+    href: '/projects/wos/',
   }),
 
   credit: Object.freeze({

@@ -6,7 +6,7 @@ import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 const aboutSchemas = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: 'About', url: '/about' },
+    { name: 'About', url: '/about/' },
   ]),
   personSchema,
 ];

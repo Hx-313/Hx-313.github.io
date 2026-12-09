@@ -16,10 +16,10 @@ test('HEADER_TEXT carries the five pills, the email and the menu copy', async ()
     HEADER_TEXT.navItems.map((item) => [item.id, item.label, item.href]),
     [
       ['top', 'Overview', '/'],
-      ['about', 'About', '/about'],
-      ['projects', 'Projects', '/projects'],
+      ['about', 'About', '/about/'],
+      ['projects', 'Projects', '/projects/'],
       ['capabilities', 'Capabilities', '/#services'],
-      ['contact', 'Contact', '/contact'],
+      ['contact', 'Contact', '/contact/'],
     ]
   );
   for (const item of HEADER_TEXT.navItems) {
@@ -28,7 +28,7 @@ test('HEADER_TEXT carries the five pills, the email and the menu copy', async ()
   }
   assert.equal(HEADER_TEXT.email.mailto, contactLinks.email);
   assert.equal(`mailto:${HEADER_TEXT.email.address}`, contactLinks.email, 'the shown address matches the mailto link');
-  assert.equal(HEADER_TEXT.cta.href, '/contact');
+  assert.equal(HEADER_TEXT.cta.href, '/contact/');
   assert.match(HEADER_TEXT.aria.brand, /^ITHX/, 'the logo link is named for the ITHX brand');
   assert.ok(HEADER_TEXT.aria.openMenu && HEADER_TEXT.aria.closeMenu && HEADER_TEXT.aria.mainNav);
   assert.ok(Object.isFrozen(HEADER_TEXT.navItems));

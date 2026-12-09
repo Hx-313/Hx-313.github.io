@@ -14,6 +14,6 @@ export const NOT_FOUND_TEXT = Object.freeze({
   }),
   actions: Object.freeze({
     home: Object.freeze({ label: 'Back to the overview', href: '/' }),
-    projects: Object.freeze({ label: 'See the work', href: '/projects' }),
+    projects: Object.freeze({ label: 'See the work', href: '/projects/' }),
   }),
 });

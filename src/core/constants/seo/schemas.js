@@ -218,3 +218,52 @@ export function faqSchema(faq) {
     })),
   };
 }
+
+// /guides/<slug>: a how-to is a TechArticle, a comparison an Article. Both name the author, the
+// dates and the package they are about (plus the official plugin for comparisons).
+export function guideArticleSchema(guide, pkg) {
+  const packageEntity = {
+    '@type': 'SoftwareSourceCode',
+    name: pkg.name,
+    url: pageUrl(pkg.detailHref),
+    codeRepository: pkg.links.repo,
+    programmingLanguage: 'Dart',
+  };
+  const about = guide.official
+    ? [packageEntity, { '@type': 'SoftwareSourceCode', name: guide.official.name, url: guide.official.href, programmingLanguage: 'Dart' }]
+    : packageEntity;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': guide.kind === 'comparison' ? 'Article' : 'TechArticle',
+    headline: guide.title,
+    description: guide.description,
+    url: pageUrl(`/guides/${guide.slug}`),
+    mainEntityOfPage: pageUrl(`/guides/${guide.slug}`),
+    inLanguage: 'en',
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    author: {
+      '@type': 'Person',
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    about,
+  };
+}
+
+// /guides hub: every guide in page order.
+export function guidesItemListSchema(name, guideList) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    url: pageUrl('/guides'),
+    itemListElement: guideList.map(({ title, slug }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: title,
+      url: pageUrl(`/guides/${slug}`),
+    })),
+  };
+}

@@ -5,7 +5,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   base: process.env.VITE_BASE || '/',
   build: {
-    target: 'es2015',
+    target: 'es2020',
     rollupOptions: {
       output: isSsrBuild
         ? {}

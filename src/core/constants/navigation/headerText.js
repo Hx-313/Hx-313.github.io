@@ -29,7 +29,7 @@ export const HEADER_TEXT = Object.freeze({
   }),
   cta: Object.freeze({
     label: 'Start a project',
-    href: '/contact',
+    href: '/contact/',
   }),
   /**
    * One pill per item. `href` is the route; `section` is the home-page id the
@@ -37,9 +37,9 @@ export const HEADER_TEXT = Object.freeze({
    */
   navItems: Object.freeze([
     Object.freeze({ id: 'top', label: 'Overview', href: '/', section: 'top', routes: Object.freeze([]) }),
-    Object.freeze({ id: 'about', label: 'About', href: '/about', section: 'about', routes: Object.freeze(['/about']) }),
-    Object.freeze({ id: 'projects', label: 'Projects', href: '/projects', section: 'projects', routes: Object.freeze(['/projects']) }),
+    Object.freeze({ id: 'about', label: 'About', href: '/about/', section: 'about', routes: Object.freeze(['/about']) }),
+    Object.freeze({ id: 'projects', label: 'Projects', href: '/projects/', section: 'projects', routes: Object.freeze(['/projects']) }),
     Object.freeze({ id: 'capabilities', label: 'Capabilities', href: '/#services', section: 'services', routes: Object.freeze([]) }),
-    Object.freeze({ id: 'contact', label: 'Contact', href: '/contact', section: 'contact', routes: Object.freeze(['/contact']) }),
+    Object.freeze({ id: 'contact', label: 'Contact', href: '/contact/', section: 'contact', routes: Object.freeze(['/contact']) }),
   ]),
 });

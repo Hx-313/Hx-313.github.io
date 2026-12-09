@@ -17,8 +17,8 @@ import Tag from '../../shared/ui/Tag.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
-// Shipped apps and WOS come from showcaseProjects, apps with full pages from appPages.js,
-// open-source packages from packages.js.
+// Every app has a full page and one record in appPages.js; showcaseProjects holds archive-only
+// records (WOS); open-source packages come from packages.js. No app is listed twice.
 const archiveRecords = [...showcaseProjects, ...appPages, ...packages];
 const FILTER_KINDS = ['all', 'app', 'package', 'system'];
 const { guard } = PROJECTS_PAGE_TEXT;
@@ -72,10 +72,12 @@ function StoreLinks({ project, featured = false }) {
 function ProjectMeta({ project }) {
   return (
     <dl className="archive-card__meta">
-      <div>
-        <dt>{PROJECTS_PAGE_TEXT.card.role}</dt>
-        <dd>{project.role}</dd>
-      </div>
+      {project.role && (
+        <div>
+          <dt>{PROJECTS_PAGE_TEXT.card.role}</dt>
+          <dd>{project.role}</dd>
+        </div>
+      )}
       <div>
         <dt>{PROJECTS_PAGE_TEXT.card.builtWith}</dt>
         <dd>{project.tech}</dd>
@@ -178,7 +180,7 @@ function KindFilter({ value, onChange }) {
 const projectsSchemas = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: 'Projects', url: '/projects' },
+    { name: 'Projects', url: '/projects/' },
   ]),
   projectsItemListSchema(archiveRecords.map(({ name, id, detailHref }) => ({ name, id, detailHref }))),
 ];
@@ -223,8 +225,8 @@ export default function ProjectsPage() {
               <h2 id="featured-project-title" className="archive-featured__title">{featured.name}</h2>
               <p className="archive-featured__text">{featured.summary}</p>
               <ul className="archive-featured__proof">
-                {featured.highlights?.map((highlight) => (
-                  <li key={highlight}><Tag>{highlight}</Tag></li>
+                {featured.proof?.map((point) => (
+                  <li key={point}><Tag>{point}</Tag></li>
                 ))}
                 <li><Tag>{featured.platforms.join(' · ')}</Tag></li>
               </ul>

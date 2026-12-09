@@ -152,6 +152,7 @@ An all-in-one Islamic app with Quran reading, translations, audio recitation, of
 
 **Stack:** Flutter, Dart
 **Store (Android):** https://play.google.com/store/apps/details?id=com.nextep.holyquran
+**Detail:** https://solithx.com/projects/noor-ul-quran/
 **Store (iOS):** https://apps.apple.com/us/app/noor-ul-quran/id1459991877
 
 ---
@@ -165,6 +166,7 @@ Offline-first app for multi-pet households. Covers pet profiles, weight history,
 
 **Stack:** Flutter, SQLite
 **Store:** https://play.google.com/store/apps/details?id=com.petcare.dailycare
+**Detail:** https://solithx.com/projects/pet-care/
 
 ---
 
@@ -177,7 +179,7 @@ Offline-first app for multi-pet households. Covers pet profiles, weight history,
 Native Android QR and barcode scanner with smart action routing — opens links, connects to Wi-Fi, drafts emails, saves contacts, adds calendar events, and more. Batch scanning, CSV export, scan history, and offline custom code generation. Built and released end-to-end.
 
 **Stack:** Android SDK, Google ML Kit, Camera
-**Store:** https://play.google.com/store/apps/details?id=quickscan
+**Detail:** https://solithx.com/projects/quickscan/
 
 ---
 
@@ -228,7 +230,7 @@ A law-firm companion: case files with notes, timeline and documents; a hearing c
 Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Each solves a problem that recurred across the shipped apps; the portfolio pages show live version, pub points, likes and 30-day downloads from the pub.dev API.
 
 ### smart_google_ads
-**Problem:** Google Mobile Ads needs consent before the first request, child-directed flags that match the store listing, interstitial frequency caps and per-platform ad unit IDs.
+**Problem:** Google Mobile Ads needs consent before the first request, age and content-rating settings that match the store listing, interstitial frequency caps and per-platform ad unit IDs.
 **What it does:** one bootstrap call (AdsBootstrap.init) wiring the SDK, optional UMP consent, AdsPolicyOptions, Firebase Remote Config keys for unit IDs and frequency rules; AdsService for interstitials and rewarded ads at screen visits or before navigation; SmartBannerAdWidget that follows the widget lifecycle.
 **Platforms:** Android (minSdk 24), iOS 13+
 **Links:** https://pub.dev/packages/smart_google_ads · https://github.com/Hx-313/smart-google-ads · https://solithx.com/projects/smart_google_ads/
@@ -244,6 +246,17 @@ Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Eac
 **What it does:** showNotification and scheduleNotification; showReminder and scheduleReminder on ReminderConfig with action buttons; exactTiming with ExactAlarmPermissionFailure reported as a value; localWallClock or absoluteInstant scheduling; onRoutingEvent stream for taps and actions; NotificationResult on every call; getPendingScheduled and cancel helpers. Local only, no push.
 **Platforms:** Android (compileSdk 37, Java 17 desugaring), iOS. Flutter 3.50+.
 **Links:** https://pub.dev/packages/flutter_local_smart_notifications · https://github.com/Hx-313/flutter_local_smart_notifications · https://solithx.com/projects/flutter_local_smart_notifications/
+
+## Flutter Guides
+
+How-to guides and honest comparisons for the three packages, written by Hafiz Ali Abdullah. Snippets use only APIs from each package's README, and each page names the version it was written against.
+- Guides hub: https://solithx.com/guides/
+- [How to add AdMob ads to a Flutter app](https://solithx.com/guides/add-admob-ads-flutter/): Add AdMob banner, interstitial and rewarded ads to a Flutter app: app IDs, test ad units, release-build consent and interstitials capped by visit count.
+- [smart_google_ads vs google_mobile_ads: which should you use?](https://solithx.com/guides/smart-google-ads-vs-google-mobile-ads/): An honest comparison of Google’s google_mobile_ads plugin and smart_google_ads, the layer built on it: formats, consent, frequency caps, mediation, and when to use each.
+- [How to add subscriptions and a premium paywall in Flutter](https://solithx.com/guides/flutter-subscriptions-paywall/): Sell a monthly plan and a lifetime unlock in a Flutter app: define store products, provide a purchase service, draw your own paywall and lock premium screens.
+- [smart_inapp_purchase vs in_app_purchase: which should you use?](https://solithx.com/guides/smart-inapp-purchase-vs-in-app-purchase/): An honest comparison of the Flutter team’s in_app_purchase plugin and smart_inapp_purchase, the entitlement layer built on it: what each handles and when to pick which.
+- [How to schedule local notifications in Flutter](https://solithx.com/guides/schedule-local-notifications-flutter/): Schedule one-time and daily local notifications in Flutter: channels, permission, exact alarms on Android, time-zone-safe daily reminders and tap routing.
+- [flutter_local_smart_notifications vs flutter_local_notifications: which should you use?](https://solithx.com/guides/flutter-local-smart-notifications-vs-flutter-local-notifications/): An honest comparison of flutter_local_notifications, the Flutter Favorite plugin, and flutter_local_smart_notifications, a typed reminder layer built on it.
 
 ## Services Offered
 

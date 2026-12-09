@@ -2,7 +2,7 @@
 // Per-app content lives on the records; this file only names the sections and labels.
 export const APP_PAGE_TEXT = Object.freeze({
   chapter: Object.freeze({ index: '02', label: 'Project' }),
-  back: Object.freeze({ label: 'Back to projects', href: '/projects' }),
+  back: Object.freeze({ label: 'Back to projects', href: '/projects/' }),
 
   status: Object.freeze({
     shipped: 'Live',
@@ -42,7 +42,7 @@ export const APP_PAGE_TEXT = Object.freeze({
     heading: 'Building something like this?',
     text: 'I design and ship mobile products end to end, from the first screen to the store listing. Tell me what you have in mind.',
     label: 'Start a project',
-    href: '/contact',
+    href: '/contact/',
   }),
 
   store: Object.freeze({

@@ -1,6 +1,6 @@
 export const WORK_TEXT = Object.freeze({
   chapter: Object.freeze({ index: '02', label: 'Selected work' }),
-  all: Object.freeze({ label: 'All projects', href: '/projects' }),
+  all: Object.freeze({ label: 'All projects', href: '/projects/' }),
 
   headline: Object.freeze({
     lead: 'Built for the moment',

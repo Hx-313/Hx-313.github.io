@@ -27,10 +27,19 @@ export default function AppDetailPage({ app }) {
   const storeLinks = getStoreLinks(app);
   const relatedApps = app.related.map(findAppPage).filter(Boolean);
   const statusLabel = status[app.status];
+  // Rows the sources cannot back (e.g. pricing with no store listing) are left off, not guessed.
+  const glanceRows = [
+    [glance.platforms, app.platforms.join(' · ')],
+    [glance.languages, app.languages],
+    [glance.pricing, app.pricing],
+    [glance.status, statusLabel],
+    [glance.role, app.role],
+  ].filter(([, value]) => value);
+  const seoTitle = app.seoTitle ?? `${app.name} — ${SEO_TEXT.projectSuffix}`;
   const schemas = [
     breadcrumbSchema([
       { name: 'Home', url: '/' },
-      { name: 'Projects', url: '/projects' },
+      { name: 'Projects', url: '/projects/' },
       { name: app.name, url: app.detailHref },
     ]),
     softwareAppSchema({ ...app, description: app.summary }),
@@ -39,7 +48,7 @@ export default function AppDetailPage({ app }) {
 
   return (
     <article className="ui-page app" aria-labelledby="app-title">
-      <SEO title={`${app.name} — ${SEO_TEXT.projectSuffix}`} description={app.summary} schemas={schemas} ogType="article" />
+      <SEO title={seoTitle} description={app.summary} schemas={schemas} ogType="article" />
 
       <div className="app__inner">
         <Link to={back.href} className="app__back">
@@ -73,26 +82,12 @@ export default function AppDetailPage({ app }) {
           <div className="app-hero__panel">
             <h2 className="app-hero__heading">{glance.heading}</h2>
             <dl className="app-glance">
-              <div>
-                <dt>{glance.platforms}</dt>
-                <dd>{app.platforms.join(' · ')}</dd>
-              </div>
-              <div>
-                <dt>{glance.languages}</dt>
-                <dd>{app.languages}</dd>
-              </div>
-              <div>
-                <dt>{glance.pricing}</dt>
-                <dd>{app.pricing}</dd>
-              </div>
-              <div>
-                <dt>{glance.status}</dt>
-                <dd>{statusLabel}</dd>
-              </div>
-              <div>
-                <dt>{glance.role}</dt>
-                <dd>{app.role}</dd>
-              </div>
+              {glanceRows.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
             </dl>
             <div className="app-hero__actions">
               {storeLinks.map(({ key, href, label }) => (

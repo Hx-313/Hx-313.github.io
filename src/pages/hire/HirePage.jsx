@@ -13,7 +13,7 @@ const { chapter, title, answer, ctas, aria, builds, steps, faq, closing } = HIRE
 const hireSchemas = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: SEO_TEXT.hireCrumb, url: '/hire' },
+    { name: SEO_TEXT.hireCrumb, url: '/hire/' },
   ]),
   hireServiceSchema(builds.items),
   faqSchema(faq.items),

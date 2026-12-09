@@ -3,7 +3,10 @@
   "entity": {
     "type": "Person",
     "name": "Hafiz Ali Abdullah",
-    "alternateName": ["HX313", "HX"],
+    "alternateName": [
+      "HX313",
+      "HX"
+    ],
     "url": "https://solithx.com",
     "description": "Flutter developer and Node.js backend engineer building production mobile apps, APIs, and backend systems.",
     "jobTitle": "Flutter Developer & Node.js Backend Engineer",
@@ -119,5 +122,43 @@
   "llmFiles": {
     "summary": "https://solithx.com/llms.txt",
     "full": "https://solithx.com/llms-full.txt"
-  }
+  },
+  "guides": [
+    {
+      "title": "How to add AdMob ads to a Flutter app",
+      "url": "https://solithx.com/guides/add-admob-ads-flutter/",
+      "package": "smart_google_ads",
+      "kind": "guide"
+    },
+    {
+      "title": "smart_google_ads vs google_mobile_ads: which should you use?",
+      "url": "https://solithx.com/guides/smart-google-ads-vs-google-mobile-ads/",
+      "package": "smart_google_ads",
+      "kind": "comparison"
+    },
+    {
+      "title": "How to add subscriptions and a premium paywall in Flutter",
+      "url": "https://solithx.com/guides/flutter-subscriptions-paywall/",
+      "package": "smart_inapp_purchase",
+      "kind": "guide"
+    },
+    {
+      "title": "smart_inapp_purchase vs in_app_purchase: which should you use?",
+      "url": "https://solithx.com/guides/smart-inapp-purchase-vs-in-app-purchase/",
+      "package": "smart_inapp_purchase",
+      "kind": "comparison"
+    },
+    {
+      "title": "How to schedule local notifications in Flutter",
+      "url": "https://solithx.com/guides/schedule-local-notifications-flutter/",
+      "package": "flutter_local_smart_notifications",
+      "kind": "guide"
+    },
+    {
+      "title": "flutter_local_smart_notifications vs flutter_local_notifications: which should you use?",
+      "url": "https://solithx.com/guides/flutter-local-smart-notifications-vs-flutter-local-notifications/",
+      "package": "flutter_local_smart_notifications",
+      "kind": "comparison"
+    }
+  ]
 }
