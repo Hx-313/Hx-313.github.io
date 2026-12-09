@@ -85,6 +85,19 @@
 
 .hero-bubble--aero { --bubble-bg: var(--pastel-sky); }
 
+/* Each new line pops in, also when the same speaker carries on. */
+.hero-bubble__line {
+  display: block;
+  animation: hero-bubble-line var(--dur-base) var(--ease-out-expo) backwards;
+}
+
+@keyframes hero-bubble-line {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1)) scale(0.94);
+  }
+}
+
 /* Tail pointing down at the speaker. */
 .hero-bubble::after {
   position: absolute;
@@ -391,4 +404,5 @@
   .hero-crew__button,
   .hero-crew__button:hover { transition: none; transform: none; }
   .hero-bubble { transition: none; }
+  .hero-bubble__line { animation: none; }
 }

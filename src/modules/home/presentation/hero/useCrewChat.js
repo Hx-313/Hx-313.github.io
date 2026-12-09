@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react';
 
 const FIRST_LINE_MS = 1500;
-const LINE_MS = 3600;
+const REST_MS = 3200;
 
 // Index value that shows the opening line of each speaker at once, without cycling.
 export const CREW_CHAT_STATIC = -2;
 
+/** How long a line stays up: a quick jab clears fast, a full sentence gets time to be read. */
+export const holdFor = (text) => Math.min(4200, 1500 + text.length * 55);
+
 /**
- * Steps through the crew's conversation, one line at a time, then rests for one beat and repeats.
+ * Steps through the crew's conversation, one line at a time, then rests and repeats.
  * Returns the index of the line being spoken: -1 before the first line and during the rest,
  * CREW_CHAT_STATIC when the visitor prefers reduced motion.
  * The timer only runs while the stage is on screen and the tab is visible.
  */
-export function useCrewChat(stageRef, lineCount) {
+export function useCrewChat(stageRef, lines) {
   const [index, setIndex] = useState(-1);
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || lineCount === 0) return undefined;
+    if (!stage || lines.length === 0) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIndex(CREW_CHAT_STATIC);
       return undefined;
@@ -25,7 +28,8 @@ export function useCrewChat(stageRef, lineCount) {
 
     let timer = 0;
     let onScreen = false;
-    let delay = FIRST_LINE_MS;
+    let current = -1;
+    let started = false;
 
     const stop = () => {
       window.clearTimeout(timer);
@@ -33,13 +37,15 @@ export function useCrewChat(stageRef, lineCount) {
     };
     const start = () => {
       if (timer || !onScreen || document.hidden) return;
+      const silence = started ? REST_MS : FIRST_LINE_MS;
       timer = window.setTimeout(() => {
         timer = 0;
-        delay = LINE_MS;
+        started = true;
         // One extra step past the last line is the rest, when nobody speaks.
-        setIndex((current) => (current + 1 >= lineCount ? -1 : current + 1));
+        current = current + 1 >= lines.length ? -1 : current + 1;
+        setIndex(current);
         start();
-      }, delay);
+      }, current === -1 ? silence : holdFor(lines[current].text));
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -55,7 +61,7 @@ export function useCrewChat(stageRef, lineCount) {
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [stageRef, lineCount]);
+  }, [stageRef, lines]);
 
   return index;
 }
@@ -70,4 +76,11 @@ export function crewBubble(lines, index, who) {
     if (lines[i].who === who) return { text: lines[i].text, visible: i === index };
   }
   return { text: '', visible: false };
+}
+
+/** The face a mascot wears right now: its own `mood` while speaking, the line's `listener` face otherwise. */
+export function crewMood(lines, index, who, fallback) {
+  const line = index >= 0 ? lines[index] : undefined;
+  if (!line) return fallback;
+  return (line.who === who ? line.mood : line.listener) ?? fallback;
 }

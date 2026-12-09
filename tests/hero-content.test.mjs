@@ -31,8 +31,8 @@ test('Hero uses the mascot crew as its visual and routes Dash, the primary masco
   const hero = read('src/modules/home/presentation/hero/Hero.jsx');
 
   assert.match(hero, /from '\.\.\/\.\.\/\.\.\/\.\.\/shared\/mascots\/index\.js'/);
-  assert.match(hero, /hero-crew__button[\s\S]*?<Dash\s[^>]*expression="pointing"/, 'Dash, the primary mascot, leads and opens the Welcome Center');
-  assert.match(hero, /<Aero\s[^>]*expression="happy"/);
+  assert.match(hero, /hero-crew__button[\s\S]*?<Dash\s[^>]*pose="pointing"/, 'Dash, the primary mascot, leads and opens the Welcome Center');
+  assert.match(hero, /<Aero\s[^>]*expression=\{crewMood\(chat, chatIndex, 'aero', 'happy'\)\}/, 'Aero is happy unless a line says otherwise');
   assert.match(hero, /aria-labelledby="hero-title"/);
   assert.match(hero, /<button type="button" className="hero-crew__button" aria-label=\{HERO_TEXT\.crew\.aria\}/);
   assert.match(hero, /WELCOME_OPEN_EVENT/, 'Dash opens the Welcome Center through the shared event');
@@ -116,17 +116,30 @@ test('the hero says who is speaking and backs the claim with key numbers', async
 
 test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibly', async () => {
   const { ABOUT_TEXT } = await import('../src/core/constants/about/aboutText.js');
-  const { crewBubble, CREW_CHAT_STATIC } = await import('../src/modules/home/presentation/hero/useCrewChat.js');
+  const { crewBubble, crewMood, holdFor, CREW_CHAT_STATIC } = await import('../src/modules/home/presentation/hero/useCrewChat.js');
   const hero = read('src/modules/home/presentation/hero/Hero.jsx');
   const hook = read('src/modules/home/presentation/hero/useCrewChat.js');
   const css = read('src/modules/home/presentation/hero/hero.css');
   const { chat } = HERO_TEXT.crew;
 
-  assert.ok(chat.length >= 4 && chat.length % 2 === 0, 'an even number of lines');
-  chat.forEach((line, i) => {
-    assert.equal(line.who, i % 2 === 0 ? 'dash' : 'aero', 'they take turns, Dash first');
+  // A squabble, not a ping-pong script: both speak, and each of them gets to go twice in a row somewhere.
+  const faces = { dash: ['idle', 'happy', 'focused', 'executing', 'pointing'], aero: ['idle', 'happy', 'thinking', 'analyzing', 'pointing'] };
+  const other = (who) => (who === 'dash' ? 'aero' : 'dash');
+  for (const line of chat) {
+    assert.ok(line.who in faces, 'spoken by Dash or Aero');
     assert.ok(line.text.length <= 42, `short enough for a bubble: ${line.text}`);
-  });
+    assert.ok(faces[line.who].includes(line.mood), `${line.who} has a "${line.mood}" face`);
+    assert.ok(faces[other(line.who)].includes(line.listener), `${other(line.who)} has a "${line.listener}" face`);
+  }
+  assert.equal(chat[0].who, 'dash', 'Dash opens');
+  for (const who of ['dash', 'aero']) {
+    assert.ok(chat.some((line, i) => i > 0 && line.who === who && chat[i - 1].who === who), `${who} speaks twice in a row somewhere`);
+  }
+  assert.ok(holdFor('Too slow.') < holdFor('He replies in about two hours.'), 'a jab clears faster than a sentence');
+  assert.equal(crewMood(chat, 1, 'aero', 'happy'), chat[1].mood, 'the speaker wears the line\'s mood');
+  assert.equal(crewMood(chat, 1, 'dash', 'pointing'), chat[1].listener, 'the other one reacts');
+  assert.equal(crewMood(chat, -1, 'dash', 'pointing'), 'pointing', 'default face when nobody speaks');
+  assert.equal(crewMood(chat, CREW_CHAT_STATIC, 'aero', 'happy'), 'happy', 'default face under reduced motion');
   assert.ok(chat[0].text.includes(ABOUT_TEXT.credit.name), 'the first line says the name');
   for (const stat of ABOUT_TEXT.stats.slice(0, 2)) {
     assert.ok(chat.some((line) => line.text.includes(stat.value)), `quotes the real ${stat.id} number`);
@@ -140,7 +153,9 @@ test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibl
   assert.deepEqual(crewBubble(chat, CREW_CHAT_STATIC, 'aero'), { text: chat[1].text, visible: true }, 'reduced motion: opening lines, no cycling');
 
   assert.match(hero, /<span className=\{`hero-bubble hero-bubble--\$\{who\}`\} data-visible=\{visible\} aria-hidden="true">/, 'decorative: the facts are real text in the hero');
-  assert.match(hero, /useCrewChat\(stageRef, chat\.length\)/);
+  assert.match(hero, /<span className="hero-bubble__line" key=\{text\}>/, 'a follow-up line from the same speaker pops in again');
+  assert.match(hero, /useCrewChat\(stageRef, chat\)/);
+  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*\.hero-bubble__line \{ animation: none; \}/);
   assert.match(hook, /prefers-reduced-motion: reduce/);
   assert.match(hook, /new IntersectionObserver/, 'stops when the hero is off screen');
   assert.match(hook, /visibilitychange/, 'stops in a background tab');

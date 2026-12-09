@@ -4,7 +4,7 @@ import HeroProof from './HeroProof.jsx';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
 import { Dash, Aero } from '../../../../shared/mascots/index.js';
 import { WELCOME_OPEN_EVENT } from '../../../welcome/domain/welcomeFlow.js';
-import { crewBubble, useCrewChat } from './useCrewChat.js';
+import { crewBubble, crewMood, useCrewChat } from './useCrewChat.js';
 import './hero.css';
 
 const openWelcome = () => window.dispatchEvent(new Event(WELCOME_OPEN_EVENT));
@@ -15,14 +15,15 @@ function CrewBubble({ who, index }) {
   const { text, visible } = crewBubble(chat, index, who);
   return (
     <span className={`hero-bubble hero-bubble--${who}`} data-visible={visible} aria-hidden="true">
-      {text}
+      {/* Keyed by its text, so a second line from the same speaker pops in instead of just changing. */}
+      <span className="hero-bubble__line" key={text}>{text}</span>
     </span>
   );
 }
 
 export default function Hero() {
   const stageRef = useRef(null);
-  const chatIndex = useCrewChat(stageRef, chat.length);
+  const chatIndex = useCrewChat(stageRef, chat);
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -30,7 +31,7 @@ export default function Hero() {
         <div className="hero-crew hero-crew--dash" data-hero-enter style={{ '--hero-enter-delay': '120ms' }}>
           <CrewBubble who="dash" index={chatIndex} />
           <button type="button" className="hero-crew__button" aria-label={HERO_TEXT.crew.aria} onClick={openWelcome}>
-            <Dash expression="pointing" size={240} className="hero-crew__mascot" />
+            <Dash expression={crewMood(chat, chatIndex, 'dash', 'pointing')} pose="pointing" size={240} className="hero-crew__mascot" />
           </button>
           <span className="hero-note" aria-hidden="true">
             {HERO_TEXT.crew.note}
@@ -44,7 +45,7 @@ export default function Hero() {
 
         <div className="hero-crew hero-crew--aero" aria-hidden="true" data-hero-enter style={{ '--hero-enter-delay': '200ms' }}>
           <CrewBubble who="aero" index={chatIndex} />
-          <Aero expression="happy" size={240} className="hero-crew__mascot" />
+          <Aero expression={crewMood(chat, chatIndex, 'aero', 'happy')} size={240} className="hero-crew__mascot" />
         </div>
       </div>
 
