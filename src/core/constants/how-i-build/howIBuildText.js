@@ -19,8 +19,17 @@ export const HOW_I_BUILD_TEXT = deepFreeze({
   note: 'Architecture decides what’s possible. Clear ownership makes it shippable.',
 
   aria: {
-    toolGrid: 'Technologies and development tools',
+    stack: 'The stack, layer by layer',
+    layerTools: (name) => `${name} tools`,
   },
+
+  // The headline's layers, top to bottom. Every tool below sits in exactly one layer.
+  layers: [
+    { id: 'interface', index: 'L1', name: 'Interface', role: 'What people tap, scroll and rely on every day.', tone: 'lime', tools: ['flutter', 'android'] },
+    { id: 'services', index: 'L2', name: 'Services and data', role: 'APIs, storage and the logic behind the screens.', tone: 'sky', tools: ['nodejs', 'firebase', 'mongodb', 'mysql', 'sqlite', 'ai-integration'] },
+    { id: 'delivery', index: 'L3', name: 'Delivery', role: 'Builds, releases and hosting that keep it live.', tone: 'peach', tools: ['github-actions', 'vercel', 'hostinger'] },
+    { id: 'workbench', index: 'L4', name: 'Workbench', role: 'Where the work is written, tested and discussed.', tone: 'periwinkle', tools: ['github', 'vscode', 'postman-insomnia', 'slack'] },
+  ],
 
   tools: [
     { id: 'flutter', name: 'Flutter', kind: 'Mobile app', icon: 'flutter' },

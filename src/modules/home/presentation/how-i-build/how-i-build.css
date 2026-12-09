@@ -1,4 +1,5 @@
-/* How I build v2: chapter 06, copy beside an outlined tool grid. Tokens only. */
+/* How I build v2.1: chapter 06. The copy over a numbered stack of layers (L1 interface → L4 workbench),
+   each a pastel layer tab beside its tools. Tokens only. */
 .build {
   position: relative;
   padding: 0 var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
@@ -12,15 +13,14 @@
   padding-top: clamp(var(--space-16), 8vw, var(--space-24));
   border-top: 1px solid var(--outline-variant);
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: clamp(var(--space-8), 4vw, var(--space-12));
 }
 
 .build-copy {
-  flex: 1 1 380px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  display: grid;
+  gap: var(--space-5) var(--space-12);
+  align-items: end;
 }
 
 .build-copy > .ui-chapter {
@@ -29,12 +29,19 @@
 
 .build-title {
   margin: 0;
+  max-width: 18ch;
   font-family: var(--font-display);
   font-weight: var(--font-weight-black);
   font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+.build-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .build-text {
@@ -53,15 +60,82 @@
   line-height: 1.2;
 }
 
-/* ── Tool grid ─────────────────────────────────────── */
-.build-grid {
-  flex: 1 1 460px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+/* ── The stack ─────────────────────────────────────── */
+.build-stack {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
-  align-content: start;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.build-layer {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.build-layer__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'index name'
+    'index role';
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-content: center;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--stroke) solid var(--on-pastel);
+  background: var(--layer-bg);
+  color: var(--on-pastel);
+}
+
+.build-layer__head--lime { --layer-bg: var(--pastel-lime); }
+.build-layer__head--sky { --layer-bg: var(--pastel-sky); }
+.build-layer__head--peach { --layer-bg: var(--pastel-peach); }
+.build-layer__head--periwinkle { --layer-bg: var(--pastel-periwinkle); }
+
+.build-layer__index {
+  grid-area: index;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-sm);
+  background: var(--on-pastel);
+  color: var(--layer-bg);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.build-layer__name {
+  grid-area: name;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.build-layer__role {
+  grid-area: role;
+  margin: 0;
+  color: var(--on-pastel-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.build-layer__tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
   list-style: none;
 }
 
@@ -74,7 +148,10 @@
   column-gap: var(--space-3);
   row-gap: var(--space-1);
   align-items: center;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .build-tool__icon {
@@ -99,6 +176,33 @@
   font-family: var(--font-mono);
   font-size: var(--text-label);
   line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .build-copy {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas:
+      'chapter chapter'
+      'title aside';
+  }
+
+  .build-copy > .ui-chapter { grid-area: chapter; }
+  .build-title { grid-area: title; }
+  .build-aside { grid-area: aside; }
+
+  /* Layer tab on the left, its tools on the right: the stack reads like a layer diagram. */
+  .build-layer {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .build-layer__head {
+    border-bottom: 0;
+    border-right: var(--stroke) solid var(--on-pastel);
+  }
+
+  .build-layer__tools {
+    align-content: center;
+  }
 }
 
 /* ── Brand marks ───────────────────────────────────── */
@@ -146,4 +250,21 @@
   right: 0;
   bottom: 0;
   color: var(--icon-brand-insomnia);
+}
+
+@media (max-width: 599px) {
+  /* Two tools a row keeps the stack short on phones. */
+  .build-layer__tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--space-3);
+  }
+
+  .build-tool {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'icon'
+      'name'
+      'kind';
+    padding: var(--space-3);
+  }
 }

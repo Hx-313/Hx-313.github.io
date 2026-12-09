@@ -1,4 +1,5 @@
-/* Certifications v2: chapter 05, one outlined list of rows that open the credential. Tokens only. */
+/* Certifications v2.1: chapter 05, one wall of credential cards, each showing the certificate.
+   The whole card opens the full credential. Tokens only. */
 .record {
   position: relative;
   padding: 0 var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
@@ -32,8 +33,14 @@
   flex: 1 1 480px;
 }
 
-.record-intro {
+.record-aside {
   flex: 0 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.record-intro {
   margin: 0;
   color: var(--on-surface-muted);
   font-size: var(--text-body);
@@ -41,173 +48,225 @@
   text-wrap: pretty;
 }
 
-/* ── List ──────────────────────────────────────────── */
+.record-tally {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+/* ── Card wall ─────────────────────────────────────── */
 .record-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.record-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
   overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
 }
 
-.record-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    'mark title'
-    'mark kind'
-    'mark issuer'
-    'mark date'
-    'mark action';
-  column-gap: var(--space-4);
-  row-gap: var(--space-1);
-  align-items: center;
-  padding: var(--space-4) var(--space-5);
+/* The certificate, framed like paper on a mat. */
+.record-card__media {
+  /* overflow drops the automatic minimum size, so every frame holds 4:3 whatever the certificate shape. */
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: var(--space-4);
   border-bottom: 1px solid var(--outline-variant);
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  background: var(--surface-container);
 }
 
-.record-row:last-child {
-  border-bottom: 0;
+.record-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
 }
 
-.record-row__mark {
-  grid-area: mark;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: var(--stroke) solid var(--on-pastel);
-  border-radius: var(--radius-sm);
-  background: var(--mark-bg);
-  color: var(--on-pastel);
+.record-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.record-card__kind {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: var(--font-weight-medium);
+  font-size: 0.75rem;
+  line-height: 1.2;
 }
 
-.record-row__mark--lime { --mark-bg: var(--pastel-lime); }
-.record-row__mark--yellow { --mark-bg: var(--pastel-yellow); }
-.record-row__mark--pink { --mark-bg: var(--pastel-pink); }
-.record-row__mark--sky { --mark-bg: var(--pastel-sky); }
-.record-row__mark--mint { --mark-bg: var(--pastel-mint); }
-.record-row__mark--peach { --mark-bg: var(--pastel-peach); }
-.record-row__mark--periwinkle { --mark-bg: var(--pastel-periwinkle); }
+.record-card__kind--professional {
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+}
 
-.record-row__title {
-  grid-area: title;
+.record-card__kind--personal {
+  color: var(--on-surface-muted);
+}
+
+.record-card__title {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: 1.0625rem;
   font-weight: var(--font-weight-semibold);
-  line-height: 1.35;
+  line-height: 1.3;
+  text-wrap: pretty;
 }
 
-/* The title link is the row's target and its accessible name. */
-.record-row__link {
+/* The title link is the card's target and its accessible name. */
+.record-card__link {
   color: inherit;
   text-decoration: none;
 }
 
-.record-row__link::after {
+.record-card__link::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.record-row__link:focus-visible {
+.record-card__link:focus-visible {
   outline: none;
 }
 
-.record-row:has(.record-row__link:focus-visible) {
+.record-card:has(.record-card__link:focus-visible) {
   outline: 3px solid var(--focus-ring);
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 
-.record-row__kind,
-.record-row__issuer,
-.record-row__date {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+.record-card__issuer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
   color: var(--on-surface-muted);
+  font-size: 0.875rem;
 }
 
-.record-row__kind { grid-area: kind; }
-.record-row__issuer { grid-area: issuer; }
-.record-row__date { grid-area: date; }
+.record-card__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-xs);
+  background: var(--mark-bg);
+  color: var(--on-pastel);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-medium);
+}
 
-.record-row__action {
-  grid-area: action;
+.record-card__mark--lime { --mark-bg: var(--pastel-lime); }
+.record-card__mark--yellow { --mark-bg: var(--pastel-yellow); }
+.record-card__mark--pink { --mark-bg: var(--pastel-pink); }
+.record-card__mark--sky { --mark-bg: var(--pastel-sky); }
+.record-card__mark--mint { --mark-bg: var(--pastel-mint); }
+.record-card__mark--peach { --mark-bg: var(--pastel-peach); }
+.record-card__mark--periwinkle { --mark-bg: var(--pastel-periwinkle); }
+
+.record-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.record-card__date {
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.record-card__action {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: var(--space-6);
-  margin-top: var(--space-1);
   font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--on-surface);
 }
 
-.record-row__arrow {
+.record-card__arrow {
   display: inline-block;
   transition: transform var(--dur-base) var(--ease-standard);
 }
 
 @media (hover: hover) {
-  .record-row:hover {
-    background: var(--surface-container);
+  .record-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--outline);
   }
 
-  .record-row:hover .record-row__arrow {
+  .record-card:hover .record-card__arrow {
     transform: translate(2px, -2px);
   }
 }
 
-/* ── Breakpoints and motion ────────────────────────── */
-@media (min-width: 900px) {
-  /* One shared column track for every row, so issuers, dates and actions line up down the list. */
-  .record-list {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
-    column-gap: var(--space-5);
-    padding: 0 var(--space-6);
-  }
-
-  .record-row {
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-areas:
-      'mark title issuer date action'
-      'mark kind issuer date action';
-    column-gap: inherit;
-    row-gap: 0;
-    padding: var(--space-4) 0;
-  }
-
-  .record-row:has(.record-row__link:focus-visible) {
-    outline-offset: 0;
-  }
-
-  .record-row__date {
-    text-align: right;
-  }
-
-  .record-row__action {
-    margin-top: 0;
-    justify-self: end;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .record-row,
-  .record-row__arrow {
+  .record-card,
+  .record-card__arrow {
     transition: none;
   }
 
-  .record-row:hover .record-row__arrow {
+  .record-card:hover,
+  .record-card:hover .record-card__arrow {
     transform: none;
+  }
+}
+
+@media (max-width: 599px) {
+  /* Compact cards on phones: the certificate beside the text instead of above it. */
+  .record-card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .record-card__media {
+    aspect-ratio: auto;
+    padding: var(--space-2);
+    border-bottom: 0;
+    border-right: 1px solid var(--outline-variant);
+  }
+
+  .record-card__body {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .record-card__kind {
+    white-space: nowrap;
+    font-size: 0.6875rem;
+  }
+
+  .record-card__title {
+    font-size: 0.9375rem;
+  }
+
+  .record-card__action {
+    display: none;
   }
 }

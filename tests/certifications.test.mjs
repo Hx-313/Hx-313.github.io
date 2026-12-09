@@ -26,30 +26,40 @@ test('certification records are immutable, complete, newest first, with achievem
   }
 });
 
-test('CertificationsSection renders one linked list from records and constants', () => {
-  const jsx = read(`${dir}/CertificationsSection.jsx`);
+test('every record has a thumbnail on disk for its card', () => {
+  for (const record of CERTIFICATION_RECORDS) {
+    assert.ok(record.preview.thumb.startsWith('/assets/certifications/thumbs/'), record.id + ' thumb path');
+    assert.ok(existsSync(resolve('public' + record.preview.thumb)), record.id + ' thumbnail exists');
+    assert.ok(record.preview.alt, record.id + ' preview alt');
+  }
+});
+
+test('CertificationsSection renders one wall of credential cards from records and constants', () => {
+  const jsx = read(dir + '/CertificationsSection.jsx');
 
   assert.match(jsx, /<section\s+id="certifications"\s+className="record"\s+aria-labelledby="certifications-heading"/);
   assert.match(jsx, /<ChapterHeader index=\{CERTIFICATIONS_TEXT\.chapter\.index\}/);
   assert.match(jsx, /<ol className="record-list" aria-label=\{CERTIFICATIONS_TEXT\.aria\.list\}>/);
-  assert.match(jsx, /<a\s+className="record-row__link"\s+href=\{record\.document\.href\}\s+target="_blank"\s+rel="noreferrer"/);
-  assert.match(jsx, /record-row__mark--\$\{record\.tone\}/);
+  assert.match(jsx, /src=\{assetPath\(record\.preview\.thumb\)\}[\s\S]*?alt=\{record\.preview\.alt\}[\s\S]*?loading="lazy"/, 'each card shows its certificate, lazily');
+  assert.match(jsx, /<a\s+className="record-card__link"\s+href=\{record\.document\.href\}\s+target="_blank"\s+rel="noreferrer"/);
+  assert.match(jsx, /record-card__mark--\$\{record\.tone\}/);
   assert.match(jsx, /CERTIFICATIONS_TEXT\.status\[record\.status\]/);
-  assert.ok(!existsSync(resolve(`${dir}/CertificationCard.jsx`)) && !existsSync(resolve(`${dir}/CertificationRail.jsx`)), 'card rail retired');
+  assert.match(jsx, /CERTIFICATIONS_TEXT\.tally\(/);
+  assert.ok(!existsSync(resolve(dir + '/CertificationCard.jsx')) && !existsSync(resolve(dir + '/CertificationRail.jsx')), 'card rail retired');
   assert.ok(!/<button|IntersectionObserver|Verified|Documented|View credential/.test(jsx), 'no controls, no literal copy');
 });
 
-test('certifications.css is an outlined list on tokens with row states', () => {
-  const css = read(`${dir}/certifications.css`);
+test('certifications.css is a card wall on tokens with card states', () => {
+  const css = read(dir + '/certifications.css');
 
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no hex colors');
   assert.ok(!/var\(--(ref|color|ithx)-/.test(css), 'roles only');
   assert.ok(!/\b\d*\.?\d+rem\b/.test(css.replace(/font-size:[^;]+;/g, '').replace(/scroll-margin-top:[^;]+;/g, '')), 'spacing from the --space scale');
-  assert.match(css, /\.record-list\s*\{[\s\S]*?background: var\(--surface-raised\)/);
-  assert.match(css, /\.record-row__link::after\s*\{[\s\S]*?inset: 0/, 'whole row is the target');
-  assert.match(css, /\.record-row:has\(\.record-row__link:focus-visible\)\s*\{[\s\S]*?var\(--focus-ring\)/);
-  assert.match(css, /\.record-row:hover\s*\{[\s\S]*?background: var\(--surface-container\)/);
-  assert.match(css, /@media \(min-width: 900px\)[\s\S]*'mark title issuer date action'/);
+  assert.match(css, /\.record-list\s*\{[\s\S]*?repeat\(auto-fill, minmax\(min\(280px, 100%\), 1fr\)\)/);
+  assert.match(css, /\.record-card\s*\{[\s\S]*?background: var\(--surface-raised\)/);
+  assert.match(css, /\.record-card__link::after\s*\{[\s\S]*?inset: 0/, 'whole card is the target');
+  assert.match(css, /\.record-card:has\(\.record-card__link:focus-visible\)\s*\{[\s\S]*?var\(--focus-ring\)/);
+  assert.match(css, /\.record-card__media img\s*\{[\s\S]*?object-fit: contain/, 'the whole certificate stays visible');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.ok(!/overflow-x:\s*auto|scroll-snap/.test(css), 'no horizontal rail');
 });

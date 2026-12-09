@@ -21,6 +21,9 @@ export const CERTIFICATIONS_TEXT = Object.freeze({
 
   action: 'View credential',
 
+  // Shown under the intro, counted from the records.
+  tally: (certifications, achievements) => `${certifications} certifications · ${achievements} achievements`,
+
   aria: Object.freeze({
     section: 'Certifications and achievements',
     list: 'Certifications and achievements, newest first',

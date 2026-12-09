@@ -13,7 +13,10 @@ const assets = Object.freeze({
   wafaq: '/assets/certifications/wafaq ul madaris-1.webp',
 });
 
-const preview = (src, alt) => Object.freeze({ type: 'image', src, alt });
+// The card shows a 480px thumbnail (public/assets/certifications/thumbs/); the link opens the full credential.
+const thumbOf = (src) => src.replace('/assets/certifications/', '/assets/certifications/thumbs/')
+  .replace(/[^/]+\.webp$/, (file) => file.toLowerCase().replace(/\.webp$/, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') + '.webp');
+const preview = (src, alt) => Object.freeze({ type: 'image', src, thumb: thumbOf(src), alt });
 const credential = (href) => Object.freeze({ type: 'image', href });
 const record = (value) => Object.freeze({ ...value });
 

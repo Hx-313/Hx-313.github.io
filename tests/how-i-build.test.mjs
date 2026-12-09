@@ -18,17 +18,30 @@ test('HOW_I_BUILD_TEXT lists fifteen tools with a kind and a brand mark each', (
   assert.ok(HOW_I_BUILD_TEXT.headline && HOW_I_BUILD_TEXT.paragraph && HOW_I_BUILD_TEXT.note);
 });
 
-test('HowIBuild renders copy and a static outlined tool grid from constants', () => {
-  const jsx = read(`${dir}/HowIBuild.jsx`);
+test('every tool sits in exactly one of the four layers', () => {
+  const layers = HOW_I_BUILD_TEXT.layers;
+  assert.deepEqual(layers.map((l) => l.index), ['L1', 'L2', 'L3', 'L4']);
+  const placed = layers.flatMap((l) => l.tools);
+  assert.equal(placed.length, HOW_I_BUILD_TEXT.tools.length, 'no tool twice');
+  assert.deepEqual(new Set(placed), new Set(HOW_I_BUILD_TEXT.tools.map((t) => t.id)), 'no tool left out');
+  for (const layer of layers) {
+    assert.ok(layer.name && layer.role, layer.id + ' has a name and a role');
+    assert.match(layer.tone, /^(lime|sky|peach|periwinkle)$/);
+  }
+});
+
+test('HowIBuild renders the copy and the layered stack from constants', () => {
+  const jsx = read(dir + '/HowIBuild.jsx');
 
   assert.match(jsx, /<section id="how-i-build" className="build" aria-labelledby="how-i-build-heading" data-section="how-i-build">/);
   assert.match(jsx, /<ChapterHeader index=\{HOW_I_BUILD_TEXT\.chapter\.index\}/);
   assert.match(jsx, /<h2 id="how-i-build-heading" className="build-title">\{HOW_I_BUILD_TEXT\.headline\}<\/h2>/);
   assert.match(jsx, /<p className="build-note">\{HOW_I_BUILD_TEXT\.note\}<\/p>/);
-  assert.match(jsx, /<ul className="build-grid" aria-label=\{HOW_I_BUILD_TEXT\.aria\.toolGrid\}>/);
-  assert.match(jsx, /<Card key=\{tool\.id\} as="li" variant="outlined" className="build-tool"/);
+  assert.match(jsx, /<ol className="build-stack" aria-label=\{HOW_I_BUILD_TEXT\.aria\.stack\}>/);
+  assert.match(jsx, /<Card key=\{layer\.id\} as="li" variant="outlined" className="build-layer">/);
+  assert.match(jsx, /<h3 className="build-layer__name">\{layer\.name\}<\/h3>/);
   assert.match(jsx, /<ToolIcon name=\{tool\.icon\} \/>/);
-  assert.ok(!/useState|useEffect|IntersectionObserver|<button|aria-pressed|sparkle/.test(jsx), 'static tiles, no reveal state');
+  assert.ok(!/useState|useEffect|IntersectionObserver|<button|aria-pressed|sparkle/.test(jsx), 'static, no reveal state');
   assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy');
 });
 
@@ -45,13 +58,14 @@ test('ToolIcons maps every tool to a real brand mark', () => {
   }
 });
 
-test('how-i-build.css is tokens and the spacing scale, with theme-safe monochrome marks', () => {
+test('how-i-build.css is tokens and the spacing scale, with pastel layer tabs and theme-safe monochrome marks', () => {
   const css = read(`${dir}/how-i-build.css`);
 
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no hex colors');
   assert.ok(!/var\(--(ref|color|ithx)-/.test(css), 'roles only');
   assert.ok(!/\b\d*\.?\d+rem\b/.test(css.replace(/font-size:[^;]+;/g, '').replace(/scroll-margin-top:[^;]+;/g, '')), 'spacing from the --space scale');
-  assert.match(css, /\.build-grid\s*\{[\s\S]*?repeat\(auto-fill, minmax\(min\(200px, 100%\), 1fr\)\)/);
+  assert.match(css, /\.build-layer__tools\s*\{[\s\S]*?repeat\(auto-fill, minmax\(min\(180px, 100%\), 1fr\)\)/);
+  assert.match(css, /\.build-layer__head\s*\{[\s\S]*?background: var\(--layer-bg\)/, 'each layer has a pastel tab');
   assert.match(css, /\.build-note\s*\{[\s\S]*?font-family: var\(--font-hand\)/);
   assert.match(css, /\.tool-icon--vercel,\s*\.tool-icon--github,\s*\.tool-icon--github-actions\s*\{\s*color: var\(--on-surface\)/, 'black marks follow the theme');
   assert.match(css, /\.tool-sub-icon--postman\s*\{/);
