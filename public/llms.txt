@@ -107,10 +107,10 @@ One-tap VPN with Smart route, free daily time and a Pro plan. No sign-up form; a
 - Platform: Android (in development)
 - Detail: https://solithx.com/projects/nextep-vpn
 
-### Advocate — Law Firm Companion
+### LawyerSaaS — Legal Practice & Case Management
 Cases, hearings with reminders, clients, tasks, billing and team chat for law firms, with role-based access per firm.
 - Platform: Android (in development)
-- Detail: https://solithx.com/projects/advocate
+- Detail: https://solithx.com/projects/lawyersaas
 
 ## Open-Source Flutter Packages
 

@@ -210,7 +210,7 @@ One-tap VPN with a live connection status, Smart route to the least busy locatio
 
 ---
 
-### Advocate
+### LawyerSaaS
 **Category:** Legal practice management
 **Platform:** Android
 **Status:** In development
@@ -218,7 +218,7 @@ One-tap VPN with a live connection status, Smart route to the least busy locatio
 
 A law-firm companion: case files with notes, timeline and documents; a hearing calendar with reminders that survive a phone restart; clients; tasks with comments; time sheets, expenses, invoices and payments; one-to-one team chat; legal research and compliance tracking; writing help on supported plans. Each firm has a private workspace and members see what their role allows.
 
-**Detail:** https://solithx.com/projects/advocate
+**Detail:** https://solithx.com/projects/lawyersaas
 
 ---
 

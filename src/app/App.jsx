@@ -30,7 +30,7 @@ export const routes = [
           '/projects/flutter_local_smart_notifications',
           '/projects/habit-tracker',
           '/projects/nextep-vpn',
-          '/projects/advocate',
+          '/projects/lawyersaas',
         ],
       },
       { path: '*', element: <NotFound /> },

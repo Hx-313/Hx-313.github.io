@@ -6,7 +6,7 @@ import { appPages, findAppPage } from '../src/data/appPages.js';
 import { APP_PAGE_TEXT } from '../src/core/constants/projects/appPageText.js';
 
 const read = (p) => readFileSync(resolve(p), 'utf8');
-const SLUGS = ['habit-tracker', 'nextep-vpn', 'advocate'];
+const SLUGS = ['habit-tracker', 'nextep-vpn', 'lawyersaas'];
 
 test('three app pages with complete, user-facing records', () => {
   assert.deepEqual(appPages.map((a) => a.id), SLUGS);
@@ -93,9 +93,9 @@ test('Habit Tracker carries the owner screens: onboarding, dashboard, then each 
   assert.ok(habit.screenshots.every((s) => !/dbg|debug/i.test(s.alt)), 'alt text describes the screen, not test data');
 });
 
-test('Advocate shows its real opening screen until more captures arrive', () => {
-  const advocate = findAppPage('advocate');
-  assert.deepEqual(advocate.screenshots.map((s) => s.src.split('/').pop()), ['screen-1.webp']);
+test('LawyerSaaS shows its real opening screen until more captures arrive', () => {
+  const lawyersaas = findAppPage('lawyersaas');
+  assert.deepEqual(lawyersaas.screenshots.map((s) => s.src.split('/').pop()), ['screen-1.webp']);
   const jsx = read('src/pages/projects/AppDetailPage.jsx');
   assert.match(jsx, /\{app\.screenshots\.length > 1 && <p className="app-screens__hint">/, 'the scroll hint only shows when there is something to scroll to');
 });
