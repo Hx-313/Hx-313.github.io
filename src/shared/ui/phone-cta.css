@@ -1,0 +1,68 @@
+/* Phone quick-contact actions: floating bottom right, beside the Welcome Center launcher (bottom left). */
+.phone-cta {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-out-expo);
+}
+
+/* Out of the way, out of the tab order and out of the accessibility tree until it is needed. */
+.phone-cta[data-visible='false'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--space-4));
+  pointer-events: none;
+}
+
+.phone-cta__start {
+  min-height: 48px;
+}
+
+.phone-cta__whatsapp {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  box-shadow: var(--lift-card);
+}
+
+.phone-cta__icon {
+  width: 22px;
+  height: 22px;
+}
+
+.phone-cta__whatsapp:active {
+  box-shadow: var(--lift-pressed);
+  transform: translateY(var(--lift-travel));
+}
+
+.phone-cta__whatsapp:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* From tablet up the header already carries the contact link and the email. */
+@media (min-width: 768px) {
+  .phone-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-cta {
+    transition: none;
+  }
+  .phone-cta[data-visible='false'] {
+    transform: none;
+  }
+}

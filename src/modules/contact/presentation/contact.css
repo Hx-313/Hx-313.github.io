@@ -299,6 +299,17 @@
   line-height: 1.5;
 }
 
+.contact-form__status:empty {
+  display: none;
+}
+
+/* A failed send is not a success colour: neutral surface with a strong outline. */
+.contact-form__status[data-state='failed'] {
+  border-color: var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
 .contact-form__status p {
   margin: 0;
 }
@@ -310,6 +321,102 @@
 .contact-form__status a {
   color: inherit;
   font-weight: var(--font-weight-semibold);
+}
+
+/* ── Client reviews (only rendered when there are real ones) ── */
+.contact-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.contact-reviews__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--on-surface-muted);
+}
+
+.contact-reviews__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.contact-review {
+  display: flex;
+  padding: var(--space-5);
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-lg);
+  background: var(--review-bg, var(--pastel-lime));
+  color: var(--on-pastel);
+  box-shadow: var(--lift-card);
+}
+
+.contact-review--2 { --review-bg: var(--pastel-sky); }
+.contact-review--3 { --review-bg: var(--pastel-peach); }
+
+.contact-review__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contact-review__rating {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+.contact-review__rating-rest {
+  opacity: 0.25;
+}
+
+.contact-review__quote {
+  margin: 0;
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.contact-review__by {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.contact-review__about,
+.contact-review__source {
+  color: var(--on-pastel-muted);
+}
+
+.contact-review__source {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+a.contact-review__source {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
+
+a.contact-review__source:focus-visible {
+  outline: 3px solid var(--on-pastel);
+  outline-offset: 2px;
 }
 
 /* ── Direct routes ─────────────────────────────────── */
@@ -377,6 +484,7 @@ a.contact-route:active {
 }
 
 .contact-route__name {
+  min-width: 44px;
   font-weight: var(--font-weight-semibold);
 }
 

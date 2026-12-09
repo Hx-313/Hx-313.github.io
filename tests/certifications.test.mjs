@@ -39,14 +39,16 @@ test('CertificationsSection renders one wall of credential cards from records an
 
   assert.match(jsx, /<section\s+id="certifications"\s+className="record"\s+aria-labelledby="certifications-heading"/);
   assert.match(jsx, /<ChapterHeader index=\{CERTIFICATIONS_TEXT\.chapter\.index\}/);
-  assert.match(jsx, /<ol className="record-list" aria-label=\{CERTIFICATIONS_TEXT\.aria\.list\}>/);
+  assert.match(jsx, /<ol id=\{LIST_ID\} className="record-list" aria-label=\{CERTIFICATIONS_TEXT\.aria\.list\}/);
   assert.match(jsx, /src=\{assetPath\(record\.preview\.thumb\)\}[\s\S]*?alt=\{record\.preview\.alt\}[\s\S]*?loading="lazy"/, 'each card shows its certificate, lazily');
   assert.match(jsx, /<a\s+className="record-card__link"\s+href=\{record\.document\.href\}\s+target="_blank"\s+rel="noreferrer"/);
   assert.match(jsx, /record-card__mark--\$\{record\.tone\}/);
   assert.match(jsx, /CERTIFICATIONS_TEXT\.status\[record\.status\]/);
   assert.match(jsx, /CERTIFICATIONS_TEXT\.tally\(/);
   assert.ok(!existsSync(resolve(dir + '/CertificationCard.jsx')) && !existsSync(resolve(dir + '/CertificationRail.jsx')), 'card rail retired');
-  assert.ok(!/<button|IntersectionObserver|Verified|Documented|View credential/.test(jsx), 'no controls, no literal copy');
+  assert.ok(!/IntersectionObserver|Verified|Documented|View credential/.test(jsx), 'no rail logic, no literal copy');
+  assert.deepEqual(jsx.match(/<button[^>]*className="([^"]+)"/g)?.length, 1, 'one control only');
+  assert.match(jsx, /<button type="button" className="record-more"/, 'the only control is the phone "show all" button (owner, 2026-12-09)');
 });
 
 test('certifications.css is a card wall on tokens with card states', () => {
@@ -62,4 +64,18 @@ test('certifications.css is a card wall on tokens with card states', () => {
   assert.match(css, /\.record-card__media img\s*\{[\s\S]*?object-fit: contain/, 'the whole certificate stays visible');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.ok(!/overflow-x:\s*auto|scroll-snap/.test(css), 'no horizontal rail');
+});
+
+test('phones open with the newest four credentials and a button shows the rest', () => {
+  const jsx = readFileSync(resolve('src/modules/home/presentation/certifications/CertificationsSection.jsx'), 'utf8');
+  const css = readFileSync(resolve('src/modules/home/presentation/certifications/certifications.css'), 'utf8');
+
+  assert.equal(CERTIFICATIONS_TEXT.showAll(12), 'Show all 12');
+  assert.match(jsx, /export const PHONE_PREVIEW_COUNT = 4;/);
+  assert.match(jsx, /<ol id=\{LIST_ID\} className="record-list"[^>]*data-expanded=\{expanded\}>/);
+  assert.match(jsx, /className="record-more" aria-expanded="false" aria-controls=\{LIST_ID\} onClick=\{\(\) => setExpanded\(true\)\}>/);
+  assert.match(jsx, /CERTIFICATIONS_TEXT\.showAll\(CERTIFICATION_RECORDS\.length\)/, 'the count comes from the records');
+  assert.match(jsx, /li:nth-child\(\$\{PHONE_PREVIEW_COUNT \+ 1\}\) a`\)\?\.focus\(\)/, 'focus moves to the first newly shown credential');
+  assert.match(css, /\.record-more \{\s*display: none;\s*\}/, 'no button from tablet up: every card shows');
+  assert.match(css, /@media \(max-width: 767px\) \{\s*\.record-list\[data-expanded='false'\] > li:nth-child\(n \+ 5\) \{\s*display: none;/, 'only phones collapse the list');
 });

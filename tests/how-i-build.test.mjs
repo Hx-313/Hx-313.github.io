@@ -48,10 +48,18 @@ test('HowIBuild renders the copy and the layered stack from constants', () => {
 test('ToolIcons maps every tool to a real brand mark', () => {
   const icons = read(`${dir}/ToolIcons.jsx`);
 
-  assert.match(icons, /from 'react-icons\/si'/);
-  assert.match(icons, /function FirebaseLogo/);
-  assert.match(icons, /function SlackLogo/);
+  const sprite = read('public/assets/tool-icons.svg');
+  const generator = read('scripts/tool-icons.mjs');
+  const drawn = (id) => sprite.includes(`<symbol id="${id}" viewBox=`);
+
+  // The marks live in one sprite file, so their path data is not in the home page's JavaScript.
+  assert.ok(!/react-icons/.test(icons.replace(/\/\/.*$/gm, '')), 'no icon library in the home bundle');
+  assert.match(icons, /assetPath\('\/assets\/tool-icons\.svg'\)/);
+  assert.ok(icons.includes('<use href={`${SPRITE}#${id}`} />'), 'each mark references its sprite symbol');
   assert.match(icons, /function PostmanInsomniaLogo/);
+  assert.match(generator, /from 'react-icons\/si'/, 'the sprite is generated from real brand marks');
+  for (const id of ['postman', 'insomnia', 'firebase', 'slack']) assert.ok(drawn(id), `${id} is in the sprite`);
+  for (const tool of HOW_I_BUILD_TEXT.tools) assert.ok(drawn(tool.icon), `${tool.icon} is drawn in the sprite`);
   for (const tool of HOW_I_BUILD_TEXT.tools) {
     const token = tool.icon.includes('-') ? `['"]${tool.icon}['"]\\s*:` : `\\b${tool.icon}:`;
     assert.match(icons, new RegExp(token), `${tool.icon} has a brand icon mapping`);

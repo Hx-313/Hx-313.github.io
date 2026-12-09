@@ -225,3 +225,10 @@
     gap: var(--space-6);
   }
 }
+
+/* Phone: wider, shorter pictures so four cards take less scrolling. */
+@media (max-width: 767px) {
+  .work-card .ui-card__media {
+    aspect-ratio: 16 / 9;
+  }
+}

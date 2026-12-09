@@ -377,6 +377,9 @@
   .hero { padding-top: var(--space-6); }
   .hero-stage { gap: var(--space-10) var(--space-6); }
   .hero-content { gap: var(--space-5); }
+  /* Profile facts two by two instead of four stacked rows. */
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-fact { padding: var(--space-4) var(--space-3); }
 }
 
 @media (min-width: 768px) {

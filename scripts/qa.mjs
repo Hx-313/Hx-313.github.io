@@ -8,7 +8,9 @@ import { extname, join, relative, sep } from 'node:path';
 import { chromium } from 'playwright';
 
 const DIST = 'dist';
-const ORIGIN = 'http://qa.local';
+// A .localhost name resolves at once. The old `qa.local` took about 2 s to resolve on Windows (mDNS),
+// which was added to every page's first LCP reading and made all of them look over budget.
+const ORIGIN = 'http://qa.localhost';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.ico': 'image/x-icon' };
 
 function* pages(dir) {

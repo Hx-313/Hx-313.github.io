@@ -11,6 +11,14 @@ export const contactLinks = Object.freeze({
   phone: 'tel:+923475662750',
 });
 
+// Direct sending for the contact form, through Web3Forms (https://web3forms.com).
+// The access key is public by design: all it allows is posting a message to the owner's inbox.
+// While it is empty the form opens an email draft instead, as it did before.
+export const contactFormService = Object.freeze({
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '',
+});
+
 export const wosLinks = Object.freeze({
   adminPanel: 'https://onlineorder.pk/wos/admin',
   epos: 'https://onlineorder.pk/epos',

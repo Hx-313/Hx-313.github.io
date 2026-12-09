@@ -140,3 +140,64 @@ test('the form accepts a prefilled service, shows it, and carries it into the em
   assert.match(url, /Project type: Mobile app\nService: App Revamping/);
   assert.doesNotMatch(decodeURIComponent(buildMailtoUrl({ email: 'a@b.co' })), /Service:/, 'no service line unless one was picked');
 });
+
+test('the contact form can send directly and falls back to an email draft', async () => {
+  const { contactFormService } = await import('../src/core/constants/links.js');
+  const { buildFormPayload, sendContactForm, canSendDirectly } = await import('../src/modules/contact/application/useContactForm.js');
+  const hook = fs.readFileSync(path.resolve('src/modules/contact/application/useContactForm.js'), 'utf8');
+  const form = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactForm.jsx'), 'utf8');
+
+  assert.equal(contactFormService.endpoint, 'https://api.web3forms.com/submit');
+  assert.equal(canSendDirectly, Boolean(contactFormService.accessKey), 'direct sending is on only when a key is set');
+
+  const data = { name: ' Grace ', email: 'grace@example.com', category: 'Mobile app', service: 'App Revamping', message: '' };
+  const payload = buildFormPayload(data);
+  assert.equal(payload.email, 'grace@example.com');
+  assert.equal(payload.name, 'Grace');
+  assert.equal(payload.project_type, 'Mobile app');
+  assert.equal(payload.service, 'App Revamping');
+  assert.match(payload.subject, /App Revamping — Grace$/, 'the subject names the service');
+  assert.ok(payload.message.length > 0, 'an empty message still sends a readable line');
+  assert.ok(!('service' in buildFormPayload({ email: 'a@b.co' })), 'empty optional fields are left out');
+
+  let request;
+  const ok = async (url, init) => { request = { url, init }; return { ok: true, json: async () => ({ success: true }) }; };
+  assert.equal(await sendContactForm(data, { fetchImpl: ok }), true);
+  assert.equal(request.url, contactFormService.endpoint);
+  assert.equal(request.init.method, 'POST');
+  assert.equal(JSON.parse(request.init.body).email, 'grace@example.com');
+  assert.equal(await sendContactForm(data, { fetchImpl: async () => ({ ok: true, json: async () => ({ success: false }) }) }), false, 'the service must confirm');
+  assert.equal(await sendContactForm(data, { fetchImpl: async () => ({ ok: false, json: async () => ({}) }) }), false);
+  assert.equal(await sendContactForm(data, { fetchImpl: async () => { throw new Error('offline'); } }), false, 'a network error never throws');
+
+  assert.match(hook, /if \(!canSendDirectly\) \{\s*setStatus\('draft'\);\s*window\.location\.href = buildMailtoUrl\(formData\);/, 'no key: the email draft opens, as before');
+  assert.match(hook, /if \(formData\.website\) \{\s*setStatus\('sent'\);/, 'a filled honeypot sends nothing');
+  assert.match(hook, /draftUrl = status === 'failed' \? buildMailtoUrl\(formData\) : ''/, 'a failed send offers the same message as a draft');
+  assert.match(form, /disabled=\{isSending\} aria-busy=\{isSending\}/, 'no double submit');
+  assert.match(form, /className="contact-form__status" role="status" aria-live="polite" data-state=\{status\}/, 'the result is announced');
+  assert.match(form, /<a href=\{draftUrl\}>\{form\.failedAction\}<\/a>/);
+  assert.match(form, /<div hidden>\s*<label htmlFor="contact-website">[\s\S]*?name="website"[\s\S]*?tabIndex=\{-1\}/, 'honeypot is never shown or focusable');
+});
+
+test('client reviews are data-driven and stay hidden until there are real ones', async () => {
+  const { reviews } = await import('../src/data/reviews.js');
+  const data = fs.readFileSync(path.resolve('src/data/reviews.js'), 'utf8');
+  const jsx = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactReviews.jsx'), 'utf8');
+  const section = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactSection.jsx'), 'utf8');
+
+  assert.ok(Object.isFrozen(reviews));
+  assert.match(data, /REAL REVIEWS ONLY/, 'the data file says what may go in it');
+  for (const review of reviews) {
+    assert.ok(review.id && review.quote && review.name && review.source, `${review.id} has a quote, a name and a source`);
+    if (review.rating !== undefined) assert.ok(Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5);
+    if (review.sourceUrl) assert.match(review.sourceUrl, /^https:\/\//);
+  }
+  assert.equal(new Set(reviews.map((review) => review.id)).size, reviews.length, 'ids are unique');
+
+  assert.match(jsx, /if \(reviews\.length === 0\) return null;/, 'nothing renders while the list is empty');
+  assert.match(jsx, /<blockquote className="contact-review__quote">\{review\.quote\}<\/blockquote>/);
+  assert.match(jsx, /role="img" aria-label=\{text\.ratingAria\(rating\)\}/, 'stars have a text equivalent');
+  const { CONTACT_TEXT: text } = await import('../src/core/constants/contact/contactText.js');
+  assert.equal(text.reviews.ratingAria(5), 'Rated 5 out of 5');
+  assert.ok(section.indexOf('<ContactReviews') < section.indexOf('<ContactForm'), 'reviews sit right above the form');
+});

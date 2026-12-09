@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { CERTIFICATIONS_TEXT } from '../../../../core/constants/certifications/certificationsText.js';
 import { CERTIFICATION_RECORDS } from './certificationsData.js';
 import { assetPath } from '../../../../shared/assetPath.js';
@@ -9,9 +10,21 @@ const TALLY = CERTIFICATIONS_TEXT.tally(
   CERTIFICATION_RECORDS.filter((record) => record.category === 'personal').length,
 );
 
+const LIST_ID = 'certifications-list';
+// Phones show this many cards until the visitor asks for the rest (see certifications.css).
+export const PHONE_PREVIEW_COUNT = 4;
+
 // Chapter 05: one chronological wall of credential cards. Each card shows the certificate itself.
 // Certifications and personal achievements share the list, told apart by the kind chip, never split.
 export default function CertificationsSection() {
+  const [expanded, setExpanded] = useState(false);
+
+  // Once the rest is shown, focus the first newly shown credential so keyboard users carry on from there
+  // (the button they pressed is gone).
+  useEffect(() => {
+    if (expanded) document.querySelector(`#${LIST_ID} > li:nth-child(${PHONE_PREVIEW_COUNT + 1}) a`)?.focus();
+  }, [expanded]);
+
   return (
     <section
       id="certifications"
@@ -34,7 +47,7 @@ export default function CertificationsSection() {
           </div>
         </div>
 
-        <ol className="record-list" aria-label={CERTIFICATIONS_TEXT.aria.list}>
+        <ol id={LIST_ID} className="record-list" aria-label={CERTIFICATIONS_TEXT.aria.list} data-expanded={expanded}>
           {CERTIFICATION_RECORDS.map((record) => (
             <li key={record.id} className="record-card" data-kind={record.category}>
               <div className="record-card__media">
@@ -78,6 +91,12 @@ export default function CertificationsSection() {
             </li>
           ))}
         </ol>
+
+        {!expanded && CERTIFICATION_RECORDS.length > PHONE_PREVIEW_COUNT ? (
+          <button type="button" className="record-more" aria-expanded="false" aria-controls={LIST_ID} onClick={() => setExpanded(true)}>
+            {CERTIFICATIONS_TEXT.showAll(CERTIFICATION_RECORDS.length)} <span aria-hidden="true">↓</span>
+          </button>
+        ) : null}
       </div>
     </section>
   );
