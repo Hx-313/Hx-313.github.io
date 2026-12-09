@@ -1,4 +1,5 @@
 import { packageLinks } from '../core/constants/links.js';
+import { assetPath } from '../shared/assetPath.js';
 import pubStats from './pubStats.json' with { type: 'json' };
 
 // Open-source Flutter packages published on pub.dev. Each record is a `kind: 'package'` project
@@ -7,6 +8,10 @@ import pubStats from './pubStats.json' with { type: 'json' };
 // Copy here is original: it describes the package, it does not reproduce the README.
 
 const stats = (pubName) => pubStats.packages[pubName];
+
+// Decorative 3D art for the package card (no screenshots exist for a library): first image is the
+// large centre piece, then left and right. Microsoft Fluent UI Emoji, MIT: public/assets/packages/art/LICENSE.txt.
+const art = (...names) => Object.freeze(names.map((name) => assetPath(`/assets/packages/art/${name}.webp`)));
 
 export const packages = [
   {
@@ -17,6 +22,7 @@ export const packages = [
     type: 'Open source · Dart',
     status: 'published',
     tone: 'lime',
+    art: art('loudspeaker', 'chart_increasing', 'money_bag'),
     summary:
       'Lifecycle-safe Google Mobile Ads for Flutter: consent, age policy, Remote Config and ready-made ad widgets behind one bootstrap call.',
     description:
@@ -68,6 +74,7 @@ export const packages = [
   },
   {
     id: 'smart_inapp_purchase',
+    art: art('unlocked', 'credit_card', 'gem_stone'),
     kind: 'package',
     name: 'smart_inapp_purchase',
     category: 'Billing · Flutter package',
@@ -132,6 +139,7 @@ export const packages = [
     type: 'Open source · Dart',
     status: 'published',
     tone: 'sky',
+    art: art('bell', 'spiral_calendar', 'alarm_clock'),
     summary:
       'Local notifications and reminders for Flutter with exact timing, wall-clock or instant scheduling, action routing and typed results.',
     description:

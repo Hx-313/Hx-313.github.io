@@ -14,6 +14,7 @@ import Card from '../../shared/ui/Card.jsx';
 import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
 import Pill from '../../shared/ui/Pill.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
+import breakable from '../../shared/ui/breakable.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
@@ -107,7 +108,7 @@ function ProjectDetails({ project }) {
   );
 }
 
-// Packages have no screenshots: the media slot carries the pub name and live version instead.
+// Packages have no screenshots: the media slot carries decorative 3D art, the pub name and live version.
 function CardMedia({ project }) {
   if (project.image) {
     return (
@@ -129,10 +130,17 @@ function CardMedia({ project }) {
   }
   return (
     <div className={`ui-card__media archive-card__media archive-card__media--${project.tone} archive-card__media--mark`} aria-hidden="true">
+      {project.art ? (
+        <div className="archive-card__art">
+          {project.art.map((src, index) => (
+            <img key={src} className={`archive-card__art-img archive-card__art-img--${index + 1}`} src={src} alt="" width="256" height="256" loading="lazy" decoding="async" />
+          ))}
+        </div>
+      ) : null}
       <span className="archive-card__mark-kicker">
         {PROJECTS_PAGE_TEXT.card.pub} · v{project.stats.version}
       </span>
-      <span className="archive-card__mark">{project.name}</span>
+      <span className="archive-card__mark">{breakable(project.name)}</span>
     </div>
   );
 }
@@ -148,7 +156,7 @@ function ProjectCard({ project, position, total }) {
           <Tag tone={project.tone}>{project.category}</Tag>
           {project.status === 'in-development' && <Tag>{PROJECTS_PAGE_TEXT.card.inDevelopment}</Tag>}
         </p>
-        <h3 id={`${project.id}-title`} className="archive-card__title">{project.name}</h3>
+        <h3 id={`${project.id}-title`} className="archive-card__title">{breakable(project.name)}</h3>
         <p className="archive-card__text">{project.summary}</p>
         <ProjectMeta project={project} />
         <ProjectDetails project={project} />

@@ -32,7 +32,7 @@ export function useTheme() {
     const updateThemeColor = () => {
       const resolvedTheme = theme === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : theme;
       root.style.colorScheme = resolvedTheme;
-      const background = getComputedStyle(root).getPropertyValue('--color-background').trim();
+      const background = getComputedStyle(root).getPropertyValue('--surface').trim();
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
     };
 
