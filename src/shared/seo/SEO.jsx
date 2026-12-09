@@ -13,7 +13,7 @@ export default function SEO({
   const { pathname } = useLocation();
   const canonicalPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
   const canonicalUrl = `https://solithx.com${canonicalPath || '/'}`;
-  const shareImageUrl = 'https://solithx.com/og-image.svg';
+  const shareImageUrl = 'https://solithx.com/og-image.png';
   const allSchemas = [
     ...(schema ? [schema] : []),
     ...(schemas ?? []),
@@ -29,6 +29,7 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={shareImageUrl} />
+      <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={imageAlt ?? title} />
