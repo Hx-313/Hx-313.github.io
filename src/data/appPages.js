@@ -3,7 +3,7 @@ import { assetPath } from '../shared/assetPath.js';
 // App detail pages built on the full template (PROJECT pages, /projects/<slug>).
 // Copy is written for people who would use the app: what it does and why it helps.
 // Owner rule (2026-12-09): no architecture, stack internals or implementation detail here.
-// `screenshots` stays empty until the owner supplies real screens; the section hides when empty.
+// `screenshots` holds the owner's real screens (system bars cropped, any IP masked); the section hides when empty.
 // Each record also carries the archive-card fields (summary, role, tech, tools, image) used on /projects.
 
 export const appPages = [
@@ -135,7 +135,13 @@ export const appPages = [
       { question: 'Can I move my account to a new phone?', answer: 'Yes. Scan a QR code or enter a short transfer code on the new phone, or use your recovery code.' },
       { question: 'When can I download it?', answer: 'It is in development for Android. This page will link to the store listing once it is released.' },
     ],
-    screenshots: [],
+    screenshots: [
+      { src: assetPath('/assets/nextep-vpn/screen-1.webp'), width: 540, height: 1090, alt: 'Welcome screen: private with one tap, showing encrypted, IP hidden and safe on public Wi-Fi.' },
+      { src: assetPath('/assets/nextep-vpn/screen-2.webp'), width: 540, height: 1090, alt: 'Welcome screen: fast servers everywhere, with the quickest location picked automatically and options to transfer or recover an account.' },
+      { src: assetPath('/assets/nextep-vpn/screen-3.webp'), width: 540, height: 1090, alt: 'Setup complete: your private connection is ready to go.' },
+      { src: assetPath('/assets/nextep-vpn/screen-4.webp'), width: 540, height: 1090, alt: 'Home screen before connecting: a large power button, the location picker and 20 minutes of free time today.' },
+      { src: assetPath('/assets/nextep-vpn/screen-5.webp'), width: 540, height: 1090, alt: 'Home screen while connected: protected, with the session timer running.' },
+    ],
     storeLinks: {},
     related: ['habit-tracker', 'advocate'],
   },

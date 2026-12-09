@@ -21,6 +21,10 @@ test('three app pages with complete, user-facing records', () => {
     assert.ok(app.audience.length >= 3 && app.trust.length >= 3 && app.faq.length >= 3);
     assert.ok(app.platforms.length > 0 && app.languages && app.pricing && app.role);
     assert.ok(Array.isArray(app.screenshots), 'screenshots is a list (owner supplies them)');
+    for (const shot of app.screenshots) {
+      assert.ok(existsSync(resolve(`public${shot.src}`)), `${shot.src} exists`);
+      assert.ok(shot.width && shot.height && shot.alt.length > 20, `${shot.src} declares size and a descriptive alt`);
+    }
     for (const asset of [app.image, app.logo, app.spotlight?.image].filter(Boolean)) {
       assert.ok(existsSync(resolve(`public${asset}`)), `${asset} exists`);
     }
@@ -59,6 +63,7 @@ test('AppDetailPage template: hero with glance panel, sections, schemas, copy fr
   assert.match(jsx, /<dl className="app-glance">/);
   assert.match(jsx, /\{app\.screenshots\.length > 0 && \(/, 'the screens section hides until screenshots exist');
   assert.match(jsx, /\{app\.spotlight && \(/);
+  assert.match(jsx, /<ul className="app-screens" aria-label=\{shotsText\.aria\} tabIndex=\{0\}>/, 'the screens strip scrolls by keyboard');
   assert.match(jsx, /<details key=\{question\} className="app-faq__item">/);
   assert.match(jsx, /softwareAppSchema\(/);
   assert.match(jsx, /faqSchema\(app\.faq\)/);
@@ -75,4 +80,9 @@ test('AppDetailPage template: hero with glance panel, sections, schemas, copy fr
   assert.ok(!/\b\d*\.?\d+rem\b/.test(css.replace(/font-size:[^;]+;/g, '')), 'spacing from the --space scale');
   assert.match(css, /\.app-faq__question \{[\s\S]*?min-height: 56px/);
   assert.match(css, /@media \(min-width: 960px\)[\s\S]*?\.app-hero \{\s*grid-template-columns/);
+});
+
+test('Nextep VPN carries the owner screens, in flow order', () => {
+  const nextep = findAppPage('nextep-vpn');
+  assert.deepEqual(nextep.screenshots.map((s) => s.src.split('/').pop()), ['screen-1.webp', 'screen-2.webp', 'screen-3.webp', 'screen-4.webp', 'screen-5.webp']);
 });

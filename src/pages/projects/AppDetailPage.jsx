@@ -133,7 +133,7 @@ export default function AppDetailPage({ app }) {
         {app.screenshots.length > 0 && (
           <Section id="app-screens" title={sections.screenshots}>
             <p className="app-screens__hint">{shotsText.hint}</p>
-            <ul className="app-screens" aria-label={shotsText.aria}>
+            <ul className="app-screens" aria-label={shotsText.aria} tabIndex={0}>
               {app.screenshots.map((shot) => (
                 <li key={shot.src} className="app-screens__item">
                   <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
