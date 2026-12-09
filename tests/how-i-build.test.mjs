@@ -7,10 +7,10 @@ import { HOW_I_BUILD_TEXT } from '../src/core/constants/how-i-build/howIBuildTex
 const dir = 'src/modules/home/presentation/how-i-build';
 const read = (p) => readFileSync(resolve(p), 'utf8');
 
-test('HOW_I_BUILD_TEXT lists fifteen tools with a kind and a brand mark each', () => {
+test('HOW_I_BUILD_TEXT lists twenty tools with a kind and a brand mark each', () => {
   assert.equal(HOW_I_BUILD_TEXT.chapter.index, '06');
-  assert.equal(HOW_I_BUILD_TEXT.tools.length, 15);
-  assert.equal(new Set(HOW_I_BUILD_TEXT.tools.map((t) => t.id)).size, 15);
+  assert.equal(HOW_I_BUILD_TEXT.tools.length, 20);
+  assert.equal(new Set(HOW_I_BUILD_TEXT.tools.map((t) => t.id)).size, 20);
   for (const tool of HOW_I_BUILD_TEXT.tools) {
     assert.ok(tool.name && tool.kind && tool.icon, `${tool.id} is complete`);
     assert.ok(Object.isFrozen(tool));

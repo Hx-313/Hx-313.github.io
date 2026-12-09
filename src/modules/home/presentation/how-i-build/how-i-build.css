@@ -213,6 +213,10 @@
 
 .tool-icon--flutter { color: var(--icon-brand-flutter); }
 .tool-icon--android { color: var(--icon-brand-android); }
+.tool-icon--jetpack-compose { color: var(--icon-brand-compose); }
+.tool-icon--postgresql { color: var(--icon-brand-postgresql); }
+.tool-icon--docker { color: var(--icon-brand-docker); }
+.tool-icon--cloudflare { color: var(--icon-brand-cloudflare); }
 .tool-icon--nodejs { color: var(--icon-brand-nodejs); }
 .tool-icon--mongodb { color: var(--icon-brand-mongodb); }
 .tool-icon--mysql { color: var(--icon-brand-mysql); }
@@ -225,6 +229,11 @@
 .tool-icon--vercel,
 .tool-icon--github,
 .tool-icon--github-actions {
+  color: var(--on-surface);
+}
+
+/* Express is a black wordmark too. */
+.tool-icon--express {
   color: var(--on-surface);
 }
 

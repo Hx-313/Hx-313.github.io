@@ -215,6 +215,10 @@
   --icon-brand-slack-blue: #36C5F0;
   --icon-brand-slack-green: #2EB67D;
   --icon-brand-slack-yellow: #ECB22E;
+  --icon-brand-compose: #4285F4;
+  --icon-brand-postgresql: #4169E1;
+  --icon-brand-docker: #2496ED;
+  --icon-brand-cloudflare: #F38020;
   --social-brand-github: #181717;
   --social-brand-linkedin: #0A66C2;
   --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
