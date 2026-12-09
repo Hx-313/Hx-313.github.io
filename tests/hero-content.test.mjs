@@ -94,3 +94,60 @@ test('each punchline word is its own highlight: two colours, with a gap when the
   assert.match(mark, /background:\s*var\(--pastel-lime\)/);
   assert.match(css, /\.hero-title__mark--2 \{[^}]*background:\s*var\(--pastel-pink\)/, 'second word has its own colour');
 });
+
+test('the hero says who is speaking and backs the claim with key numbers', async () => {
+  const { ABOUT_TEXT } = await import('../src/core/constants/about/aboutText.js');
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+
+  assert.equal(HERO_TEXT.intro.name, ABOUT_TEXT.credit.name, 'one source for the name');
+  assert.deepEqual(HERO_TEXT.kpis.slice(0, 3), [...ABOUT_TEXT.stats], 'hero numbers are the About stats, so they cannot disagree');
+  const packageCount = (read('src/data/packages.js').match(/^\s+kind: 'package',/gm) || []).length;
+  assert.equal(Number(HERO_TEXT.kpis.find((kpi) => kpi.id === 'packages').value), packageCount, 'package count matches packages.js');
+
+  assert.ok(content.indexOf('hero-intro') < content.indexOf('hero-kicker'), 'name comes before the role and the claim');
+  assert.match(content, /\{HERO_TEXT\.intro\.lead\} <strong>\{HERO_TEXT\.intro\.name\}<\/strong>/);
+  assert.ok(content.indexOf('hero-actions') < content.indexOf('hero-kpis'), 'numbers sit right under the buttons');
+  assert.match(content, /<dl className="hero-kpis" aria-label=\{HERO_TEXT\.aria\.kpis\}/);
+  assert.match(content, /HERO_TEXT\.kpis\.map/);
+  assert.match(css, /\.hero-kpis \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, '2×2 on phones');
+  assert.match(css, /@media \(min-width: 600px\) \{\s*\.hero-kpis \{\s*grid-template-columns: repeat\(4/, 'one row from 600px');
+});
+
+test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibly', async () => {
+  const { ABOUT_TEXT } = await import('../src/core/constants/about/aboutText.js');
+  const { crewBubble, CREW_CHAT_STATIC } = await import('../src/modules/home/presentation/hero/useCrewChat.js');
+  const hero = read('src/modules/home/presentation/hero/Hero.jsx');
+  const hook = read('src/modules/home/presentation/hero/useCrewChat.js');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+  const { chat } = HERO_TEXT.crew;
+
+  assert.ok(chat.length >= 4 && chat.length % 2 === 0, 'an even number of lines');
+  chat.forEach((line, i) => {
+    assert.equal(line.who, i % 2 === 0 ? 'dash' : 'aero', 'they take turns, Dash first');
+    assert.ok(line.text.length <= 42, `short enough for a bubble: ${line.text}`);
+  });
+  assert.ok(chat[0].text.includes(ABOUT_TEXT.credit.name), 'the first line says the name');
+  for (const stat of ABOUT_TEXT.stats.slice(0, 2)) {
+    assert.ok(chat.some((line) => line.text.includes(stat.value)), `quotes the real ${stat.id} number`);
+  }
+
+  // Which bubble shows what, for each step of the conversation.
+  assert.deepEqual(crewBubble(chat, -1, 'dash'), { text: '', visible: false }, 'nobody speaks before the first line');
+  assert.deepEqual(crewBubble(chat, 0, 'dash'), { text: chat[0].text, visible: true });
+  assert.deepEqual(crewBubble(chat, 1, 'dash'), { text: chat[0].text, visible: false }, 'keeps its text while fading out');
+  assert.deepEqual(crewBubble(chat, 1, 'aero'), { text: chat[1].text, visible: true });
+  assert.deepEqual(crewBubble(chat, CREW_CHAT_STATIC, 'aero'), { text: chat[1].text, visible: true }, 'reduced motion: opening lines, no cycling');
+
+  assert.match(hero, /<span className=\{`hero-bubble hero-bubble--\$\{who\}`\} data-visible=\{visible\} aria-hidden="true">/, 'decorative: the facts are real text in the hero');
+  assert.match(hero, /useCrewChat\(stageRef, chat\.length\)/);
+  assert.match(hook, /prefers-reduced-motion: reduce/);
+  assert.match(hook, /new IntersectionObserver/, 'stops when the hero is off screen');
+  assert.match(hook, /visibilitychange/, 'stops in a background tab');
+  assert.ok(!/setInterval/.test(hook), 'no free-running interval');
+  const outsideEffect = hook.slice(0, hook.indexOf('useEffect(() => {'));
+  assert.ok(!/window\.|document\./.test(outsideEffect), 'browser APIs only inside the effect (SSR-safe)');
+  const bubbleRule = css.match(/\.hero-bubble \{[^}]*\}/)[0];
+  assert.match(bubbleRule, /transition:\s*opacity[^;]*,\s*transform[^;]*;/, 'only opacity and transform move');
+  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*\.hero-bubble \{ transition: none; \}/);
+});

@@ -1,17 +1,34 @@
+import { useRef } from 'react';
 import HeroContent from './HeroContent.jsx';
 import HeroProof from './HeroProof.jsx';
 import { HERO_TEXT } from '../../../../core/constants/hero/heroText.js';
 import { Dash, Aero } from '../../../../shared/mascots/index.js';
 import { WELCOME_OPEN_EVENT } from '../../../welcome/domain/welcomeFlow.js';
+import { crewBubble, useCrewChat } from './useCrewChat.js';
 import './hero.css';
 
 const openWelcome = () => window.dispatchEvent(new Event(WELCOME_OPEN_EVENT));
+const { chat } = HERO_TEXT.crew;
+
+// One speech bubble per mascot. Decorative: the name and numbers it mentions are real text in the hero.
+function CrewBubble({ who, index }) {
+  const { text, visible } = crewBubble(chat, index, who);
+  return (
+    <span className={`hero-bubble hero-bubble--${who}`} data-visible={visible} aria-hidden="true">
+      {text}
+    </span>
+  );
+}
 
 export default function Hero() {
+  const stageRef = useRef(null);
+  const chatIndex = useCrewChat(stageRef, chat.length);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-stage">
+      <div className="hero-stage" ref={stageRef}>
         <div className="hero-crew hero-crew--dash" data-hero-enter style={{ '--hero-enter-delay': '120ms' }}>
+          <CrewBubble who="dash" index={chatIndex} />
           <button type="button" className="hero-crew__button" aria-label={HERO_TEXT.crew.aria} onClick={openWelcome}>
             <Dash expression="pointing" size={240} className="hero-crew__mascot" />
           </button>
@@ -26,6 +43,7 @@ export default function Hero() {
         <HeroContent />
 
         <div className="hero-crew hero-crew--aero" aria-hidden="true" data-hero-enter style={{ '--hero-enter-delay': '200ms' }}>
+          <CrewBubble who="aero" index={chatIndex} />
           <Aero expression="happy" size={240} className="hero-crew__mascot" />
         </div>
       </div>

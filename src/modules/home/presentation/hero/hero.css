@@ -51,6 +51,55 @@
   height: auto;
 }
 
+/* Speech bubbles: the crew take turns above their heads. Only opacity and transform change. */
+.hero-bubble {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  z-index: var(--z-raised);
+  width: max-content;
+  max-width: min(220px, 46vw);
+  padding: var(--space-2) var(--space-3);
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-md);
+  background: var(--bubble-bg, var(--pastel-lime));
+  color: var(--on-pastel);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, var(--space-2)) scale(0.9);
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.hero-bubble[data-visible='true'] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.hero-bubble--aero { --bubble-bg: var(--pastel-sky); }
+
+/* Tail pointing down at the speaker. */
+.hero-bubble::after {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-2) * -1 + 1px);
+  width: var(--space-3);
+  height: var(--space-3);
+  border-right: var(--stroke) solid var(--on-pastel);
+  border-bottom: var(--stroke) solid var(--on-pastel);
+  border-bottom-right-radius: var(--space-1);
+  background: var(--bubble-bg, var(--pastel-lime));
+  content: '';
+  transform: translateX(-50%) rotate(45deg);
+}
+
 .hero-note {
   position: absolute;
   left: 50%;
@@ -81,6 +130,18 @@
   align-items: center;
   gap: var(--space-6);
   text-align: center;
+}
+
+/* The name sits close to the role pill under it: one "who" block above the claim. */
+.hero-intro {
+  margin: 0 0 calc(var(--space-3) * -1);
+  font-size: var(--text-lead);
+  color: var(--on-surface-muted);
+}
+
+.hero-intro strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--on-surface);
 }
 
 .hero-kicker {
@@ -141,6 +202,74 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
+}
+
+/* ── Key numbers: the claim, backed up ─────────────── */
+/* The 1px grid gap over the outline colour draws the dividers for both the 2×2 and the 4×1 layout. */
+.hero-kpis {
+  width: 100%;
+  max-width: 640px;
+  margin: var(--space-2) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--outline-variant);
+  overflow: hidden;
+}
+
+/* Number first, label under it; the dl keeps label-then-value order for assistive tech. */
+.hero-kpi {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background: var(--surface-raised);
+}
+
+.hero-kpi dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1.35;
+  color: var(--on-surface-muted);
+  text-wrap: balance;
+}
+
+.hero-kpi dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+
+/* A colour tick per number, in the same pastels as the rest of the page. */
+.hero-kpi dd::after {
+  width: var(--space-8);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--kpi-accent, var(--pastel-lime));
+  content: '';
+}
+
+.hero-kpi--2 { --kpi-accent: var(--pastel-pink); }
+.hero-kpi--3 { --kpi-accent: var(--pastel-sky); }
+.hero-kpi--4 { --kpi-accent: var(--pastel-yellow); }
+
+@media (min-width: 600px) {
+  .hero-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* ── Proof: facts and shipped apps ─────────────────── */
@@ -225,6 +354,18 @@
 }
 
 /* ── Breakpoints ───────────────────────────────────── */
+/* Crew above the headline (below 1024px): keep room over their heads for the speech bubbles. */
+@media (max-width: 1023px) {
+  .hero-stage { padding-top: var(--space-12); }
+}
+
+/* Phone: tighter stack, so the name line does not push the buttons off the opening screen. */
+@media (max-width: 767px) {
+  .hero { padding-top: var(--space-6); }
+  .hero-stage { gap: var(--space-10) var(--space-6); }
+  .hero-content { gap: var(--space-5); }
+}
+
 @media (min-width: 768px) {
   .hero-stage { gap: var(--space-12) var(--space-6); }
   .hero-fact + .hero-fact { border-left: 1px solid var(--outline-variant); }
@@ -249,4 +390,5 @@
   }
   .hero-crew__button,
   .hero-crew__button:hover { transition: none; transform: none; }
+  .hero-bubble { transition: none; }
 }
