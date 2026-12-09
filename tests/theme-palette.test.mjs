@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const tokensCss = readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8');
@@ -94,5 +94,20 @@ test('theme-color meta stays in sync with the theme hook', () => {
   const indexHtml = readFileSync(resolve('index.html'), 'utf8');
   assert.match(useThemeJs, /meta\[name="theme-color"\]/);
   assert.match(indexHtml, /<meta name="theme-color" content="#F6F5F0"/);
-  assert.match(indexHtml, /family=Bricolage\+Grotesque/);
+});
+
+test('fonts are self-hosted: preloaded, declared in tokens, licensed, nothing from Google', () => {
+  const indexHtml = readFileSync(resolve('index.html'), 'utf8');
+  const tokens = readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8');
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(indexHtml + tokens), 'no Google Fonts requests');
+  for (const file of ['bricolage-grotesque-v10-latin.woff2', 'geist-v5-latin.woff2']) {
+    assert.ok(indexHtml.includes(`<link rel="preload" href="%BASE_URL%fonts/${file}" as="font" type="font/woff2" crossorigin />`), `${file} preloaded`);
+  }
+  const urls = [...tokens.matchAll(/url\("\/fonts\/([^"]+)"\)/g)].map((m) => m[1]);
+  assert.equal(urls.length, 8, 'four families x Latin and Latin-Extended');
+  for (const file of urls) assert.ok(existsSync(resolve('public/fonts', file)), `${file} exists`);
+  for (const family of ['Bricolage Grotesque', 'Geist', 'Geist Mono', 'Caveat']) {
+    assert.ok(tokens.includes(`font-family: "${family}";`), `${family} declared`);
+  }
+  assert.equal((readFileSync(resolve('public/fonts/OFL.txt'), 'utf8').match(/SIL OPEN FONT LICENSE Version 1\.1/g) || []).length, 4, 'all four OFL licences ship');
 });
