@@ -180,6 +180,48 @@ Native Android QR and barcode scanner with smart action routing — opens links,
 
 ---
 
+## Apps in Development
+
+Three apps by Hafiz Ali Abdullah that are built and in development, not yet in the stores. Their pages describe what each app does for its users.
+
+### Habit Tracker
+**Category:** Personal growth & habits
+**Platform:** Android, iOS
+**Status:** In development
+**Languages:** 16, including Arabic and Urdu
+**Pricing:** Free, with Habit Pro (monthly, yearly or lifetime)
+
+A personal-growth hub with eight colour-coded areas: tasks, adding habits, managing time, controlling unwanted habits, health, finances, relationships and goals. Mascots Pip and Sprout celebrate progress without shaming missed days. Records stay on the phone and everyday tracking works offline.
+
+**Detail:** https://solithx.com/projects/habit-tracker
+
+---
+
+### Nextep VPN
+**Category:** Privacy & security
+**Platform:** Android
+**Status:** In development
+**Languages:** 16, including Arabic and Urdu
+**Pricing:** Free daily time, Nextep Pro for unlimited use
+
+One-tap VPN with a live connection status, Smart route to the least busy location, a location list, free daily time extendable by a short ad, and a Pro plan for unlimited high-speed access across devices. No email or password: the account belongs to the device and moves to a new phone by QR code, short code or recovery code.
+
+**Detail:** https://solithx.com/projects/nextep-vpn
+
+---
+
+### Advocate
+**Category:** Legal practice management
+**Platform:** Android
+**Status:** In development
+**Pricing:** Subscription plans for firms
+
+A law-firm companion: case files with notes, timeline and documents; a hearing calendar with reminders that survive a phone restart; clients; tasks with comments; time sheets, expenses, invoices and payments; one-to-one team chat; legal research and compliance tracking; writing help on supported plans. Each firm has a private workspace and members see what their role allows.
+
+**Detail:** https://solithx.com/projects/advocate
+
+---
+
 ## Open-Source Flutter Packages
 
 Three MIT-licensed Dart packages published on pub.dev by Hafiz Ali Abdullah. Each solves a problem that recurred across the shipped apps; the portfolio pages show live version, pub points, likes and 30-day downloads from the pub.dev API.

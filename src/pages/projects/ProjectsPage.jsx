@@ -5,6 +5,7 @@ import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { breadcrumbSchema, projectsItemListSchema } from '../../core/constants/seo/schemas.js';
 import { showcaseProjects } from '../../data/projects.js';
 import { packages } from '../../data/packages.js';
+import { appPages } from '../../data/appPages.js';
 import ContactSection from '../../modules/contact/presentation/ContactSection.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
 import Button from '../../shared/ui/Button.jsx';
@@ -15,8 +16,9 @@ import Tag from '../../shared/ui/Tag.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
-// Apps and the WOS system come from showcaseProjects; open-source packages from packages.js.
-const archiveRecords = [...showcaseProjects, ...packages];
+// Shipped apps and WOS come from showcaseProjects, apps with full pages from appPages.js,
+// open-source packages from packages.js.
+const archiveRecords = [...showcaseProjects, ...appPages, ...packages];
 const FILTER_KINDS = ['all', 'app', 'package', 'system'];
 
 function StoreLinks({ project, featured = false }) {
@@ -94,7 +96,7 @@ function ProjectDetails({ project }) {
 function CardMedia({ project }) {
   if (project.image) {
     return (
-      <div className={`ui-card__media archive-card__media archive-card__media--${project.tone}`}>
+      <div className={`ui-card__media archive-card__media archive-card__media--${project.tone}${project.imageFit === 'contain' ? ' archive-card__media--contain' : ''}`}>
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -122,6 +124,7 @@ function ProjectCard({ project }) {
       <CardMedia project={project} />
       <p className="archive-card__label">
         <Tag tone={project.tone}>{project.category}</Tag>
+        {project.status === 'in-development' && <Tag>{PROJECTS_PAGE_TEXT.card.inDevelopment}</Tag>}
       </p>
       <h3 id={`${project.id}-title`} className="archive-card__title">{project.name}</h3>
       <p className="archive-card__text">{project.summary}</p>

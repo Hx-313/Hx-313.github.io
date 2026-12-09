@@ -17,5 +17,6 @@ export * from './ui/uiText.js';
 export * from './welcome/welcomeText.js';
 export * from './projects/projectsPageText.js';
 export * from './projects/packagesText.js';
+export * from './projects/appPageText.js';
 export * from './projects/wosText.js';
 export * from './not-found/notFoundText.js';

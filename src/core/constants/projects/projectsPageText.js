@@ -31,6 +31,7 @@ export const PROJECTS_PAGE_TEXT = Object.freeze({
     view: 'View project',
     viewPackage: 'View package',
     pub: 'pub.dev',
+    inDevelopment: 'In development',
   }),
   store: Object.freeze({
     googlePlay: 'Google Play',

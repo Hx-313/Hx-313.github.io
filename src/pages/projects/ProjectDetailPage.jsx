@@ -12,6 +12,8 @@ import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageTe
 import WosCaseStudy from './wos.jsx';
 import PackageDetailPage from './PackageDetailPage.jsx';
 import { findPackage } from '../../data/packages.js';
+import AppDetailPage from './AppDetailPage.jsx';
+import { findAppPage } from '../../data/appPages.js';
 import { getStoreLinks } from './storeLinks.js';
 import './project-detail.css';
 
@@ -26,6 +28,8 @@ export default function ProjectDetailPage() {
   const { slug } = useParams();
   const pkg = findPackage(slug);
   if (pkg) return <PackageDetailPage pkg={pkg} />;
+  const appPage = findAppPage(slug);
+  if (appPage) return <AppDetailPage app={appPage} />;
 
   const project = projects.find(({ id }) => id === (PROJECT_SLUG_ALIASES[slug] ?? slug));
 

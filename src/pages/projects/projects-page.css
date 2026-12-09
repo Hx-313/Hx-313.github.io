@@ -349,3 +349,15 @@
     transition: none;
   }
 }
+
+/* Logos and transparent art: shown whole on the tone field. */
+.archive-card__media--contain img {
+  object-fit: contain;
+  padding: var(--space-6);
+}
+
+.archive-card__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

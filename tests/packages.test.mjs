@@ -119,7 +119,7 @@ test('schemas describe packages as SoftwareSourceCode with a FAQPage', async () 
 
 test('archive filter and home open-source row are wired to the package records', () => {
   const archive = read('src/pages/projects/ProjectsPage.jsx');
-  assert.match(archive, /const archiveRecords = \[\.\.\.showcaseProjects, \.\.\.packages\];/);
+  assert.match(archive, /const archiveRecords = \[\.\.\.showcaseProjects, \.\.\.appPages, \.\.\.packages\];/);
   assert.match(archive, /const FILTER_KINDS = \['all', 'app', 'package', 'system'\];/);
   assert.match(archive, /<Pill as="div" role="group" aria-label=\{filter\.aria\} className="archive-filter">/);
   assert.match(archive, /aria-pressed=\{value === kind\}/);

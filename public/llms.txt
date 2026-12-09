@@ -95,6 +95,23 @@ Fast QR and barcode scanner with batch scanning, custom code creation, and offli
 - Platform: Android
 - Store: https://play.google.com/store/apps/details?id=quickscan
 
+## Apps in Development
+
+### Habit Tracker — Personal Growth & Habits
+Habits, tasks, time, health, money, relationships and goals in one app, with two encouraging mascots. Records stay on the phone and everyday tracking works offline. 16 languages.
+- Platform: Android, iOS (in development)
+- Detail: https://solithx.com/projects/habit-tracker
+
+### Nextep VPN — Private Browsing
+One-tap VPN with Smart route, free daily time and a Pro plan. No sign-up form; accounts move between phones by QR code. 16 languages.
+- Platform: Android (in development)
+- Detail: https://solithx.com/projects/nextep-vpn
+
+### Advocate — Law Firm Companion
+Cases, hearings with reminders, clients, tasks, billing and team chat for law firms, with role-based access per firm.
+- Platform: Android (in development)
+- Detail: https://solithx.com/projects/advocate
+
 ## Open-Source Flutter Packages
 
 MIT-licensed packages on pub.dev, extracted from the shipped apps. Live version, pub points and download counts are on each page.
