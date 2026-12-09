@@ -135,6 +135,48 @@
   background: var(--note-bg);
   color: var(--on-pastel);
   transform: rotate(var(--note-tilt, 0deg));
+  position: relative;
+  transition: transform var(--dur-base) var(--ease-standard);
+  /* Notes pop in one after another whenever their panel is shown (first view and every tab switch). */
+  animation: capabilities-note-in var(--dur-slow) var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--note-index, 0) * 60ms);
+}
+
+/* Hard shadow under a lifted note. It fades in with opacity, so the lift animates transform and
+   opacity only. */
+.capabilities-note::after {
+  position: absolute;
+  inset: calc(var(--stroke) * -1);
+  border-radius: inherit;
+  box-shadow: var(--lift-card);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+/* Hover (mouse only, so it never sticks after a tap): the note straightens, lifts and casts its shadow. */
+@media (hover: hover) {
+  .capabilities-note:hover {
+    z-index: var(--z-raised);
+    transform: rotate(0deg) translateY(calc(var(--space-2) * -1)) scale(1.03);
+  }
+
+  .capabilities-note:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Press (touch and mouse): the note straightens and sinks slightly. */
+.capabilities-note:active {
+  transform: rotate(0deg) scale(0.97);
+}
+
+@keyframes capabilities-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4)) rotate(0deg) scale(0.96);
+  }
 }
 
 .capabilities-note--lime { --note-bg: var(--pastel-lime); }
@@ -170,6 +212,18 @@
 @media (prefers-reduced-motion: reduce) {
   .capabilities-tab {
     transition: none;
+  }
+
+  /* No movement: the hover shadow still appears, instantly. */
+  .capabilities-note,
+  .capabilities-note::after {
+    transition: none;
+    animation: none;
+  }
+
+  .capabilities-note:hover,
+  .capabilities-note:active {
+    transform: rotate(var(--note-tilt, 0deg));
   }
 
   .capabilities-tab:hover,

@@ -84,7 +84,7 @@ export default function Services() {
                     <li
                       key={service.id}
                       className={`capabilities-note capabilities-note--${NOTE_TONES[noteIndex % NOTE_TONES.length]}`}
-                      style={{ '--note-tilt': NOTE_TILTS[noteIndex % NOTE_TILTS.length] }}
+                      style={{ '--note-tilt': NOTE_TILTS[noteIndex % NOTE_TILTS.length], '--note-index': noteIndex }}
                     >
                       <h3 className="capabilities-note__name">{service.name}</h3>
                       <p className="capabilities-note__text">{service.description}</p>

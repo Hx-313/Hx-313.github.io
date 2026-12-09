@@ -52,3 +52,16 @@ test('services.css uses tokens and spacing only and defines the tab and panel st
   assert.match(css, /\.capabilities-note\s*\{[\s\S]*?color: var\(--on-pastel\)[\s\S]*?transform: rotate\(var\(--note-tilt, 0deg\)\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test('sticky notes react: hover lift for mouse, press for touch, staggered entrance per tab', () => {
+  const jsx = read('src/modules/home/presentation/services/Services.jsx');
+  const css = read('src/modules/home/presentation/services/services.css');
+  assert.match(jsx, /'--note-index': noteIndex/, 'stagger index comes from the list position');
+  assert.match(css, /@media \(hover: hover\) \{\s*\.capabilities-note:hover \{[^}]*transform: rotate\(0deg\) translateY/, 'hover is mouse-only, so it never sticks after a tap');
+  assert.match(css, /\.capabilities-note:hover::after \{\s*opacity: 1/);
+  assert.match(css, /\.capabilities-note::after \{[^}]*box-shadow: var\(--lift-card\)[^}]*opacity: 0/, 'shadow fades by opacity, not by animating box-shadow');
+  assert.match(css, /\.capabilities-note:active \{[^}]*scale\(0\.97\)/, 'press feedback');
+  assert.match(css, /animation: capabilities-note-in[^;]*backwards;\s*animation-delay: calc\(var\(--note-index, 0\) \* 60ms\)/);
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.match(reduced, /\.capabilities-note,\s*\.capabilities-note::after \{\s*transition: none;\s*animation: none;/);
+});
