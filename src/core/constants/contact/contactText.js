@@ -18,6 +18,8 @@ export const CONTACT_TEXT = Object.freeze({
   form: Object.freeze({
     title: 'Start with the essentials',
     subtitle: 'Your email is all I need to reply.',
+    serviceLabel: 'Asking about',
+    serviceRemove: 'Remove',
     categoryLabel: 'What are you hoping to make?',
     categoryHelp: 'Pick one if you know. You can skip this for now.',
     optionalBadge: 'optional',

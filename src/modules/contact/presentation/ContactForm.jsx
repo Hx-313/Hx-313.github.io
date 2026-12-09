@@ -1,5 +1,5 @@
 import { useContactForm } from '../application/useContactForm.js';
-import { PROJECT_CATEGORIES, CONTACT_TEXT } from '../domain/contactData.js';
+import { CONTACT_FORM_ID, PROJECT_CATEGORIES, CONTACT_TEXT } from '../domain/contactData.js';
 import Button from '../../../shared/ui/Button.jsx';
 
 export default function ContactForm({ headingTag: Heading = 'h3' }) {
@@ -7,13 +7,30 @@ export default function ContactForm({ headingTag: Heading = 'h3' }) {
   const { form } = CONTACT_TEXT;
 
   return (
-    <div className="contact-form">
+    <div className="contact-form" id={CONTACT_FORM_ID}>
       <div className="contact-form__header">
         <Heading className="contact-form__title" id="contact-form-title">{form.title}</Heading>
         <p className="contact-form__subtitle">{form.subtitle}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="contact-form__fields" aria-labelledby="contact-form-title" noValidate>
+        {/* Always in the DOM so screen readers announce the service when a capability note fills it in. */}
+        <div className="contact-form__service" role="status">
+          {formData.service ? (
+            <>
+              <span className="contact-form__service-label">{form.serviceLabel}</span>
+              <strong className="contact-form__service-name">{formData.service}</strong>
+              <button
+                type="button"
+                className="contact-form__service-remove"
+                aria-label={`${form.serviceRemove} ${formData.service}`}
+                onClick={() => handleChange('service', '')}
+              >
+                {form.serviceRemove}
+              </button>
+            </>
+          ) : null}
+        </div>
         <div className="contact-form__row">
           <div className="contact-field">
             <label htmlFor="contact-name" className="contact-field__label">

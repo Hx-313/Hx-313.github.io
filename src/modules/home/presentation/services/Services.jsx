@@ -1,11 +1,19 @@
 import { useRef, useState } from 'react';
 import { SERVICES_TEXT } from '../../../../core/constants/services/servicesText.js';
+import { CONTACT_FORM_ID, CONTACT_PREFILL_EVENT } from '../../../contact/domain/contactData.js';
 import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import './services.css';
 
 // Sticky-note presentation: pastel tone and tilt cycle by position.
 const NOTE_TONES = ['lime', 'sky', 'pink', 'yellow', 'mint'];
 const NOTE_TILTS = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg'];
+
+// A note links to the contact form; on the way it tells the form which service was picked.
+function askAbout(service) {
+  window.dispatchEvent(new CustomEvent(CONTACT_PREFILL_EVENT, {
+    detail: { category: service.contactCategory, service: service.name },
+  }));
+}
 
 // Chapter 03: category tabs above a "process window" of sticky notes.
 export default function Services() {
@@ -86,8 +94,18 @@ export default function Services() {
                       className={`capabilities-note capabilities-note--${NOTE_TONES[noteIndex % NOTE_TONES.length]}`}
                       style={{ '--note-tilt': NOTE_TILTS[noteIndex % NOTE_TILTS.length], '--note-index': noteIndex }}
                     >
-                      <h3 className="capabilities-note__name">{service.name}</h3>
+                      <h3 className="capabilities-note__name">
+                        <a
+                          className="capabilities-note__link"
+                          href={`#${CONTACT_FORM_ID}`}
+                          aria-label={`${SERVICES_TEXT.note.ariaPrefix} ${service.name}`}
+                          onClick={() => askAbout(service)}
+                        >
+                          {service.name}
+                        </a>
+                      </h3>
                       <p className="capabilities-note__text">{service.description}</p>
+                      <span className="capabilities-note__cta" aria-hidden="true">{SERVICES_TEXT.note.cta}</span>
                     </li>
                   ))}
                 </ul>

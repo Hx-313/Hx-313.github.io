@@ -65,3 +65,21 @@ test('sticky notes react: hover lift for mouse, press for touch, staggered entra
   const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
   assert.match(reduced, /\.capabilities-note,\s*\.capabilities-note::after \{\s*transition: none;\s*animation: none;/);
 });
+
+test('each capability note links to the contact form with its service and a valid project type', async () => {
+  const { CONTACT_TEXT } = await import('../src/core/constants/contact/contactText.js');
+  const jsx = read('src/modules/home/presentation/services/Services.jsx');
+  const css = read('src/modules/home/presentation/services/services.css');
+  for (const tab of SERVICES_TEXT.tabs) {
+    for (const item of tab.items) {
+      assert.ok(CONTACT_TEXT.projectCategories.includes(item.contactCategory), `${item.id} maps to a real form option`);
+    }
+  }
+  assert.equal(SERVICES_TEXT.note.ariaPrefix, 'Ask about');
+  assert.match(jsx, /href=\{`#\$\{CONTACT_FORM_ID\}`\}/, 'plain anchor: still reaches the form without JavaScript');
+  assert.match(jsx, /aria-label=\{`\$\{SERVICES_TEXT\.note\.ariaPrefix\} \$\{service\.name\}`\}/, 'accessible name contains the visible service name');
+  assert.match(jsx, /new CustomEvent\(CONTACT_PREFILL_EVENT, \{\s*detail: \{ category: service\.contactCategory, service: service\.name \}/);
+  assert.match(jsx, /className="capabilities-note__cta" aria-hidden="true">\{SERVICES_TEXT\.note\.cta\}/);
+  assert.match(css, /\.capabilities-note__link::before \{[^}]*inset: 0/, 'the whole note is one target');
+  assert.match(css, /\.capabilities-note__link:focus-visible::before \{[^}]*var\(--focus-ring\)/);
+});

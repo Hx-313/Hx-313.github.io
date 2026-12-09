@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { CONTACT_CHANNELS, CONTACT_TEXT, PROJECT_CATEGORIES } from '../domain/contactData.js';
+import { CONTACT_CHANNELS, CONTACT_PREFILL_EVENT, CONTACT_TEXT, PROJECT_CATEGORIES } from '../domain/contactData.js';
 import { WELCOME_CATEGORY_EVENT } from '../../welcome/domain/welcomeFlow.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,15 +25,17 @@ export function buildMailtoUrl(formData) {
   const name = (formData.name || '').trim();
   const email = (formData.email || '').trim();
   const category = (formData.category || '').trim();
+  const service = (formData.service || '').trim();
   const message = (formData.message || '').trim();
   const recipient = CONTACT_CHANNELS.email.address;
-  const subject = ['Project conversation', category, name].filter(Boolean).join(' — ');
+  const subject = ['Project conversation', service || category, name].filter(Boolean).join(' — ');
   const body = [
     'Hi Hafiz,',
     '',
     ...(name ? [`Name: ${name}`] : []),
     `Email: ${email}`,
     `Project type: ${category || 'Not sure yet'}`,
+    ...(service ? [`Service: ${service}`] : []),
     '',
     'A little about the project:',
     message || 'I have an idea I would like to talk through and work out the next step.',
@@ -47,6 +49,7 @@ export function useContactForm() {
     name: '',
     email: '',
     category: '',
+    service: '',
     message: '',
   });
   const [errors, setErrors] = useState({});
@@ -60,6 +63,21 @@ export function useContactForm() {
     };
     window.addEventListener(WELCOME_CATEGORY_EVENT, prefill);
     return () => window.removeEventListener(WELCOME_CATEGORY_EVENT, prefill);
+  }, []);
+
+  // A capability note (or any other section) can name the service the visitor is asking about.
+  useEffect(() => {
+    const prefill = (event) => {
+      const { category, service } = event.detail ?? {};
+      setFormData((previous) => ({
+        ...previous,
+        category: PROJECT_CATEGORIES.includes(category) ? category : previous.category,
+        service: typeof service === 'string' ? service.trim().slice(0, 80) : previous.service,
+      }));
+      setIsDraftReady(false);
+    };
+    window.addEventListener(CONTACT_PREFILL_EVENT, prefill);
+    return () => window.removeEventListener(CONTACT_PREFILL_EVENT, prefill);
   }, []);
 
   const handleChange = useCallback((field, value) => {

@@ -62,6 +62,8 @@
 
 /* ── Form card ─────────────────────────────────────── */
 .contact-form {
+  /* Capability notes link straight to the form, below the sticky header. */
+  scroll-margin-top: calc(var(--header-offset, 4.5rem) + var(--space-6));
   flex: 1.5 1 460px;
   display: flex;
   flex-direction: column;
@@ -186,6 +188,55 @@
 }
 
 /* Filter chips: one optional selection. */
+/* Service picked on a capability note. Empty (and so hidden) until one is chosen. */
+.contact-form__service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--pastel-lime);
+  color: var(--on-pastel);
+}
+
+.contact-form__service:empty {
+  display: none;
+}
+
+.contact-form__service-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-pastel-muted);
+}
+
+.contact-form__service-name {
+  flex: 1 1 auto;
+  font-weight: var(--font-weight-bold);
+}
+
+.contact-form__service-remove {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contact-form__service-remove:focus-visible {
+  outline: 3px solid var(--on-pastel);
+  outline-offset: 2px;
+}
+
 .contact-chips {
   display: flex;
   flex-wrap: wrap;

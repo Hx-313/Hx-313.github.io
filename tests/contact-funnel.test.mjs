@@ -119,3 +119,24 @@ test('ContactSection, ContactChannels and ContactForm render the v2 funnel from 
   assert.match(contactCss, /@media \(prefers-reduced-motion: reduce\)/);
   assert.ok(!/data-theme|@keyframes/.test(contactCss), 'no per-theme overrides, no keyframes');
 });
+
+test('the form accepts a prefilled service, shows it, and carries it into the email draft', () => {
+  const hook = fs.readFileSync(path.resolve('src/modules/contact/application/useContactForm.js'), 'utf8');
+  const form = fs.readFileSync(path.resolve('src/modules/contact/presentation/ContactForm.jsx'), 'utf8');
+  const data = fs.readFileSync(path.resolve('src/modules/contact/domain/contactData.js'), 'utf8');
+
+  assert.match(data, /export const CONTACT_PREFILL_EVENT = 'hx:contact-prefill';/);
+  assert.match(data, /export const CONTACT_FORM_ID = 'contact-form';/);
+  assert.match(hook, /addEventListener\(CONTACT_PREFILL_EVENT, prefill\)/);
+  assert.match(hook, /PROJECT_CATEGORIES\.includes\(category\) \? category : previous\.category/, 'unknown categories are ignored');
+  assert.match(hook, /service\.trim\(\)\.slice\(0, 80\)/, 'service text is bounded');
+  assert.match(form, /<div className="contact-form" id=\{CONTACT_FORM_ID\}>/);
+  assert.match(form, /className="contact-form__service" role="status"/, 'announced when filled in');
+  assert.match(form, /aria-label=\{`\$\{form\.serviceRemove\} \$\{formData\.service\}`\}/);
+  assert.match(form, /handleChange\('service', ''\)/, 'the visitor can remove it');
+
+  const url = decodeURIComponent(buildMailtoUrl({ email: 'a@b.co', category: 'Mobile app', service: 'App Revamping' }));
+  assert.match(url, /subject=Project conversation — App Revamping/);
+  assert.match(url, /Project type: Mobile app\nService: App Revamping/);
+  assert.doesNotMatch(decodeURIComponent(buildMailtoUrl({ email: 'a@b.co' })), /Service:/, 'no service line unless one was picked');
+});
