@@ -86,3 +86,9 @@ test('Nextep VPN carries the owner screens, in flow order', () => {
   const nextep = findAppPage('nextep-vpn');
   assert.deepEqual(nextep.screenshots.map((s) => s.src.split('/').pop()), ['screen-1.webp', 'screen-2.webp', 'screen-3.webp', 'screen-4.webp', 'screen-5.webp']);
 });
+
+test('Habit Tracker carries the owner screens: onboarding, dashboard, then each area', () => {
+  const habit = findAppPage('habit-tracker');
+  assert.deepEqual(habit.screenshots.map((s) => s.src.split('/').pop()), Array.from({ length: 15 }, (_, i) => `screen-${i + 1}.webp`));
+  assert.ok(habit.screenshots.every((s) => !/dbg|debug/i.test(s.alt)), 'alt text describes the screen, not test data');
+});
