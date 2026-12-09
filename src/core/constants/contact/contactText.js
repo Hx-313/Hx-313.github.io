@@ -2,8 +2,9 @@ import { contactLinks, scheduleLink, siteLinks } from '../links.js';
 
 export const CONTACT_TEXT = Object.freeze({
   aria: Object.freeze({
-    section: 'Contact and Technical Inquiries',
-    channels: 'Direct Communication Channels & Fast-Track Booking',
+    section: 'Contact',
+    routes: 'Direct routes',
+    opensNewTab: 'opens in a new tab',
   }),
   kicker: Object.freeze({
     index: '07',
@@ -38,15 +39,13 @@ export const CONTACT_TEXT = Object.freeze({
       emailInvalid: 'That email looks incomplete. Check it and try again.',
     }),
   }),
-  channelsIntro: Object.freeze({
+  routesIntro: Object.freeze({
     eyebrow: 'Prefer a direct route?',
     description: 'Skip the form and choose one of these.',
-    fastTrackBadge: 'FAST TRACK',
   }),
   telemetryLabels: Object.freeze({
-    operationalStatus: 'OPERATIONAL STATUS',
-    timezone: 'LOCAL BASE / TIMEZONE',
-    latency: 'RESPONSE LATENCY',
+    latency: 'Typical reply',
+    timezone: 'Local time',
   }),
   projectCategories: Object.freeze([
     'Mobile app',
@@ -59,49 +58,56 @@ export const CONTACT_TEXT = Object.freeze({
   telemetry: Object.freeze({
     timezone: 'PKT / UTC+5 (Rawalpindi)',
     responseTime: '< 2 hours',
-    status: '🟢 Available for project conversations & selected roles',
+    status: 'Available for project conversations & selected roles',
   }),
   channels: Object.freeze({
     meeting: Object.freeze({
       title: 'Schedule Discovery Call',
       duration: '30 mins',
+      badge: 'Fast track · 30 min',
       link: scheduleLink,
-      description:
-        '30-minute direct technical discovery session. Ideal for project scoping, architecture review, and contract alignment.',
-      buttonLabel: 'Schedule 30-Min Call →',
+      description: 'A direct technical discovery session: project scoping, architecture review, and contract alignment.',
     }),
     whatsapp: Object.freeze({
-      title: 'Instant WhatsApp Chat',
+      title: 'WhatsApp',
       link: contactLinks.whatsapp,
       label: '+92 347 5662750',
-      actionLabel: 'Chat on WhatsApp →',
     }),
     phone: Object.freeze({
-      title: 'Phone call',
+      title: 'Phone',
       link: contactLinks.phone,
       label: '+92 347 5662750',
-      actionLabel: 'Call now →',
     }),
     email: Object.freeze({
-      title: 'Direct Engineering Email',
+      title: 'Email',
       address: 'aliabdullahva313@gmail.com',
       mailto: contactLinks.email,
       label: 'aliabdullahva313@gmail.com',
-      actionLabel: 'Copy / Send Email →',
-      copiedBadge: 'Copied to clipboard',
     }),
     socials: Object.freeze([
-      Object.freeze({
-        id: 'instagram',
-        name: 'Instagram',
-        handle: '@ithx313',
-        url: siteLinks.instagram,
-      }),
       Object.freeze({
         id: 'linkedin',
         name: 'LinkedIn',
         handle: 'Hafiz Ali Abdullah',
         url: siteLinks.linkedin,
+      }),
+      Object.freeze({
+        id: 'upwork',
+        name: 'Upwork',
+        handle: 'Hafiz Ali Abdullah',
+        url: siteLinks.upwork,
+      }),
+      Object.freeze({
+        id: 'github',
+        name: 'GitHub',
+        handle: 'Hx-313',
+        url: siteLinks.github,
+      }),
+      Object.freeze({
+        id: 'instagram',
+        name: 'Instagram',
+        handle: '@ithx313',
+        url: siteLinks.instagram,
       }),
     ]),
   }),

@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react';
-import { CONTACT_CHANNELS, CONTACT_TEXT } from '../domain/contactData.js';
+import { useState, useCallback, useEffect } from 'react';
+import { CONTACT_CHANNELS, CONTACT_TEXT, PROJECT_CATEGORIES } from '../domain/contactData.js';
+import { WELCOME_CATEGORY_EVENT } from '../../welcome/domain/welcomeFlow.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -50,6 +51,16 @@ export function useContactForm() {
   });
   const [errors, setErrors] = useState({});
   const [isDraftReady, setIsDraftReady] = useState(false);
+
+  // The Welcome Center can prefill the project type (Phase 5).
+  useEffect(() => {
+    const prefill = (event) => {
+      const category = event.detail?.category;
+      if (PROJECT_CATEGORIES.includes(category)) setFormData((previous) => ({ ...previous, category }));
+    };
+    window.addEventListener(WELCOME_CATEGORY_EVENT, prefill);
+    return () => window.removeEventListener(WELCOME_CATEGORY_EVENT, prefill);
+  }, []);
 
   const handleChange = useCallback((field, value) => {
     setFormData((previous) => ({ ...previous, [field]: value }));

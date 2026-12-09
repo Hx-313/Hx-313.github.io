@@ -11,7 +11,7 @@ test('HomePage follows the approved post-hero portfolio sequence', () => {
   const markers = [
     '<Hero',
     '<AboutSection',
-    '<CommandCenter',
+    '<WorkSection',
     '<Services',
     '<SolutionsSection',
     '<CertificationsSection',
@@ -33,40 +33,33 @@ test('portfolio sections are honest, accessible, and motion-addressable', () => 
   assert.match(certifications, /aria-labelledby=/, 'certifications must have an accessible heading relationship');
   assert.match(certifications, /data-section=/, 'certifications must expose a navigation section hook');
   assert.match(certifications, /CERTIFICATION_RECORDS/);
-  assert.match(certifications, /<CertificationRail/);
-  assert.match(certifications, /Professional certifications/);
-  assert.match(certifications, /Personal excellence/);
+  assert.match(certifications, /CERTIFICATIONS_TEXT\.kinds\[record\.category\]/, 'achievements are woven into the one list, labelled by kind');
+  assert.doesNotMatch(certifications, /Professional certifications|Personal excellence/, 'no separate achievements block');
   assert.doesNotMatch(certifications, /placeholder|coming soon/i, 'certifications should render real archive content');
   assert.match(certifications, /data-motion=/, 'certifications must declare its subject motion');
 
   assert.doesNotMatch(read('src/modules/home/presentation/HomePage.jsx'), /TestimonialsSection/);
 });
 
-test('section motion exposes subject-specific choreography with a reduced-motion path', () => {
+test('section motion reveals each section once, on tokens, with a reduced-motion path', () => {
   const jsx = read('src/shared/motion/SectionReveal.jsx');
   const css = read('src/shared/motion/section-motion.css');
 
-  for (const subject of ['projects', 'about', 'services', 'domains', 'certifications', 'tools', 'contact']) {
-    assert.match(jsx, new RegExp(subject), `${subject} should be a supported motion subject`);
-    assert.match(css, new RegExp(`section-reveal--${subject}`), `${subject} should have its own motion treatment`);
-  }
-
   assert.match(jsx, /IntersectionObserver/);
-  assert.match(jsx, /setIsVisible\(entry\.isIntersecting\)/, 'section choreography should replay when sections re-enter the viewport');
+  assert.match(jsx, /observer\.disconnect\(\);\s*\}/, 'reveal happens once: the observer disconnects after the first entry');
   assert.match(jsx, /prefers-reduced-motion/);
+  assert.match(jsx, /data-reveal=\{state\}/, 'state rides on a data attribute so the pre-rendered HTML stays visible');
+  assert.doesNotMatch(jsx, /subject|SECTION_SUBJECTS/, 'per-subject choreography is gone');
+  assert.match(css, /\.section-reveal\[data-reveal='visible'\] \{[\s\S]*?600ms var\(--ease-out-expo\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /animation-delay/);
+  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}|cubic-bezier|will-change/, 'tokens only');
 });
 
-test('project gallery assigns distinct transitions and removes the post-transition dwell', () => {
+test('the projects archive is static: no gallery scrubbing or wheel gestures', () => {
   const jsx = read('src/pages/projects/ProjectsPage.jsx');
 
-  assert.match(jsx, /from 'animejs'/, 'Anime.js should drive the gallery transition');
-  assert.match(jsx, /reveal: 'radial'/);
-  assert.match(jsx, /reveal: 'horizontal'/);
-  assert.match(jsx, /reveal: 'vertical'/);
-  assert.match(jsx, /WHEEL_GESTURE_GAP/);
-  assert.doesNotMatch(jsx, /DWELL/, 'the old fixed post-transition lock should be removed');
-  assert.match(jsx, /prefers-reduced-motion/);
+  assert.doesNotMatch(jsx, /from 'animejs'/, 'no Anime.js gallery transition');
+  assert.doesNotMatch(jsx, /WHEEL_GESTURE_GAP|DWELL|reveal: '/, 'no wheel-driven reveals');
+  assert.match(jsx, /const archive = visible\.filter\(\(project\) => project !== featured\);/, 'the grid is every visible record except the featured one');
 });
 

@@ -1,9 +1,32 @@
 export const CERTIFICATIONS_TEXT = Object.freeze({
-  kicker: 'Certifications',
-  heading: 'The work leaves a record.',
-  aria: Object.freeze({
-    section: 'Certifications archive',
-    archive: 'Certifications archive',
+  chapter: Object.freeze({ index: '05', label: 'Certifications' }),
+
+  headline: Object.freeze({
+    lead: 'The work leaves',
+    soft: 'a record.',
   }),
+
   description: 'A quiet record of formal training, earned milestones, and the work that came before the work.',
+
+  // Row label by record category: achievements sit in the same list as certifications.
+  kinds: Object.freeze({
+    professional: 'Certification',
+    personal: 'Achievement',
+  }),
+
+  status: Object.freeze({
+    verified: 'Verified',
+    documented: 'Documented',
+  }),
+
+  action: 'View credential',
+
+  // Shown under the intro, counted from the records.
+  tally: (certifications, achievements) => `${certifications} certifications · ${achievements} achievements`,
+
+  aria: Object.freeze({
+    section: 'Certifications and achievements',
+    list: 'Certifications and achievements, newest first',
+    credential: 'View credential:',
+  }),
 });

@@ -1,5 +1,11 @@
 import { Head } from 'vite-react-ssg';
 import { useLocation } from 'react-router-dom';
+import { pageUrl } from '../../core/constants/seo/schemas.js';
+// Per-page share cards from `npm run og:images` (path with trailing slash -> /og/<file>.jpg).
+import ogImages from '../../data/ogImages.json';
+
+const SITE = 'https://solithx.com';
+const DEFAULT_SHARE_IMAGE = { url: `${SITE}/og-image.png`, type: 'image/png' };
 
 export default function SEO({
   title,
@@ -11,9 +17,10 @@ export default function SEO({
   imageAlt,
 }) {
   const { pathname } = useLocation();
-  const canonicalPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
-  const canonicalUrl = `https://solithx.com${canonicalPath || '/'}`;
-  const shareImageUrl = 'https://solithx.com/og-image.svg';
+  const canonicalUrl = pageUrl(pathname);
+  const pageCard = ogImages[new URL(canonicalUrl).pathname];
+  const share = pageCard ? { url: `${SITE}${pageCard}`, type: 'image/jpeg' } : DEFAULT_SHARE_IMAGE;
+  const shareImageUrl = share.url;
   const allSchemas = [
     ...(schema ? [schema] : []),
     ...(schemas ?? []),
@@ -29,6 +36,7 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={shareImageUrl} />
+      <meta property="og:image:type" content={share.type} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={imageAlt ?? title} />

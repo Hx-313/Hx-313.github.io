@@ -1,0 +1,453 @@
+/* v2 UI primitives. Tokens only: see docs/design-system.md. */
+
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Skip link: off-screen until focused, then a pill at the top-left. */
+.ui-skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-5);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-6)));
+}
+
+.ui-skip-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  transform: none;
+}
+
+/* Standalone pages start below the fixed header. */
+.ui-page {
+  padding-top: var(--space-20);
+}
+
+/* ── Call to action box (closing "next step" on a page) ── */
+.ui-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--lift-card);
+}
+
+.ui-cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ui-cta__text {
+  max-width: 52ch;
+  margin: var(--space-2) 0 0;
+  color: var(--on-surface-muted);
+  line-height: 1.55;
+}
+
+.ui-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Button ─────────────────────────────────────────── */
+.ui-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.5rem;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-button--sm {
+  min-height: 36px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.ui-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.ui-button:disabled,
+.ui-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.ui-button__trailing {
+  display: inline-flex;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+/* Outlined 3D: surface fill, ink outline and lift. */
+.ui-button--outline {
+  background: var(--surface-raised);
+  box-shadow: var(--lift);
+  color: var(--on-surface);
+}
+
+/* Ink 3D: inverse fill. */
+.ui-button--ink {
+  background: var(--surface-inverse);
+  box-shadow: var(--lift);
+  color: var(--on-surface-inverse);
+}
+
+/* Glossy: brand pill, the primary action. */
+.ui-button--glossy {
+  border-color: transparent;
+  background: var(--glossy-bg);
+  box-shadow: var(--glossy-shadow);
+  color: var(--on-glossy);
+}
+
+@media (hover: hover) {
+  .ui-button--outline:not(:disabled):hover,
+  .ui-button--ink:not(:disabled):hover {
+    box-shadow: var(--lift-hover);
+    transform: translateY(-2px);
+  }
+
+  .ui-button--glossy:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-button:not(:disabled):hover .ui-button__trailing {
+    transform: translateX(2px);
+  }
+}
+
+.ui-button--outline:not(:disabled):active,
+.ui-button--ink:not(:disabled):active {
+  box-shadow: var(--lift-pressed);
+  transform: translateY(var(--lift-travel));
+}
+
+.ui-button--glossy:not(:disabled):active {
+  box-shadow: var(--glossy-shadow-pressed);
+  transform: translateY(3px);
+}
+
+/* ── Pill container ─────────────────────────────────── */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--lift);
+}
+
+/* ── Tag ────────────────────────────────────────────── */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.ui-tag--lime { background: var(--pastel-lime); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--yellow { background: var(--pastel-yellow); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--pink { background: var(--pastel-pink); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--sky { background: var(--pastel-sky); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--mint { background: var(--pastel-mint); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--periwinkle { background: var(--pastel-periwinkle); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--peach { background: var(--pastel-peach); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--aqua { background: var(--pastel-aqua); color: var(--on-pastel); border-color: var(--on-pastel); }
+.ui-tag--coral { background: var(--pastel-coral); color: var(--on-pastel); border-color: var(--on-pastel); }
+
+/* ── Chapter header ─────────────────────────────────── */
+.ui-chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ui-chapter__index {
+  display: inline-grid;
+  min-width: 2.25rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  place-items: center;
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  letter-spacing: 0.02em;
+}
+
+.ui-chapter__label {
+  color: var(--on-surface);
+}
+
+.ui-chapter__rule {
+  flex: 1;
+  max-width: 6rem;
+  border-top: 1px dashed var(--outline-variant);
+}
+
+/* ── Chapter title ──────────────────────────────────── */
+.ui-chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: var(--text-h2);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--on-surface);
+}
+
+.ui-chapter-title__soft {
+  color: var(--on-surface-muted);
+}
+
+/* ── Card (M3 semantics, Decker look) ──────────────── */
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  color: var(--on-surface);
+}
+
+.ui-card--outlined {
+  background: var(--surface-raised);
+  border: 1px solid var(--outline-variant);
+}
+
+/* Filled: pastel surface, ink text. Roles are remapped so nested primitives keep their contrast. */
+.ui-card--filled {
+  --surface-raised: var(--card-bg);
+  --on-surface: var(--on-pastel);
+  --on-surface-muted: var(--on-pastel-muted);
+  --outline: var(--on-pastel);
+  --outline-variant: var(--on-pastel);
+  --surface-inverse: var(--on-pastel);
+  --on-surface-inverse: var(--on-pastel-inverse);
+  --lift-color: var(--on-pastel);
+  background: var(--card-bg);
+  color: var(--on-pastel);
+  border: var(--stroke) solid var(--on-pastel);
+  box-shadow: var(--lift-card);
+}
+
+.ui-card--lime { --card-bg: var(--pastel-lime); }
+.ui-card--yellow { --card-bg: var(--pastel-yellow); }
+.ui-card--pink { --card-bg: var(--pastel-pink); }
+.ui-card--sky { --card-bg: var(--pastel-sky); }
+.ui-card--mint { --card-bg: var(--pastel-mint); }
+.ui-card--periwinkle { --card-bg: var(--pastel-periwinkle); }
+.ui-card--peach { --card-bg: var(--pastel-peach); }
+.ui-card--aqua { --card-bg: var(--pastel-aqua); }
+.ui-card--coral { --card-bg: var(--pastel-coral); }
+
+.ui-card__media {
+  overflow: hidden;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  aspect-ratio: 4 / 3;
+}
+
+.ui-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.ui-card__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--on-surface-muted);
+}
+
+.ui-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: 1.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* The title link is the card's accessible name and, stretched, its whole-card target. */
+.ui-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-card--interactive .ui-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ui-card__link:focus-visible {
+  outline: none;
+}
+
+.ui-card__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ui-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  margin-top: auto;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-card__arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+.ui-card--interactive {
+  transition:
+    transform var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .ui-card--interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-card--outlined.ui-card--interactive:hover {
+    box-shadow: var(--lift);
+  }
+
+  .ui-card--interactive:hover .ui-card__arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.ui-card--interactive:active {
+  transform: translateY(var(--lift-travel));
+  box-shadow: var(--lift-pressed);
+}
+
+.ui-card--interactive:has(.ui-card__link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .ui-button__trailing,
+  .ui-card--interactive,
+  .ui-card__arrow {
+    transition: none;
+  }
+
+  .ui-card--interactive:hover,
+  .ui-card--interactive:active {
+    transform: none;
+  }
+
+  .ui-button:hover,
+  .ui-button:active {
+    transform: none;
+  }
+}
+
+/* ── Brand logo (ITHX master lockup on the deep-green plate) ── */
+.ui-brand {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brand-plate-line);
+  border-radius: var(--radius-md);
+  background: var(--brand-plate);
+  line-height: 0;
+}
+
+.ui-brand__image {
+  display: block;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ui-brand--sm {
+  padding: var(--space-1) var(--space-3);
+}
+
+.ui-brand--sm .ui-brand__image {
+  width: 108px;
+}
+
+.ui-brand--lg {
+  padding: var(--space-3) var(--space-5);
+}
+
+.ui-brand--lg .ui-brand__image {
+  width: clamp(200px, 26vw, 280px);
+}

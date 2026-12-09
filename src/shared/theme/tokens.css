@@ -1,27 +1,399 @@
+/*
+ * HX313 design tokens, v2 (see docs/design-system.md).
+ * Hierarchy: reference tokens → semantic roles → component tokens.
+ * Components use semantic roles or component tokens, never --ref-* or raw hex.
+ * The "Legacy aliases" block at the end keeps v1 sections rendering in the v2
+ * palette until Phase 6 rebuilds them; delete it once nothing reads it.
+ */
+
+/* Web fonts, self-hosted from public/fonts (Google Fonts releases, Latin + Latin-Extended, SIL OFL:
+   public/fonts/OFL.txt). Variable files: one per family and subset. Version is in the file name, so a
+   new release gets a new URL. */
+/* Bricolage Grotesque, latin-ext */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-v10-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Bricolage Grotesque, latin */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-v10-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Caveat, latin-ext */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/caveat-v23-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Caveat, latin */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/caveat-v23-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist, latin-ext */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist-v5-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Geist, latin */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist-v5-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist Mono, latin-ext */
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/geist-mono-v6-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Geist Mono, latin */
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/geist-mono-v6-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallbacks, one face per weight: Arial (400-500) or Arial Bold (600-800) resized to
+   the web fonts' measured widths (Edge, Windows, 2026-12-09), ascent x size-adjust held constant, and
+   Courier New for Geist Mono (same 0.6em advance). Text keeps its lines when Google Fonts swaps in.
+   Bricolage 700/800 sit between mixed-case and lowercase package-name widths. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 101.0%;
+  ascent-override: 92.1%;
+  descent-override: 26.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 500;
+  size-adjust: 102.6%;
+  ascent-override: 90.6%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 96.9%;
+  ascent-override: 96.0%;
+  descent-override: 27.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 99.6%;
+  ascent-override: 93.4%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 800;
+  size-adjust: 100.3%;
+  ascent-override: 92.7%;
+  descent-override: 26.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 102.3%;
+  ascent-override: 98.7%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 500;
+  size-adjust: 104.8%;
+  ascent-override: 96.4%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 99.8%;
+  ascent-override: 101.2%;
+  descent-override: 30.0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 102.0%;
+  ascent-override: 99.0%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 800;
+  size-adjust: 102.0%;
+  ascent-override: 99.0%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 100%;
+  ascent-override: 101%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
-  color-scheme: light dark;
-  /* itHX Palette System 2.0.0 */
-  --ithx-primary-green: #0F352E;
-  --ithx-deep-surface: #092420;
-  --ithx-night-green: #08130A;
-  --ithx-paper-marble: #F3F4EE;
-  --ithx-action-cream: #F5EAD7;
-  --ithx-sage-mist: #93B2A8;
-  --ithx-edge-green: #205047;
-  --ithx-border-light: #D4DED7;
-  --ithx-border-dark: #1A2E28;
-  --ithx-canvas-muted: #4F6B63;
-  --ithx-on-surface: #FFFFFF;
-  --ithx-shadow-color: #000000;
-  --ithx-success-canvas: #147A5D;
-  --ithx-warning-canvas: #8C5800;
-  --ithx-danger-canvas: #BA1A1A;
-  --ithx-info-canvas: #0B4F6C;
-  --ithx-success-surface: #71DAAB;
-  --ithx-warning-surface: #FFB74D;
-  --ithx-danger-surface: #FF6B5F;
-  --ithx-info-surface: #82CFFF;
-  /* Third-party marks retain their recognizable brand colors. */
+  /* ── Reference: neutrals ─────────────────────────────── */
+  --ref-ink: #141414;
+  --ref-white: #FFFFFF;
+  --ref-paper: #F6F5F0;
+  --ref-paper-dim: #ECEAE2;
+  --ref-gray-300: #CBCBC6;
+  --ref-gray-400: #9D9D98;
+  --ref-gray-600: #6B6B66;
+  --ref-gray-700: #5E5E58;
+  --ref-line: #DCDAD0;
+  --ref-night: #0F0F1A;
+  --ref-night-raised: #181928;
+  --ref-night-high: #222337;
+  --ref-night-line: #2E2F45;
+  --ref-bone: #F4F3EE;
+  --ref-mist: #A9AABD;
+
+  /* ── Reference: accents ──────────────────────────────── */
+  /* Brand green (kept from v1, owner decision 2026-12-08). */
+  --ref-brand: #0F352E;
+  --ref-brand-hi: #2A6A5B;
+  --ref-brand-mid: #145045;
+  --ref-brand-lo: #08201B;
+  --ref-brand-tint: #DCEBE5;
+  --ref-brand-deep: #0A2620;
+  --ref-cream: #F5EAD7;
+  --ref-cream-hi: #FFF6E6;
+  --ref-mint-deep: #2F8F6A;
+  --ref-sage: #93B2A8;
+  /* Decker electric blue: secondary accent. */
+  --ref-blue: #1F3DFF;
+  --ref-green: #15803D;
+  --ref-green-light: #6FD39A;
+  --ref-red: #B42318;
+  --ref-red-light: #FF8A80;
+  --ref-amber: #8C5800;
+  --ref-amber-light: #FFB74D;
+
+  /* ── Reference: card pastels (ink text in both themes) ── */
+  --ref-lime: #D4F27A;
+  --ref-yellow: #F9D35C;
+  --ref-pink: #F7A6C8;
+  --ref-sky: #A9CCF7;
+  --ref-mint: #9FE3C1;
+  --ref-periwinkle: #C4CBF8;
+  --ref-peach: #FFD3A6;
+  --ref-aqua: #A6E3EA;
+  --ref-coral: #FFB4A8;
+
+  /* ── Semantic roles: light (default) ─────────────────── */
+  --surface: var(--ref-paper);
+  --surface-raised: var(--ref-white);
+  --surface-container: var(--ref-paper-dim);
+  --surface-inverse: var(--ref-ink);
+  --on-surface: var(--ref-ink);
+  --on-surface-muted: var(--ref-gray-700);
+  --on-surface-inverse: var(--ref-paper);
+  /* Brand plate: the deep-green ground the ITHX logo needs. The same in both themes (not overridden below). */
+  --brand-plate: var(--ref-brand-lo);
+  --brand-plate-line: var(--ref-brand-mid);
+  --on-brand-plate: var(--ref-bone);
+  --on-brand-plate-muted: var(--ref-sage);
+  --brand-plate-accent: var(--ref-lime);
+  --outline: var(--ref-ink);
+  --outline-variant: var(--ref-line);
+  --primary: var(--ref-brand);
+  --on-primary: var(--ref-white);
+  --primary-container: var(--ref-brand-tint);
+  --on-primary-container: var(--ref-brand);
+  --secondary: var(--ref-blue);
+  --on-secondary: var(--ref-white);
+  --focus-ring: var(--ref-blue);
+  --success: var(--ref-green);
+  --danger: var(--ref-red);
+  --warning: var(--ref-amber);
+  --lift-color: var(--ref-ink);
+  --scrim: rgb(20 20 20 / 48%);
+
+  /* Pastel cards keep ink text in both themes. */
+  --pastel-lime: var(--ref-lime);
+  --pastel-yellow: var(--ref-yellow);
+  --pastel-pink: var(--ref-pink);
+  --pastel-sky: var(--ref-sky);
+  --pastel-mint: var(--ref-mint);
+  /* Project-matched tints: ReadMate, Dietify, ExpenseFlow, WOS (Speak & Translate uses sky). */
+  --pastel-periwinkle: var(--ref-periwinkle);
+  --pastel-peach: var(--ref-peach);
+  --pastel-aqua: var(--ref-aqua);
+  --pastel-coral: var(--ref-coral);
+  --on-pastel: var(--ref-ink);
+  --on-pastel-muted: #3A3A36;
+  --on-pastel-inverse: var(--ref-paper);
+
+  /* ── Type ────────────────────────────────────────────── */
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+  --text-label: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --text-display: clamp(2.75rem, 1.8rem + 4.6vw, 5.5rem);
+  --leading-tight: 1.05;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+
+  /* ── Shape ───────────────────────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  /* Spacing: Material 3 4dp grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --stroke: 2px;
+
+  /* ── Lift (Decker 3D) ────────────────────────────────── */
+  --lift: 0 4px 0 var(--lift-color);
+  --lift-hover: 0 6px 0 var(--lift-color);
+  --lift-pressed: 0 0 0 var(--lift-color);
+  --lift-travel: 4px;
+  --lift-card: 0 6px 0 var(--lift-color);
+
+  /* ── Glossy accent (Decker pill recipe, brand green) ── */
+  --glossy-bg: radial-gradient(130% 120% at 50% 0%, var(--ref-brand-hi), var(--ref-brand-mid) 70%);
+  --glossy-highlights:
+    inset 0 1px 1px rgb(255 255 255 / 28%),
+    inset 0 10px 14px -8px rgb(255 255 255 / 20%),
+    inset 0 -5px 10px -3px rgb(4 20 16 / 35%);
+  --glossy-shadow: var(--glossy-highlights), 0 3px 0 var(--ref-brand-lo), 0 10px 22px -8px rgb(15 53 46 / 40%);
+  --glossy-shadow-pressed: var(--glossy-highlights), 0 0 0 var(--ref-brand-lo), 0 4px 10px -6px rgb(15 53 46 / 30%);
+  --on-glossy: var(--ref-white);
+
+  /* ── Mascots (v1 art on v2 tokens). Accent and glow flip per theme so the pair reads on paper. ── */
+  --mascot-shell: var(--ref-white);
+  --mascot-shell-mid: var(--ref-paper);
+  --mascot-shell-edge: var(--ref-line);
+  --mascot-shell-line: var(--ref-sage);
+  --mascot-armor: var(--ref-brand);
+  --mascot-armor-deep: var(--ref-brand-deep);
+  --mascot-armor-night: var(--ref-brand-lo);
+  --mascot-armor-edge: var(--ref-brand-hi);
+  --mascot-armor-muted: var(--ref-sage);
+  --mascot-screen: var(--ref-brand-lo);
+  --mascot-shadow: var(--ref-ink);
+  --mascot-accent: var(--ref-mint-deep);
+  --mascot-accent-hi: var(--ref-brand-tint);
+  --mascot-glow: 0.5;
+
+  /* ── Motion (expo-out, no bounce) ────────────────────── */
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Layering ────────────────────────────────────────── */
+  --z-background: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* ── Layout ──────────────────────────────────────────── */
+  --max-width: 1240px;
+
+  /* ── Brand marks (third-party logo colors, not theme roles) ── */
   --icon-brand-flutter: #54C5F8;
   --icon-brand-android: #3DDC84;
   --icon-brand-firebase-orange: #FF9100;
@@ -29,15 +401,11 @@
   --icon-brand-firebase-red: #DD2C00;
   --icon-brand-nodejs: #5FA04E;
   --icon-brand-mongodb: #47A248;
+  --icon-brand-mysql: #4479A1;
   --icon-brand-sqlite: #44A9D8;
   --icon-brand-vercel: #000000;
   --icon-brand-hostinger: #673DE6;
   --icon-brand-github: #181717;
-  --social-brand-github: #181717;
-  --social-brand-linkedin: #0A66C2;
-  --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
-  --social-brand-whatsapp: #25D366;
-  --social-brand-foreground: #FFFFFF;
   --icon-brand-vscode: #007ACC;
   --icon-brand-postman: #FF6C37;
   --icon-brand-insomnia: #4000BF;
@@ -45,155 +413,80 @@
   --icon-brand-slack-blue: #36C5F0;
   --icon-brand-slack-green: #2EB67D;
   --icon-brand-slack-yellow: #ECB22E;
-  --ithx-dark-primary-green: var(--ithx-deep-surface);
-  --ithx-emerald-accent: var(--ithx-edge-green);
-  --ithx-mint-signal: var(--ithx-sage-mist);
-  --ithx-warm-brass: var(--ithx-action-cream);
-  --ithx-white: var(--ithx-on-surface);
-  --ithx-ink: var(--ithx-primary-green);
-  --ithx-graphite: var(--ithx-canvas-muted);
-  --ithx-mist: var(--ithx-sage-mist);
-  --ithx-line-light: var(--ithx-border-light);
-  --ithx-line-dark: var(--ithx-border-dark);
-  --ithx-theme-border-dark: var(--ithx-edge-green);
-  --ithx-action-text-dark: var(--ithx-primary-green);
-  --ithx-danger: var(--ithx-danger-canvas);
-  --ithx-warning-light: var(--ithx-warning-canvas);
-  --ithx-warning-dark: var(--ithx-warning-surface);
-  --ithx-danger-light: var(--ithx-danger-canvas);
-  --ithx-danger-dark: var(--ithx-danger-surface);
-  --ithx-info-light: var(--ithx-info-canvas);
-  --ithx-info-dark: var(--ithx-info-surface);
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --color-forest: var(--ithx-primary-green);
-  --color-emerald: var(--ithx-edge-green);
-  --color-lime: var(--ithx-sage-mist);
-  --color-night: var(--ithx-night-green);
-  --max-width: 1240px;
-  --radius-sm: 0.45rem;
-  --radius-card: 0.75rem;
-  --radius-lg: 1.25rem;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --color-background: var(--ithx-paper-marble);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-primary-green);
-  --color-muted: var(--ithx-canvas-muted);
-  --color-muted-foreground: var(--ithx-canvas-muted);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-light);
-  --color-hairline: var(--ithx-border-light);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-primary-green);
-  --color-canvas-action-foreground: var(--ithx-action-cream);
-  --color-focus: var(--ithx-primary-green);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-paper-marble);
-  --color-stage-edge: var(--ithx-paper-marble);
-  --color-hero-text: var(--ithx-primary-green);
-  --color-glitch: var(--ithx-edge-green);
-  --color-glitch-highlight: var(--ithx-primary-green);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-primary-green);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-canvas);
-  --color-warning: var(--ithx-warning-canvas);
-  --color-danger: var(--ithx-danger-canvas);
-  --color-info: var(--ithx-info-canvas);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
-  --story-foreground: var(--color-foreground);
-  --story-muted: var(--color-muted-foreground);
-  --story-accent: var(--color-accent);
-  --story-border: var(--color-border);
-  --story-rail-muted: color-mix(in srgb, var(--color-muted-foreground) 72%, transparent);
-  --story-space: clamp(4rem, 11vw, 10rem);
+  --icon-brand-compose: #4285F4;
+  --icon-brand-postgresql: #4169E1;
+  --icon-brand-docker: #2496ED;
+  --icon-brand-cloudflare: #F38020;
+  --social-brand-github: #181717;
+  --social-brand-linkedin: #0A66C2;
+  --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
+  --social-brand-whatsapp: #25D366;
+  --social-brand-foreground: #FFFFFF;
 }
+
 :root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='system'] { color-scheme: light dark; }
+
+/* ── Semantic roles: dark. Kept identical in both blocks below. ── */
 :root[data-theme='dark'] {
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
+  --mascot-shadow: var(--ref-bone);
   color-scheme: dark;
+  --surface: var(--ref-night);
+  --surface-raised: var(--ref-night-raised);
+  --surface-container: var(--ref-night-high);
+  --surface-inverse: var(--ref-bone);
+  --on-surface: var(--ref-bone);
+  --on-surface-muted: var(--ref-mist);
+  --on-surface-inverse: var(--ref-night);
+  --outline: var(--ref-bone);
+  --outline-variant: var(--ref-night-line);
+    --primary: var(--ref-sage);
+    --on-primary: var(--ref-night);
+    --primary-container: var(--ref-brand-deep);
+    --on-primary-container: var(--ref-brand-tint);
+    --secondary: var(--ref-sage);
+    --on-secondary: var(--ref-night);
+    --focus-ring: var(--ref-sage);
+  --success: var(--ref-green-light);
+  --danger: var(--ref-red-light);
+  --warning: var(--ref-amber-light);
+  --lift-color: var(--ref-bone);
+  --scrim: rgb(5 5 10 / 64%);
   --icon-brand-vercel: #FFFFFF;
   --icon-brand-github: #F0F6FC;
-  --color-background: var(--ithx-night-green);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-paper-marble);
-  --color-muted: var(--ithx-sage-mist);
-  --color-muted-foreground: var(--ithx-sage-mist);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-dark);
-  --color-hairline: var(--ithx-border-dark);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-action-cream);
-  --color-canvas-action-foreground: var(--ithx-primary-green);
-  --color-focus: var(--ithx-action-cream);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-night-green);
-  --color-stage-edge: var(--ithx-primary-green);
-  --color-hero-text: var(--ithx-paper-marble);
-  --color-glitch: var(--ithx-action-cream);
-  --color-glitch-highlight: var(--ithx-deep-surface);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-paper-marble);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-surface);
-  --color-warning: var(--ithx-warning-surface);
-  --color-danger: var(--ithx-danger-surface);
-  --color-info: var(--ithx-info-surface);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
 }
-:root[data-theme='system'] { color-scheme: light dark; }
+
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
-  --icon-brand-vercel: #FFFFFF;
-  --icon-brand-github: #F0F6FC;
-  --color-background: var(--ithx-night-green);
-  --color-surface: var(--ithx-primary-green);
-  --color-surface-raised: var(--ithx-primary-green);
-  --color-surface-strong: var(--ithx-deep-surface);
-  --color-surface-border: var(--ithx-edge-green);
-  --color-foreground: var(--ithx-paper-marble);
-  --color-muted: var(--ithx-sage-mist);
-  --color-muted-foreground: var(--ithx-sage-mist);
-  --color-on-surface: var(--ithx-on-surface);
-  --color-on-surface-muted: var(--ithx-sage-mist);
-  --color-border: var(--ithx-border-dark);
-  --color-hairline: var(--ithx-border-dark);
-  --color-accent: var(--ithx-action-cream);
-  --color-accent-foreground: var(--ithx-primary-green);
-  --color-canvas-action: var(--ithx-action-cream);
-  --color-canvas-action-foreground: var(--ithx-primary-green);
-  --color-focus: var(--ithx-action-cream);
-  --color-focus-on-surface: var(--ithx-action-cream);
-  --color-hero-background: var(--ithx-night-green);
-  --color-stage-edge: var(--ithx-primary-green);
-  --color-hero-text: var(--ithx-paper-marble);
-  --color-glitch: var(--ithx-action-cream);
-  --color-glitch-highlight: var(--ithx-deep-surface);
-  --color-loader: var(--ithx-action-cream);
-  --color-ink: var(--ithx-paper-marble);
-  --color-shadow: var(--ithx-shadow-color);
-  --color-success: var(--ithx-success-surface);
-  --color-warning: var(--ithx-warning-surface);
-  --color-danger: var(--ithx-danger-surface);
-  --color-info: var(--ithx-info-surface);
-  --color-line: color-mix(in srgb, var(--color-muted-foreground) 24%, transparent);
-  --story-surface: color-mix(in srgb, var(--color-background) 88%, var(--color-surface-raised));
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
+  --mascot-shadow: var(--ref-bone);
+    --surface: var(--ref-night);
+    --surface-raised: var(--ref-night-raised);
+    --surface-container: var(--ref-night-high);
+    --surface-inverse: var(--ref-bone);
+    --on-surface: var(--ref-bone);
+    --on-surface-muted: var(--ref-mist);
+    --on-surface-inverse: var(--ref-night);
+    --outline: var(--ref-bone);
+    --outline-variant: var(--ref-night-line);
+    --primary: var(--ref-sage);
+    --on-primary: var(--ref-night);
+    --primary-container: var(--ref-brand-deep);
+    --on-primary-container: var(--ref-brand-tint);
+    --secondary: var(--ref-sage);
+    --on-secondary: var(--ref-night);
+    --focus-ring: var(--ref-sage);
+    --success: var(--ref-green-light);
+    --danger: var(--ref-red-light);
+    --warning: var(--ref-amber-light);
+    --lift-color: var(--ref-bone);
+    --scrim: rgb(5 5 10 / 64%);
+    --icon-brand-vercel: #FFFFFF;
+    --icon-brand-github: #F0F6FC;
   }
 }

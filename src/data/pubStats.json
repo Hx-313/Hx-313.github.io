@@ -1,0 +1,47 @@
+{
+  "fetchedAt": "2026-12-09T09:58:49.894Z",
+  "source": "https://pub.dev/api/packages",
+  "packages": {
+    "smart_google_ads": {
+      "version": "0.4.1",
+      "published": "2026-12-04T09:54:34.310013Z",
+      "grantedPoints": 160,
+      "maxPoints": 160,
+      "likeCount": 1,
+      "downloadCount30Days": 694,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "sdk": "^3.12.2"
+    },
+    "smart_inapp_purchase": {
+      "version": "0.2.0",
+      "published": "2026-11-20T10:20:04.055575Z",
+      "grantedPoints": 160,
+      "maxPoints": 160,
+      "likeCount": 0,
+      "downloadCount30Days": 129,
+      "platforms": [
+        "Android",
+        "iOS",
+        "macOS"
+      ],
+      "sdk": "^3.12.2"
+    },
+    "flutter_local_smart_notifications": {
+      "version": "0.2.0",
+      "published": "2026-11-24T06:31:10.645236Z",
+      "grantedPoints": 150,
+      "maxPoints": 160,
+      "likeCount": 0,
+      "downloadCount30Days": 138,
+      "platforms": [
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "sdk": "^3.12.0"
+    }
+  }
+}

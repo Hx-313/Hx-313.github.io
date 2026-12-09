@@ -1,319 +1,179 @@
-/* ============================================================================
-   Services — calm tabs over solid matte itHX brand cards
-   ============================================================================ */
-
-.services-section {
+/* Capabilities v2: chapter 03, tab pills and a process window of sticky notes. Tokens only. */
+.capabilities {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 86vh;
-  padding: clamp(3.75rem, 7vh, 5.75rem) 0;
-  box-sizing: border-box;
-  overflow: hidden;
+  padding: 0 var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
+  color: var(--on-surface);
   scroll-margin-top: var(--header-offset, 4.5rem);
-
-  /* Semantic itHX tokens */
-  --bg-void: var(--color-background);
-  --ink-primary: var(--color-foreground);
-  --ink-muted: var(--color-muted-foreground);
-  --signal: var(--color-accent);
-  --services-card-foreground: var(--color-on-surface);
-  --services-card-muted: var(--color-on-surface-muted);
-  --services-icon-color: var(--color-on-surface);
-
-  /* Solid matte brand card tokens (Zero Opacity) */
-  --services-card-bg: var(--color-surface);
-  --services-card-border: var(--color-surface-border);
-  --services-card-shadow: 0 4px 20px color-mix(in srgb, var(--ithx-shadow-color) 18%, transparent), 0 1px 4px color-mix(in srgb, var(--ithx-shadow-color) 10%, transparent);
-  --services-card-hover-bg: var(--color-surface-strong);
-  --services-card-hover-border: var(--color-focus-on-surface);
-  --services-card-hover-shadow: 0 12px 36px color-mix(in srgb, var(--ithx-shadow-color) 28%, transparent);
-  --services-icon-bg: color-mix(in srgb, var(--color-on-surface) 7%, var(--color-surface));
-  --services-icon-border: color-mix(in srgb, var(--color-on-surface) 14%, var(--color-surface-border));
-  --services-icon-hover-bg: var(--color-surface-strong);
-  --services-icon-glow: transparent;
-  --services-icon-glow-active: transparent;
-  --services-tab-border: var(--color-border);
-
-  background: transparent;
-  color: var(--ink-primary);
-  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.services-container {
-  width: min(1180px, 88vw);
+.capabilities-inner {
+  max-width: 1180px;
   margin: 0 auto;
-}
-
-.services-label {
-  margin: 0 0 clamp(1.75rem, 4vh, 2.75rem);
-}
-
-.services-tabs {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(1.35rem, 4vw, 2.25rem);
-  overflow-x: auto;
-  border-bottom: 1px solid var(--services-tab-border);
-  scrollbar-width: none;
-  scroll-padding-inline: 0.25rem;
-}
-
-.services-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.services-tab {
-  position: relative;
-  flex: 0 0 auto;
-  margin: 0 0 -1px;
-  padding: 0 0 0.85rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--ink-muted);
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: left;
-  transition: color 180ms ease, border-color 180ms ease;
-}
-
-.services-tab:hover,
-.services-tab:focus-visible,
-.services-tab.is-active {
-  color: var(--ink-primary);
-}
-
-.services-tab.is-active {
-  border-bottom-color: var(--signal);
-}
-
-.services-tab:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 4px;
-}
-
-.services-panels {
-  position: relative;
-  display: grid;
-  margin-top: clamp(2.25rem, 5vh, 3.25rem);
-  isolation: isolate;
-}
-
-.services-panel {
-  grid-area: 1 / 1;
-  min-width: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 180ms ease, visibility 0s linear 180ms;
-}
-
-.services-panel.is-active {
-  z-index: 1;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition: opacity 180ms ease, visibility 0s linear 0s;
-}
-
-/* Card Grid Layout */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.2vw, 1.5rem);
-  border: none;
-}
-
-/* Premium Solid Brand Cards */
-.services-item {
-  position: relative;
+  padding-top: clamp(var(--space-16), 8vw, var(--space-24));
+  border-top: 1px solid var(--outline-variant);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  min-height: clamp(14rem, 19vw, 17rem);
-  padding: clamp(1.75rem, 2.6vw, 2.4rem) clamp(1.5rem, 2.2vw, 2rem);
-  border: 1px solid var(--services-card-border);
-  border-radius: var(--radius-card, 0.75rem);
-  background: var(--services-card-bg);
-  box-shadow: var(--services-card-shadow);
-  overflow: hidden;
-  cursor: default;
-  transition: transform 320ms var(--ease-out, ease-out),
-              border-color 320ms var(--ease-out, ease-out),
-              background-color 320ms var(--ease-out, ease-out),
-              box-shadow 320ms var(--ease-out, ease-out);
-}
-
-/* Accent top band */
-.services-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 1.5rem;
-  right: 1.5rem;
-  height: 2px;
-  border-radius: 0 0 4px 4px;
-  background: var(--signal);
-  opacity: 0.35;
-  transition: opacity 320ms ease, left 320ms ease, right 320ms ease;
-}
-
-/* Corner glow accent */
-.services-item::after {
-  content: '';
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: var(--signal);
-  opacity: 0.035;
-  pointer-events: none;
-  transition: opacity 320ms ease, transform 320ms ease;
-  will-change: opacity, transform;
-}
-
-.services-item:hover {
-  transform: translateY(-5px);
-  background: var(--services-card-hover-bg);
-  border-color: var(--services-card-hover-border);
-  box-shadow: var(--services-card-hover-shadow);
-}
-
-.services-item:hover::before {
-  opacity: 1;
-  left: 0;
-  right: 0;
-  border-radius: 0;
-}
-
-.services-item:hover::after {
-  opacity: 0.07;
-  transform: scale(1.25);
-}
-
-/* Icon Badge — larger, visually distinct */
-.services-item-icon {
-  display: flex;
-  width: 3.4rem;
-  height: 3.4rem;
-  margin-bottom: clamp(1.25rem, 2.2vh, 1.75rem);
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1.5px solid var(--services-icon-border);
-  border-radius: 0.6rem;
-  background: var(--services-icon-bg);
-  color: var(--services-icon-color);
-  font-size: 1.5rem;
-  box-shadow: 0 0 0 4px var(--services-icon-glow, transparent);
-  transition: border-color 280ms ease, color 280ms ease, transform 280ms ease,
-              background-color 280ms ease, box-shadow 280ms ease;
+  gap: clamp(var(--space-6), 3vw, var(--space-8));
+  text-align: center;
 }
 
-.services-item:hover .services-item-icon {
-  border-color: var(--services-card-hover-border);
-  background: var(--services-icon-hover-bg);
-  box-shadow: 0 0 0 5px var(--services-icon-glow-active, transparent);
-  transform: scale(1.07) rotate(-2deg);
-}
-
-.services-item-name {
-  max-width: 22ch;
-  margin: 0 0 0.7rem;
-  color: var(--services-card-foreground);
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.services-item-description {
-  max-width: 36ch;
+.capabilities-inner > .ui-chapter {
+  align-self: stretch;
   margin: 0;
-  margin-top: auto;
-  color: var(--services-card-muted);
+}
+
+.capabilities-title {
+  max-width: 900px;
+}
+
+/* ── Tabs ──────────────────────────────────────────── */
+.capabilities-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.capabilities-tab {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-surface);
   font-family: var(--font-body);
-  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
-  font-weight: 400;
-  line-height: 1.65;
-  text-wrap: pretty;
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
 }
 
-@media (max-width: 900px) {
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .services-item {
-    min-height: 14rem;
-    padding: 1.75rem 1.5rem;
-  }
-
-  .services-item-name {
-    font-size: clamp(1.15rem, 2.5vw, 1.35rem);
-  }
-
-  .services-item-description {
-    font-size: 0.92rem;
-  }
+.capabilities-tab:hover {
+  transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-  .services-section {
-    min-height: auto;
-    padding: 3.75rem 0 4.25rem;
-  }
+.capabilities-tab:active {
+  transform: translateY(1px);
+}
 
-  .services-container {
-    width: min(100% - 2.5rem, 720px);
-  }
+.capabilities-tab[aria-selected='true'] {
+  background: var(--surface-inverse);
+  color: var(--on-surface-inverse);
+}
 
-  .services-tabs {
-    gap: 1.5rem;
-  }
+.capabilities-tab:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
 
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+/* ── Process window ────────────────────────────────── */
+.capabilities-window {
+  align-self: stretch;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  overflow: hidden;
+  text-align: left;
+}
 
-  .services-item {
-    min-height: 0;
-    padding: 1.6rem 1.35rem;
-  }
+.capabilities-window__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--outline-variant);
+}
 
-  .services-item-icon {
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: 1.3rem;
-    margin-bottom: 1.15rem;
-  }
+.capabilities-window__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--outline-variant);
+}
 
-  .services-item-name,
-  .services-item-description {
-    max-width: 100%;
+.capabilities-window__path {
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--on-surface-muted);
+}
+
+.capabilities-panel {
+  min-height: 300px;
+  padding: var(--space-8) var(--space-6);
+  background-image: radial-gradient(var(--outline-variant) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.capabilities-panel:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+/* ── Sticky notes ──────────────────────────────────── */
+.capabilities-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.capabilities-note {
+  flex: 1 1 230px;
+  max-width: 300px;
+  padding: var(--space-4);
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-md);
+  background: var(--note-bg);
+  color: var(--on-pastel);
+  transform: rotate(var(--note-tilt, 0deg));
+}
+
+.capabilities-note--lime { --note-bg: var(--pastel-lime); }
+.capabilities-note--sky { --note-bg: var(--pastel-sky); }
+.capabilities-note--pink { --note-bg: var(--pastel-pink); }
+.capabilities-note--yellow { --note-bg: var(--pastel-yellow); }
+.capabilities-note--mint { --note-bg: var(--pastel-mint); }
+
+.capabilities-note__name {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.capabilities-note__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--on-pastel-muted);
+}
+
+/* ── Breakpoints and motion ────────────────────────── */
+@media (max-width: 599px) {
+  .capabilities-note {
+    max-width: none;
+    transform: rotate(calc(var(--note-tilt, 0deg) / 2));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-tab,
-  .services-panel,
-  .services-item,
-  .services-item-icon,
-  .services-item::before {
+  .capabilities-tab {
     transition: none;
-    transform: none !important;
+  }
+
+  .capabilities-tab:hover,
+  .capabilities-tab:active {
+    transform: none;
   }
 }

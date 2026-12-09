@@ -1,0 +1,49 @@
+/* Copy and screenshot guard: deterrents on [data-guard-media]. Tokens only. */
+.copy-guard [data-guard-media] {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.copy-guard [data-guard-media] img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* The watermark layer covers the image, so a right-click or long-press never lands on the <img>. */
+.copy-guard [data-guard-media]::after {
+  content: attr(data-watermark);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-3);
+  color: var(--on-pastel);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  opacity: 0.4;
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent 0 var(--space-16),
+    var(--guard-stripe) var(--space-16) calc(var(--space-16) + 1px)
+  );
+}
+
+.copy-guard {
+  --guard-stripe: var(--outline-variant);
+}
+
+/* Out of focus or after PrintScreen: the media blur until the page has focus again. */
+.copy-guard.is-shielded [data-guard-media] > * {
+  filter: blur(18px);
+}
+
+@media print {
+  .copy-guard [data-guard-media] > * {
+    visibility: hidden;
+  }
+}

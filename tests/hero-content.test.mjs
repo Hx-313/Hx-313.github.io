@@ -1,53 +1,84 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { HERO_TEXT } from '../src/core/constants/hero/heroText.js';
 
-test('HeroContent presents the approved punchline and conversion paths', () => {
-  const content = readFileSync(resolve('src/modules/home/presentation/hero/HeroContent.jsx'), 'utf-8');
+const read = (p) => readFileSync(resolve(p), 'utf-8');
 
-  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps');
+test('HeroContent presents the approved punchline and conversion paths, primary CTA first', () => {
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+
+  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps that');
   assert.equal(HERO_TEXT.title.highlight, 'hold together.');
   assert.equal(HERO_TEXT.actions.seeWork, 'See My Work');
   assert.equal(HERO_TEXT.actions.letPlan, "Let's Work Together");
 
+  assert.ok(content.includes('HERO_TEXT.kicker'), 'References the kicker');
   assert.ok(content.includes('HERO_TEXT.title.prefix'), 'References hero punchline lead');
   assert.ok(content.includes('HERO_TEXT.title.highlight'), 'References hero punchline accent');
+  assert.ok(content.includes('HERO_TEXT.description'), 'References the description');
   assert.ok(content.includes('HERO_TEXT.actions.seeWork'), 'References work CTA');
   assert.ok(content.includes('HERO_TEXT.actions.letPlan'), 'References planning CTA');
   assert.ok(content.includes('href="#projects"'), 'Work CTA targets the projects sequence');
   assert.ok(content.includes('href="#contact"'), 'Planning CTA targets contact');
-  assert.ok(content.includes('HERO_TEXT.socials.github'), 'Includes GitHub social link');
-  assert.ok(content.includes('HERO_TEXT.socials.linkedin'), 'Includes LinkedIn social link');
-  assert.ok(content.includes('HERO_TEXT.socials.email'), 'Includes email social link');
+  assert.ok(content.indexOf('variant="glossy"') < content.indexOf('variant="outline"'), 'Primary CTA comes first');
+  assert.match(content, /<h1 id="hero-title"/, 'Heading keeps the id the section is labelled by');
+  assert.ok(!/HERO_TEXT\.socials|react-icons/.test(content), 'Socials left the hero (header and footer carry them)');
 });
 
-test('HeroVisual assembles the globe portal and opposing identity arcs', () => {
-  const visual = readFileSync(resolve('src/modules/home/presentation/hero/HeroVisual.jsx'), 'utf-8');
-  const css = readFileSync(resolve('src/modules/home/presentation/hero/hero.css'), 'utf-8');
+test('Hero uses the mascot crew as its visual and routes Dash, the primary mascot, to the Welcome Center', () => {
+  const hero = read('src/modules/home/presentation/hero/Hero.jsx');
 
-  assert.ok(visual.includes('HERO_GLOBE_VIDEO'), 'Uses the digital earth video loop');
-  assert.ok(visual.includes('HERO_TEXT.orbitVisual.nameArc'), 'Uses the approved top arc identity');
-  assert.ok(visual.includes('HERO_TEXT.orbitVisual.rolesArc'), 'Uses the approved role arc');
-  assert.ok(visual.includes('proofMetrics'), 'Uses real proof-point KPI data');
-  assert.match(visual, /hero-visual-stats/);
-  assert.match(css, /\.hero-visual\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?inset:\s*0;/);
-  assert.match(css, /\.hero-globe-portal\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9/);
-  assert.match(css, /mask-image:/);
-  assert.match(css, /filter:\s*blur\(0\.8px\)/);
-  assert.match(css, /heroArcTextSweep/);
-  assert.match(css, /animation: heroArcTextSweep 13s linear/);
-  assert.match(css, /heroArcRotateTop/);
-  assert.match(css, /heroArcRotateBottom/);
-  assert.match(css, /heroMarqueeSweep/);
-  assert.match(css, /border-radius:\s*9999px/);
-  assert.match(css, /\.hero-social-link\s*\{[\s\S]*?border-radius:\s*50%/);
+  assert.match(hero, /from '\.\.\/\.\.\/\.\.\/\.\.\/shared\/mascots\/index\.js'/);
+  assert.match(hero, /hero-crew__button[\s\S]*?<Dash\s[^>]*expression="pointing"/, 'Dash, the primary mascot, leads and opens the Welcome Center');
+  assert.match(hero, /<Aero\s[^>]*expression="happy"/);
+  assert.match(hero, /aria-labelledby="hero-title"/);
+  assert.match(hero, /<button type="button" className="hero-crew__button" aria-label=\{HERO_TEXT\.crew\.aria\}/);
+  assert.match(hero, /WELCOME_OPEN_EVENT/, 'Dash opens the Welcome Center through the shared event');
+  assert.ok(!/HeroVisual|LoopVideo|HERO_GLOBE_VIDEO|marquee|orbitVisual/.test(hero), 'Globe, arcs and marquee are gone');
+  assert.match(hero, /<section className="hero" aria-labelledby="hero-title">/, 'No intro hand-off states: the hero enters on load');
 });
 
-test('HomePage starts with opening intro hook experience', () => {
-  const homePage = readFileSync(resolve('src/modules/home/presentation/HomePage.jsx'), 'utf-8');
+test('HeroProof renders the profile facts and the shipped-apps strip from data', () => {
+  const proof = read('src/modules/home/presentation/hero/HeroProof.jsx');
+  const data = read('src/data/shippedApps.js');
 
-  assert.ok(homePage.includes("initialExperienceState = 'intro'"), 'Starts with the intro hook experience');
-  assert.ok(homePage.includes("transitioning={experienceState === 'handoff'}"), 'Passes handoff state into the hero');
+  assert.equal(HERO_TEXT.facts.length, 4);
+  assert.deepEqual(HERO_TEXT.facts.map((f) => f.label), ['Role', 'Base', 'Local time', 'Availability']);
+  const apps = [...data.matchAll(/name: '([^']+)', icon: assetPath\('(\/assets\/logos\/[a-z-]+\.webp)'\)/g)];
+  assert.ok(apps.length >= 7, 'Seven shipped apps or more, each with a name and a webp icon through assetPath()');
+  for (const [, , icon] of apps) assert.ok(existsSync(resolve(`public${icon}`)), `${icon} exists`);
+
+  assert.match(proof, /<dl className="hero-facts" aria-label=\{HERO_TEXT\.aria\.facts\}/);
+  assert.match(proof, /HERO_TEXT\.facts\.map/);
+  assert.match(proof, /shippedApps\.map/);
+  assert.match(proof, /alt=\{app\.name\}/, 'Icons are named for assistive tech');
+  assert.match(proof, /loading="lazy"/);
+  assert.ok(!/['"][A-Z][a-z]+ [a-z]+['"]/.test(proof.replace(/className="[^"]*"/g, '')), 'No literal copy in JSX');
+});
+
+test('hero.css follows the theme, uses tokens only, and animates transform/opacity', () => {
+  const css = read('src/modules/home/presentation/hero/hero.css');
+
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'No hex colors');
+  assert.ok(!/color-scheme:\s*dark|data-theme/.test(css), 'No forced-dark stage');
+  assert.ok(!/heroArcTextSweep|heroMarqueeSweep|hero-globe|mask-image|filter:\s*blur/.test(css), 'v1 hero effects removed');
+  assert.match(css, /\.hero-title strong\s*\{[\s\S]*?background:\s*var\(--pastel-lime\)/, 'Lime pill highlight');
+  assert.match(css, /\.hero-crew__button:focus-visible\s*\{[\s\S]*?outline:/, 'Visible focus on the crew button');
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*grid-template-areas: 'dash content aero'/, 'Crew flanks the headline on desktop');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  const keyframes = css.match(/@keyframes[\s\S]*?\}\s*\}/g) ?? [];
+  for (const block of keyframes) {
+    const props = [...block.matchAll(/^\s*([a-z-]+):/gm)].map((m) => m[1]);
+    assert.ok(props.every((p) => ['opacity', 'transform'].includes(p)), `keyframes animate transform/opacity only: ${props}`);
+  }
+});
+
+test('HomePage mounts the sections directly, with no intro state', () => {
+  const homePage = read('src/modules/home/presentation/HomePage.jsx');
+
+  assert.ok(!/OpeningExperience|experienceState|useState|isSiteReady/.test(homePage), 'No intro, no hand-off state');
+  assert.match(homePage, /<Hero \/>/);
+  assert.match(homePage, /<WelcomeCenter \/>/, 'The Welcome Center mounts with the page');
 });

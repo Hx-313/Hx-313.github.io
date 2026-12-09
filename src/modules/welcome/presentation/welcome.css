@@ -1,0 +1,161 @@
+/* Welcome Center (Phase 5). Tokens only. */
+.welcome-launcher {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: var(--z-overlay);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 18px 6px 8px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  box-shadow: var(--lift);
+  font: 600 var(--text-label, 0.875rem) / 1 var(--font-body);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.welcome-launcher:hover { box-shadow: var(--lift-hover); transform: translateY(-2px); }
+.welcome-launcher:active { box-shadow: var(--lift-pressed); transform: translateY(var(--lift-travel)); }
+.welcome-launcher:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.welcome-launcher__mascot { width: 32px; height: auto; }
+
+.welcome-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: auto;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  box-shadow: var(--lift-card);
+}
+
+.welcome-dialog::backdrop { background: var(--scrim); }
+
+.welcome-dialog[open] { animation: welcome-in var(--dur-base) var(--ease-out-expo); }
+
+@keyframes welcome-in { from { opacity: 0; transform: translateY(12px); } }
+
+.welcome-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.welcome-dialog__title {
+  margin: 0;
+  font: 700 var(--text-label, 0.875rem) / 1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.welcome-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.welcome-dialog__close:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+.welcome-dialog__speech {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.welcome-dialog__mascot { flex: none; width: 72px; }
+
+.welcome-dialog__bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+}
+
+.welcome-dialog__speaker {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 0.75rem / 1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.welcome-dialog__bubble p {
+  margin: 0;
+  font: 500 1.0625rem / 1.5 var(--font-body);
+}
+
+.welcome-dialog__facts {
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+  font: 400 0.9375rem / 1.5 var(--font-body);
+}
+
+.welcome-dialog__facts li + li { margin-top: 4px; }
+
+.welcome-dialog__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-dialog__option { width: 100%; justify-content: center; }
+
+.welcome-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.welcome-dialog__progress {
+  font: 500 0.8125rem / 1 var(--font-mono);
+  color: var(--on-surface-muted);
+}
+
+.welcome-dialog__nav { display: inline-flex; gap: 8px; }
+
+/* Keep the footer's last row (back to top) clear of the launcher on small screens. */
+@media (max-width: 767px) {
+  body:has(.welcome-launcher) .site-footer { padding-bottom: 88px; }
+}
+
+/* A section the guide just brought into view. Static ring, no animation. */
+[data-welcome-focus] {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: var(--radius-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-launcher,
+  .welcome-dialog[open] { transition: none; animation: none; }
+  .welcome-launcher:hover { transform: none; }
+}

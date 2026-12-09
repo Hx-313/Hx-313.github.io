@@ -1,0 +1,11 @@
+/* /about/ only: the closing call to action lines up with the about section above it. */
+.about-page-cta {
+  max-width: 1180px;
+  margin: 0 auto var(--space-20);
+}
+
+@media (max-width: 1228px) {
+  .about-page-cta {
+    margin-inline: var(--space-6);
+  }
+}

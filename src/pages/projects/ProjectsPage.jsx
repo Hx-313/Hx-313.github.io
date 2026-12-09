@@ -1,85 +1,121 @@
-import { animate, stagger } from 'animejs';
-import { useEffect, useRef } from 'react';
-import { FaApple, FaGooglePlay } from 'react-icons/fa6';
-import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
-
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageText.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
+import { breadcrumbSchema, projectsItemListSchema } from '../../core/constants/seo/schemas.js';
 import { showcaseProjects } from '../../data/projects.js';
+import { packages } from '../../data/packages.js';
+import { appPages } from '../../data/appPages.js';
 import ContactSection from '../../modules/contact/presentation/ContactSection.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
-import { breadcrumbSchema, projectsItemListSchema } from '../../core/constants/seo/schemas.js';
+import CopyGuard from '../../shared/guard/CopyGuard.jsx';
+import Button from '../../shared/ui/Button.jsx';
+import Card from '../../shared/ui/Card.jsx';
+import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
+import Pill from '../../shared/ui/Pill.jsx';
+import Tag from '../../shared/ui/Tag.jsx';
+import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
-const WHEEL_GESTURE_GAP = 60;
+// Every app has a full page and one record in appPages.js; showcaseProjects holds archive-only
+// records (WOS); open-source packages come from packages.js. No app is listed twice.
+const archiveRecords = [...showcaseProjects, ...appPages, ...packages];
+const FILTER_KINDS = ['all', 'app', 'package', 'system'];
+const { guard } = PROJECTS_PAGE_TEXT;
 
-const projectRevealConfig = {
-  readmate: { reveal: 'radial' },
-  expenseflow: { reveal: 'horizontal' },
-  translator: { reveal: 'vertical' },
-  'noor-ul-quran': { reveal: 'radial' },
-  'pet-care': { reveal: 'horizontal' },
-  quickscan: { reveal: 'vertical' },
-};
-
-const projectSummaries = {
-  readmate: 'Read and work across document formats in one mobile office suite. Create protected PDFs, listen to EPUBs, and edit XLSX workbooks in version 2.',
-  expenseflow: 'One offline-first workspace for personal and business finances, from daily spending to cheque lifecycles.',
-  translator: 'Voice, conversation, camera, and text translation for online and offline communication.',
-  'noor-ul-quran': 'Quran reading, prayer times, Qibla, and Ramadan tools in one Islamic app, with 10K+ downloads across Android and iOS.',
-  'pet-care': 'On-device profiles, care history, daily routines, and reminders for multi-pet households.',
-  quickscan: 'Scan QR codes and barcodes, open the right action, or create your own. Works offline on Android, with 10K+ Google Play downloads.',
-};
-
-const featuredSummary =
-  'Your documents, together in one place. Read PDF, Word, Excel, PowerPoint, EPUB, and more; turn images and scans into password-protected PDFs; then work in the full XLSX editor and basic Word editor added in version 2.';
-
-function getStoreLinks(project) {
-  const candidates = [
-    { label: 'Google Play', href: project.storeLinks?.googlePlay, Icon: FaGooglePlay },
-    { label: 'App Store', href: project.storeLinks?.appStore, Icon: FaApple },
-  ];
-
-  return candidates.filter(({ label, href }) => {
-    if (!href) return false;
-
-    try {
-      const url = new URL(href);
-      const expectedHost = label === 'Google Play' ? 'play.google.com' : 'apps.apple.com';
-      return url.protocol === 'https:' && url.hostname === expectedHost && url.pathname.length > 1;
-    } catch {
-      return false;
-    }
-  });
+// Mix the archive: deal the kinds out in turn (app, system, package, app, ...) so similar records never
+// sit in one block. Deterministic, so the pre-rendered HTML matches the client.
+function interleaveByKind(records) {
+  const queues = FILTER_KINDS.slice(1).map((kind) => records.filter((record) => record.kind === kind));
+  const mixed = [];
+  while (queues.some((queue) => queue.length)) {
+    for (const queue of queues) if (queue.length) mixed.push(queue.shift());
+  }
+  return mixed;
 }
 
 function StoreLinks({ project, featured = false }) {
   const links = getStoreLinks(project);
-  if (links.length === 0) return null;
+  const { card, store } = PROJECTS_PAGE_TEXT;
+  if (links.length === 0 && !project.detailHref && !project.links?.pub) return null;
 
   return (
-    <div className={`projects-page__store-links ${featured ? 'is-featured' : ''}`}>
-      {links.map(({ label, href, Icon }) => (
-        <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-          <Icon aria-hidden="true" />
-          <span>{featured ? `Get it on ${label}` : label}</span>
-          <FiArrowUpRight aria-hidden="true" />
-        </a>
+    <div className="archive-card__stores">
+      {project.detailHref && (
+        <Link to={project.detailHref} className={`ui-button ui-button--${featured ? 'ink' : 'outline'} ui-button--${featured ? 'md' : 'sm'}`}>
+          <span className="ui-button__label">{project.kind === 'package' ? card.viewPackage : card.view}</span>
+          <span className="ui-button__trailing" aria-hidden="true">→</span>
+        </Link>
+      )}
+      {project.links?.pub && (
+        <Button href={project.links.pub} external variant="outline" size={featured ? 'md' : 'sm'} trailing="↗" aria-label={`${card.pub} (${store.aria})`}>
+          {card.pub}
+        </Button>
+      )}
+      {links.map(({ key, href, label }) => (
+        <Button
+          key={key}
+          href={href}
+          external
+          variant={featured ? 'ink' : 'outline'}
+          size={featured ? 'md' : 'sm'}
+          trailing="↗"
+          aria-label={`${label} (${store.aria})`}
+        >
+          {featured ? `${store.prefix} ${label}` : label}
+        </Button>
       ))}
     </div>
   );
 }
 
-function ProjectCard({ project }) {
-  const summary = projectSummaries[project.id] || project.description;
-
+function ProjectMeta({ project }) {
   return (
-    <article
-      className={`projects-page__card projects-page__card--${project.id}`}
-      id={project.id}
-      data-tone={project.theme === 'light' ? 'light' : 'dark'}
-      aria-labelledby={`${project.id}-title`}
-    >
-      <div className="projects-page__card-media">
+    <dl className="archive-card__meta">
+      {project.role && (
+        <div>
+          <dt>{PROJECTS_PAGE_TEXT.card.role}</dt>
+          <dd>{project.role}</dd>
+        </div>
+      )}
+      <div>
+        <dt>{PROJECTS_PAGE_TEXT.card.builtWith}</dt>
+        <dd>{project.tech}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function ProjectDetails({ project }) {
+  return (
+    <details className="archive-card__details">
+      <summary>{PROJECTS_PAGE_TEXT.card.details}</summary>
+      <div className="archive-card__details-body">
+        <p>{project.description}</p>
+        <dl className="archive-card__meta">
+          <div>
+            <dt>{project.toolsLabel || PROJECTS_PAGE_TEXT.card.tools}</dt>
+            <dd>{project.tools}</dd>
+          </div>
+          <div>
+            <dt>{PROJECTS_PAGE_TEXT.card.platforms}</dt>
+            <dd>{project.platforms.join(' · ')}</dd>
+          </div>
+        </dl>
+      </div>
+    </details>
+  );
+}
+
+// Packages have no screenshots: the media slot carries the pub name and live version instead.
+function CardMedia({ project }) {
+  if (project.image) {
+    return (
+      <div
+        className={`ui-card__media archive-card__media archive-card__media--${project.tone}${project.imageFit === 'contain' ? ' archive-card__media--contain' : ''}`}
+        data-guard-media
+        data-watermark={guard.watermark}
+      >
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -89,174 +125,138 @@ function ProjectCard({ project }) {
           decoding="async"
         />
       </div>
+    );
+  }
+  return (
+    <div className={`ui-card__media archive-card__media archive-card__media--${project.tone} archive-card__media--mark`} aria-hidden="true">
+      <span className="archive-card__mark-kicker">
+        {PROJECTS_PAGE_TEXT.card.pub} · v{project.stats.version}
+      </span>
+      <span className="archive-card__mark">{project.name}</span>
+    </div>
+  );
+}
 
-      <div className="projects-page__card-copy">
-        <h3 id={`${project.id}-title`}>{project.name}</h3>
-        <p className="projects-page__category">{project.category}</p>
-        <p className="projects-page__summary">{summary}</p>
-
-        <div className="projects-page__card-meta">
-          <div>
-            <span>Role</span>
-            <strong>{project.role}</strong>
-          </div>
-          <div>
-            <span>Built with</span>
-            <strong>{project.tech}</strong>
-          </div>
-        </div>
-
-        <details className="projects-page__details">
-          <summary>Project details</summary>
-          <div className="projects-page__details-content">
-            <p>{project.description}</p>
-            <dl>
-              <div>
-                <dt>{project.toolsLabel || 'Tools'}</dt>
-                <dd>{project.tools}</dd>
-              </div>
-              <div>
-                <dt>Platforms</dt>
-                <dd>{project.platforms.join(' · ')}</dd>
-              </div>
-            </dl>
-          </div>
-        </details>
-
+// One project per row: media on one side, the minor details on the other; rows alternate sides.
+function ProjectCard({ project, position, total }) {
+  return (
+    <Card as="li" variant="outlined" className="archive-card archive-card--row" id={project.id} aria-labelledby={`${project.id}-title`}>
+      <CardMedia project={project} />
+      <div className="archive-card__body">
+        <p className="archive-card__index" aria-hidden="true">{PROJECTS_PAGE_TEXT.archive.position(position, total)}</p>
+        <p className="archive-card__label">
+          <Tag tone={project.tone}>{project.category}</Tag>
+          {project.status === 'in-development' && <Tag>{PROJECTS_PAGE_TEXT.card.inDevelopment}</Tag>}
+        </p>
+        <h3 id={`${project.id}-title`} className="archive-card__title">{project.name}</h3>
+        <p className="archive-card__text">{project.summary}</p>
+        <ProjectMeta project={project} />
+        <ProjectDetails project={project} />
         <StoreLinks project={project} />
       </div>
-    </article>
+    </Card>
+  );
+}
+
+function KindFilter({ value, onChange }) {
+  const { filter } = PROJECTS_PAGE_TEXT;
+  return (
+    <Pill as="div" role="group" aria-label={filter.aria} className="archive-filter">
+      {FILTER_KINDS.map((kind) => (
+        <button
+          key={kind}
+          type="button"
+          className="archive-filter__option"
+          aria-pressed={value === kind}
+          onClick={() => onChange(kind)}
+        >
+          {filter[kind]}
+        </button>
+      ))}
+    </Pill>
   );
 }
 
 const projectsSchemas = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: 'Projects', url: '/projects' },
+    { name: 'Projects', url: '/projects/' },
   ]),
-  projectsItemListSchema(showcaseProjects.map(({ name, id }) => ({ name, id }))),
+  projectsItemListSchema(archiveRecords.map(({ name, id, detailHref }) => ({ name, id, detailHref }))),
 ];
 
-export default function ProjectsPage({ theme = 'dark' }) {
-  const introRef = useRef(null);
-  const featuredRef = useRef(null);
-  const featuredProject = showcaseProjects.find((project) => project.id === 'readmate');
-  const archiveProjects = showcaseProjects.filter((project) => project.id !== 'readmate');
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const targets = [introRef.current, featuredRef.current].filter(Boolean);
-    if (targets.length === 0) return undefined;
-
-    const entrance = animate(targets, {
-      opacity: [0.88, 1],
-      translateY: [14, 0],
-      delay: stagger(90),
-      duration: 560,
-      ease: 'outExpo',
-    });
-
-    return () => entrance.pause();
-  }, []);
+export default function ProjectsPage() {
+  const [kind, setKind] = useState('all');
+  const visible = kind === 'all' ? archiveRecords : archiveRecords.filter((project) => project.kind === kind);
+  const featured = visible.find((project) => project.featured);
+  const archive = visible.filter((project) => project !== featured);
+  const rows = interleaveByKind(archive);
+  const { chapter, headline, lead, featured: featuredText, archive: archiveText, contact } = PROJECTS_PAGE_TEXT;
 
   return (
-    <div className="projects-page" data-theme={theme}>
+    <div className="ui-page projects-page">
       <SEO title={SEO_TEXT.projectsTitle} description={SEO_TEXT.projectsDescription} schemas={projectsSchemas} />
 
-      <div className="projects-page__shell">
-        <header className="projects-page__intro" ref={introRef}>
-          <h1>Selected projects</h1>
-          <div className="projects-page__intro-row">
-            <p>
-              Mobile products built for everyday life—from money and language to faith, care, and work.
-              Designed, engineered, and shipped with a focus on useful details.
-            </p>
-            <a className="projects-page__scroll-link" href="#featured-project">
-              <span>Explore the work</span>
-              <FiArrowDown aria-hidden="true" />
-            </a>
-          </div>
+      <CopyGuard notice={guard.notice} className="projects-page__inner">
+        <header className="projects-page__intro">
+          <ChapterHeader index={chapter.index} label={chapter.label} />
+          <h1 className="ui-chapter-title">
+            {headline.lead} <span className="ui-chapter-title__soft">{headline.soft}</span>
+          </h1>
+          <p className="projects-page__lead">{lead}</p>
+          <KindFilter value={kind} onChange={setKind} />
         </header>
 
-        {featuredProject && (
-          <section className={`projects-page__featured projects-page__featured--${featuredProject.id}`} id="featured-project" ref={featuredRef} aria-labelledby="featured-project-title">
-            <div className="projects-page__featured-media">
+        {featured && (
+          <Card as="section" variant="filled" tone={featured.tone} className="archive-featured" id={featured.id} aria-labelledby="featured-project-title">
+            <div className="ui-card__media archive-featured__media" data-guard-media data-watermark={guard.watermark}>
               <img
-                src={featuredProject.image}
-                alt={featuredProject.imageAlt}
-                width={featuredProject.imageWidth}
-                height={featuredProject.imageHeight}
+                src={featured.image}
+                alt={featured.imageAlt}
+                width={featured.imageWidth}
+                height={featured.imageHeight}
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
               />
             </div>
-
-            <div className="projects-page__featured-copy">
-              <h2 id="featured-project-title">{featuredProject.name}</h2>
-              <p className="projects-page__category">{featuredProject.category}</p>
-              <p className="projects-page__featured-description">{featuredSummary}</p>
-
-              <div className="projects-page__proof-row">
-                {featuredProject.highlights?.map((highlight) => <span key={highlight}>{highlight}</span>)}
-                <span>{featuredProject.platforms.join(' · ')}</span>
-              </div>
-
-              <div className="projects-page__featured-meta">
-                <div>
-                  <span>My role</span>
-                  <strong>{featuredProject.role}</strong>
-                </div>
-                <div>
-                  <span>Built with</span>
-                  <strong>{featuredProject.tech}</strong>
-                </div>
-              </div>
-
-              <details className="projects-page__featured-details">
-                <summary>Full project scope</summary>
-                <p>{featuredProject.description}</p>
-                <dl>
-                  <div>
-                    <dt>{featuredProject.toolsLabel || 'Scope'}</dt>
-                    <dd>{featuredProject.tools}</dd>
-                  </div>
-                </dl>
-              </details>
-
-              <StoreLinks project={featuredProject} featured />
+            <div className="archive-featured__copy">
+              <p className="ui-card__label">{featuredText.label} · {featured.category}</p>
+              <h2 id="featured-project-title" className="archive-featured__title">{featured.name}</h2>
+              <p className="archive-featured__text">{featured.summary}</p>
+              <ul className="archive-featured__proof">
+                {featured.proof?.map((point) => (
+                  <li key={point}><Tag>{point}</Tag></li>
+                ))}
+                <li><Tag>{featured.platforms.join(' · ')}</Tag></li>
+              </ul>
+              <ProjectMeta project={featured} />
+              <ProjectDetails project={featured} />
+              <StoreLinks project={featured} featured />
             </div>
-          </section>
+          </Card>
         )}
 
-        <section className="projects-page__archive" id="project-archive" aria-labelledby="project-archive-title">
-          <div className="projects-page__archive-heading">
+        <section className="archive" aria-labelledby="project-archive-title">
+          <div className="archive__heading">
             <div>
-              <h2 id="project-archive-title">More from the portfolio</h2>
-              <p>Products and platforms, each shaped around a real workflow.</p>
+              <h2 id="project-archive-title" className="archive__title">{archiveText.heading}</h2>
+              <p className="archive__text">{archiveText.description}</p>
             </div>
-            <span className="projects-page__archive-count">{String(archiveProjects.length).padStart(2, '0')} projects</span>
+            <span className="archive__count" aria-live="polite">
+              {String(archive.length).padStart(2, '0')} {archiveText.countSuffix}
+            </span>
           </div>
 
-          <div className="projects-page__grid">
-            {archiveProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+          <ol className="archive__rows" aria-label={archiveText.aria}>
+            {rows.map((project, index) => (
+              <ProjectCard key={project.id} project={project} position={index + 1} total={rows.length} />
             ))}
-          </div>
+          </ol>
         </section>
-      </div>
+      </CopyGuard>
 
-      <div className="projects-page__contact-wrap">
-        <ContactSection
-          kickerIndex="07"
-          kickerLabel="Project inquiries · Engineering scope"
-          titlePrefix="Have a project in mind? "
-          titleAccent="Let's build it."
-          lead="Tell me what you are working on. We can talk through the product, its constraints, and the right way to ship it."
-          className="projects-page__contact"
-        />
-      </div>
+      <ContactSection kickerLabel={contact.kickerLabel} titleAccent={contact.titleAccent} lead={contact.lead} />
     </div>
   );
 }

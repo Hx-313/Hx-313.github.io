@@ -1,95 +1,56 @@
 import { useRef, useState } from 'react';
-import {
-  FiCreditCard,
-  FiLayers,
-  FiLink,
-  FiRefreshCw,
-  FiSend,
-  FiServer,
-  FiShield,
-  FiSmartphone,
-  FiTool,
-  FiZap,
-} from 'react-icons/fi';
-import { servicesData, SERVICES_TEXT } from './servicesData.js';
+import { SERVICES_TEXT } from '../../../../core/constants/services/servicesText.js';
+import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import './services.css';
 
-const SERVICE_ICONS = Object.freeze({
-  smartphone: FiSmartphone,
-  refresh: FiRefreshCw,
-  zap: FiZap,
-  rocket: FiSend,
-  shield: FiShield,
-  server: FiServer,
-  link: FiLink,
-  layers: FiLayers,
-  creditCard: FiCreditCard,
-});
+// Sticky-note presentation: pastel tone and tilt cycle by position.
+const NOTE_TONES = ['lime', 'sky', 'pink', 'yellow', 'mint'];
+const NOTE_TILTS = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg'];
 
-function ServiceIcon({ name }) {
-  const Icon = SERVICE_ICONS[name] || FiTool;
-
-  return <Icon aria-hidden="true" focusable="false" />;
-}
-
+// Chapter 03: category tabs above a "process window" of sticky notes.
 export default function Services() {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const tabRefs = useRef([]);
-
-  const selectTab = (index) => {
-    setActiveTabIndex(index);
-  };
+  const { tabs } = SERVICES_TEXT;
+  const activeTab = tabs[activeTabIndex];
 
   const handleTabKeyDown = (event, index) => {
     let nextIndex = index;
-
-    if (event.key === 'ArrowRight') {
-      nextIndex = (index + 1) % servicesData.tabs.length;
-    } else if (event.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + servicesData.tabs.length) % servicesData.tabs.length;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = servicesData.tabs.length - 1;
-    } else {
-      return;
-    }
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    else return;
 
     event.preventDefault();
-    selectTab(nextIndex);
+    setActiveTabIndex(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   return (
-    <section
-      id="services"
-      className="services-section"
-      aria-labelledby="services-heading"
-      data-section="services"
-    >
-      <div className="services-container">
-        <h2 id="services-heading" className="services-label section-heading">
-          {servicesData.label}
+    <section id="services" className="capabilities" aria-labelledby="services-heading" data-section="services">
+      <div className="capabilities-inner">
+        <ChapterHeader index={SERVICES_TEXT.chapter.index} label={SERVICES_TEXT.chapter.label} />
+
+        <h2 id="services-heading" className="ui-chapter-title capabilities-title">
+          {SERVICES_TEXT.headline.lead} <span className="ui-chapter-title__soft">{SERVICES_TEXT.headline.soft}</span>
         </h2>
 
-        <div className="services-tabs" role="tablist" aria-label={SERVICES_TEXT.aria.tablist}>
-          {servicesData.tabs.map((tab, index) => {
+        <div className="capabilities-tabs" role="tablist" aria-label={SERVICES_TEXT.aria.tablist}>
+          {tabs.map((tab, index) => {
             const isActive = index === activeTabIndex;
-
             return (
               <button
                 key={tab.id}
-                ref={(element) => {
-                  tabRefs.current[index] = element;
-                }}
+                ref={(element) => { tabRefs.current[index] = element; }}
                 id={`services-tab-${tab.id}`}
-                className={`services-tab${isActive ? ' is-active' : ''}`}
+                className="capabilities-tab"
                 type="button"
                 role="tab"
                 aria-selected={isActive}
                 aria-controls={`services-panel-${tab.id}`}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => selectTab(index)}
+                onClick={() => setActiveTabIndex(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 {tab.label}
@@ -98,31 +59,38 @@ export default function Services() {
           })}
         </div>
 
-        <div className="services-panels">
-          {servicesData.tabs.map((tab, index) => {
-            const isActive = index === activeTabIndex;
+        <div className="capabilities-window">
+          <div className="capabilities-window__bar" aria-hidden="true">
+            <span className="capabilities-window__dot" />
+            <span className="capabilities-window__dot" />
+            <span className="capabilities-window__dot" />
+            <span className="capabilities-window__path">{SERVICES_TEXT.window.path} / {activeTab.id}</span>
+          </div>
 
+          {tabs.map((tab, index) => {
+            const isActive = index === activeTabIndex;
             return (
               <div
                 key={tab.id}
                 id={`services-panel-${tab.id}`}
-                className={`services-panel${isActive ? ' is-active' : ''}`}
+                className="capabilities-panel"
                 role="tabpanel"
                 aria-labelledby={`services-tab-${tab.id}`}
-                aria-hidden={!isActive}
-                tabIndex={isActive ? 0 : -1}
+                hidden={!isActive}
+                tabIndex={0}
               >
-                <div className="services-grid" role="list" aria-label={`${tab.label} ${SERVICES_TEXT.aria.panelPrefix}`}>
-                  {tab.items.map((service) => (
-                    <article key={service.id} className="services-item" role="listitem">
-                      <div className="services-item-icon">
-                        <ServiceIcon name={service.icon} />
-                      </div>
-                      <h3 className="services-item-name">{service.name}</h3>
-                      <p className="services-item-description">{service.description}</p>
-                    </article>
+                <ul className="capabilities-notes" aria-label={`${tab.label} ${SERVICES_TEXT.aria.panelPrefix}`}>
+                  {tab.items.map((service, noteIndex) => (
+                    <li
+                      key={service.id}
+                      className={`capabilities-note capabilities-note--${NOTE_TONES[noteIndex % NOTE_TONES.length]}`}
+                      style={{ '--note-tilt': NOTE_TILTS[noteIndex % NOTE_TILTS.length] }}
+                    >
+                      <h3 className="capabilities-note__name">{service.name}</h3>
+                      <p className="capabilities-note__text">{service.description}</p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             );
           })}

@@ -1,7 +1,8 @@
 export const WOS_TEXT = Object.freeze({
   nav: Object.freeze({
+    aria: 'Project navigation',
     backLabel: 'Back to projects',
-    backHref: '/projects',
+    backHref: '/projects/',
   }),
   hero: Object.freeze({
     kicker: 'Case Study',
@@ -37,6 +38,7 @@ export const WOS_TEXT = Object.freeze({
     heading: 'My Role',
     title: 'Full-Stack Developer',
     client: 'Webticians, Pakistan',
+    aria: 'Responsibilities on this project',
     scope: Object.freeze([
       'Designed and built the entire 4-surface system architecture',
       'Built the Node.js backend, real-time order pipeline, and multi-tenant data layer',
@@ -78,6 +80,8 @@ export const WOS_TEXT = Object.freeze({
   surfaces: Object.freeze({
     heading: 'Product Surfaces',
     aria: 'WOS product surface screenshots',
+    live: 'Live',
+    liveAria: 'view live',
     items: Object.freeze([
       {
         id: 'admin',
@@ -136,7 +140,7 @@ export const WOS_TEXT = Object.freeze({
   }),
   outcomes: Object.freeze({
     heading: 'Verified Outcomes',
-    intro: 'Results from active WOS clients, as published on onlineorder.pk.',
+    intro: 'Active WOS clients. Sales figures are as published on onlineorder.pk.',
     scale: Object.freeze([
       { value: '30+', label: 'Restaurants live' },
       { value: '12+', label: 'Cities in Pakistan' },
@@ -154,12 +158,12 @@ export const WOS_TEXT = Object.freeze({
         ]),
       },
       {
-        id: 'wildwings',
-        name: 'Wild Wings',
-        location: 'I-8, Islamabad',
+        id: 'westcoast',
+        name: 'The West Coast Coffee',
+        location: 'PECHS Block 4, Karachi',
         stats: Object.freeze([
-          { value: 'PKR 125K', label: 'monthly direct sales' },
-          { value: 'PKR 50K+', label: 'commission kept monthly' },
+          { value: 'Own site', label: 'branded ordering website' },
+          { value: 'Delivery', label: 'orders straight to the café' },
         ]),
       },
       {
@@ -188,7 +192,7 @@ export const WOS_TEXT = Object.freeze({
   cta: Object.freeze({
     heading: 'Want something like this built?',
     body: 'I design and build operational systems — multi-surface products with backends that handle real load and interfaces that teams actually use.',
-    primary: Object.freeze({ label: 'Start a project brief', href: '/#contact' }),
-    secondary: Object.freeze({ label: 'View all projects', href: '/projects' }),
+    primary: Object.freeze({ label: 'Start a project brief', href: '/contact/' }),
+    secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
   }),
 });
