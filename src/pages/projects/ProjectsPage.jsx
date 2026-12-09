@@ -8,6 +8,7 @@ import { packages } from '../../data/packages.js';
 import { appPages } from '../../data/appPages.js';
 import ContactSection from '../../modules/contact/presentation/ContactSection.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
+import CopyGuard from '../../shared/guard/CopyGuard.jsx';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
@@ -20,6 +21,18 @@ import './projects-page.css';
 // open-source packages from packages.js.
 const archiveRecords = [...showcaseProjects, ...appPages, ...packages];
 const FILTER_KINDS = ['all', 'app', 'package', 'system'];
+const { guard } = PROJECTS_PAGE_TEXT;
+
+// Mix the archive: deal the kinds out in turn (app, system, package, app, ...) so similar records never
+// sit in one block. Deterministic, so the pre-rendered HTML matches the client.
+function interleaveByKind(records) {
+  const queues = FILTER_KINDS.slice(1).map((kind) => records.filter((record) => record.kind === kind));
+  const mixed = [];
+  while (queues.some((queue) => queue.length)) {
+    for (const queue of queues) if (queue.length) mixed.push(queue.shift());
+  }
+  return mixed;
+}
 
 function StoreLinks({ project, featured = false }) {
   const links = getStoreLinks(project);
@@ -96,7 +109,11 @@ function ProjectDetails({ project }) {
 function CardMedia({ project }) {
   if (project.image) {
     return (
-      <div className={`ui-card__media archive-card__media archive-card__media--${project.tone}${project.imageFit === 'contain' ? ' archive-card__media--contain' : ''}`}>
+      <div
+        className={`ui-card__media archive-card__media archive-card__media--${project.tone}${project.imageFit === 'contain' ? ' archive-card__media--contain' : ''}`}
+        data-guard-media
+        data-watermark={guard.watermark}
+      >
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -118,19 +135,23 @@ function CardMedia({ project }) {
   );
 }
 
-function ProjectCard({ project }) {
+// One project per row: media on one side, the minor details on the other; rows alternate sides.
+function ProjectCard({ project, position, total }) {
   return (
-    <Card as="li" variant="outlined" className="archive-card" id={project.id} aria-labelledby={`${project.id}-title`}>
+    <Card as="li" variant="outlined" className="archive-card archive-card--row" id={project.id} aria-labelledby={`${project.id}-title`}>
       <CardMedia project={project} />
-      <p className="archive-card__label">
-        <Tag tone={project.tone}>{project.category}</Tag>
-        {project.status === 'in-development' && <Tag>{PROJECTS_PAGE_TEXT.card.inDevelopment}</Tag>}
-      </p>
-      <h3 id={`${project.id}-title`} className="archive-card__title">{project.name}</h3>
-      <p className="archive-card__text">{project.summary}</p>
-      <ProjectMeta project={project} />
-      <ProjectDetails project={project} />
-      <StoreLinks project={project} />
+      <div className="archive-card__body">
+        <p className="archive-card__index" aria-hidden="true">{PROJECTS_PAGE_TEXT.archive.position(position, total)}</p>
+        <p className="archive-card__label">
+          <Tag tone={project.tone}>{project.category}</Tag>
+          {project.status === 'in-development' && <Tag>{PROJECTS_PAGE_TEXT.card.inDevelopment}</Tag>}
+        </p>
+        <h3 id={`${project.id}-title`} className="archive-card__title">{project.name}</h3>
+        <p className="archive-card__text">{project.summary}</p>
+        <ProjectMeta project={project} />
+        <ProjectDetails project={project} />
+        <StoreLinks project={project} />
+      </div>
     </Card>
   );
 }
@@ -167,13 +188,14 @@ export default function ProjectsPage() {
   const visible = kind === 'all' ? archiveRecords : archiveRecords.filter((project) => project.kind === kind);
   const featured = visible.find((project) => project.featured);
   const archive = visible.filter((project) => project !== featured);
+  const rows = interleaveByKind(archive);
   const { chapter, headline, lead, featured: featuredText, archive: archiveText, contact } = PROJECTS_PAGE_TEXT;
 
   return (
     <div className="ui-page projects-page">
       <SEO title={SEO_TEXT.projectsTitle} description={SEO_TEXT.projectsDescription} schemas={projectsSchemas} />
 
-      <div className="projects-page__inner">
+      <CopyGuard notice={guard.notice} className="projects-page__inner">
         <header className="projects-page__intro">
           <ChapterHeader index={chapter.index} label={chapter.label} />
           <h1 className="ui-chapter-title">
@@ -185,7 +207,7 @@ export default function ProjectsPage() {
 
         {featured && (
           <Card as="section" variant="filled" tone={featured.tone} className="archive-featured" id={featured.id} aria-labelledby="featured-project-title">
-            <div className="ui-card__media archive-featured__media">
+            <div className="ui-card__media archive-featured__media" data-guard-media data-watermark={guard.watermark}>
               <img
                 src={featured.image}
                 alt={featured.imageAlt}
@@ -224,13 +246,13 @@ export default function ProjectsPage() {
             </span>
           </div>
 
-          <ul className="archive__grid" aria-label={archiveText.aria}>
-            {archive.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+          <ol className="archive__rows" aria-label={archiveText.aria}>
+            {rows.map((project, index) => (
+              <ProjectCard key={project.id} project={project} position={index + 1} total={rows.length} />
             ))}
-          </ul>
+          </ol>
         </section>
-      </div>
+      </CopyGuard>
 
       <ContactSection kickerLabel={contact.kickerLabel} titleAccent={contact.titleAccent} lead={contact.lead} />
     </div>

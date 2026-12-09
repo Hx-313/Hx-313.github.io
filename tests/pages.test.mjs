@@ -47,14 +47,16 @@ test('404 shows Dash and the chapter with routes home and to the work', () => {
   noRefs(read('src/pages/not-found/not-found.css'), 'not-found.css');
 });
 
-test('projects archive is a featured card plus an outlined grid, all data-driven', () => {
+test('projects archive is a featured card plus alternating, interleaved rows, all data-driven', () => {
   const jsx = read('src/pages/projects/ProjectsPage.jsx');
   const data = read('src/data/projects.js');
 
   assert.ok(!/animejs|react-icons|useEffect|useRef/.test(jsx), 'no gallery animation, no icon packs');
   assert.match(jsx, /className="ui-page projects-page"/);
   assert.match(jsx, /<Card as="section" variant="filled" tone=\{featured\.tone\} className="archive-featured"/);
-  assert.match(jsx, /<Card as="li" variant="outlined" className="archive-card"/);
+  assert.match(jsx, /<Card as="li" variant="outlined" className="archive-card archive-card--row"/);
+  assert.match(jsx, /const rows = interleaveByKind\(archive\);/, 'kinds are dealt out in turn, not grouped');
+  assert.match(jsx, /<ol className="archive__rows" aria-label=\{archiveText\.aria\}>/);
   assert.match(jsx, /\{project\.summary\}/, 'summaries live on the records');
   assert.match(jsx, /<ContactSection kickerLabel=\{contact\.kickerLabel\} titleAccent=\{contact\.titleAccent\} lead=\{contact\.lead\} \/>/);
   assert.ok(!/projectSummaries|featuredSummary|Selected projects|More from the portfolio|Explore the work/.test(jsx), 'no literal copy');
@@ -69,8 +71,8 @@ test('projects archive is a featured card plus an outlined grid, all data-driven
 
   const css = read('src/pages/projects/projects-page.css');
   noRefs(css, 'projects-page.css');
-  assert.match(css, /@media \(min-width: 700px\)[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /@media \(min-width: 1100px\)[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.archive-card--row:nth-child\(even\) > \.archive-card__media \{\s*order: 2;/, 'rows alternate sides');
+  assert.match(css, /@media \(min-width: 1100px\)[\s\S]*?minmax\(0, 7fr\) minmax\(0, 5fr\)/, 'rows alternate width');
   assert.match(css, /\.archive-card__details summary\s*\{[\s\S]*?min-height: 44px/);
   assert.ok(!/@keyframes|data-theme/.test(css));
 });

@@ -21,6 +21,13 @@ export const PROJECTS_PAGE_TEXT = Object.freeze({
     description: 'Products, platforms and packages, each shaped around a real workflow.',
     countSuffix: 'projects',
     aria: 'Project archive',
+    position: (n, total) => `${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+  }),
+  // Copy and screenshot guard: deterrents only. The watermark sits over every project image;
+  // copied text carries the source line.
+  guard: Object.freeze({
+    watermark: '© Hafiz Ali Abdullah · solithx.com',
+    notice: 'Source: https://solithx.com/projects. © 2026 Hafiz Ali Abdullah. Screens and descriptions may not be reused without permission.',
   }),
   card: Object.freeze({
     role: 'Role',

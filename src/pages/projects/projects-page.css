@@ -1,4 +1,5 @@
-/* Projects archive v2: chapter intro, featured card, outlined grid. Tokens only. */
+/* Projects archive v2.1: chapter intro, featured card, then one project per row, alternating sides,
+   kinds interleaved. Media sit under the copy guard (src/shared/guard). Tokens only. */
 .projects-page {
   color: var(--on-surface);
 }
@@ -82,7 +83,7 @@
   }
 }
 
-/* ── Archive grid ──────────────────────────────────── */
+/* ── Archive rows ──────────────────────────────────── */
 .archive {
   display: flex;
   flex-direction: column;
@@ -121,25 +122,72 @@
   text-transform: uppercase;
 }
 
-.archive__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+.archive__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 700px) {
-  .archive__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+.archive-card.archive-card--row {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4);
+}
+
+.archive-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.archive-card__index {
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+}
+
+/* Package rows have no screenshot: the name mark keeps the media shape. */
+.archive-card--row .archive-card__media--mark {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 800px) {
+  /* Media one side, details the other; every second row swaps sides. */
+  .archive-card.archive-card--row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-6), 4vw, var(--space-12));
+    padding: var(--space-5);
+  }
+
+  .archive-card--row:nth-child(even) > .archive-card__media {
+    order: 2;
+  }
+
+  .archive-card--row .archive-card__body {
+    padding: var(--space-2) var(--space-3);
   }
 }
 
 @media (min-width: 1100px) {
-  .archive__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Rows alternate width too, so the column rhythm never settles into a grid. */
+  .archive-card.archive-card--row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .archive-card.archive-card--row:nth-child(even) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .archive-card.archive-card--row:nth-child(3n) {
+    width: 92%;
+    margin-left: auto;
   }
 }
 
