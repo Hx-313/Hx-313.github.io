@@ -56,7 +56,7 @@
 .site-nav__link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   color: var(--on-surface);
@@ -89,7 +89,7 @@
 }
 
 .site-header .theme-toggle button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border: 0;
   border-radius: var(--radius-pill);
