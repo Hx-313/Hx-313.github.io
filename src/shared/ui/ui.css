@@ -96,17 +96,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Compact in type and padding, but still a full 44px target at every width. */
 .ui-button--sm {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.45rem 1rem;
   font-size: 0.85rem;
-}
-
-/* Phone and small tablet are touch-first: compact buttons still get a 44px target. */
-@media (max-width: 767px) {
-  .ui-button--sm {
-    min-height: 44px;
-  }
 }
 
 .ui-button:focus-visible {
@@ -340,7 +334,11 @@
 }
 
 /* The title link is the card's accessible name and, stretched, its whole-card target. */
+/* The link box itself is at least 44px tall, so a short one-line title is still a full target. */
 .ui-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: inherit;
   text-decoration: none;
 }

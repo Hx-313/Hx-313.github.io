@@ -78,3 +78,24 @@ test('home.css no longer styles the header, the theme toggle or the intro shell'
   assert.ok(!/heroContentAssemble|site-experience/.test(homeCss), 'the intro shell and its keyframe are gone');
   assert.match(homeCss, /\.home-page > main \{\s*position: relative;\s*\}/, 'page content paints above the fixed ambient background');
 });
+
+test('every standalone control is a full 44px target at every width (QA lists anything smaller)', () => {
+  const rule = (source, selector) => {
+    const at = source.indexOf(`${selector} {`);
+    assert.ok(at >= 0, `${selector} has a rule`);
+    return source.slice(at, source.indexOf('}', at));
+  };
+  const ui = read('src/shared/ui/ui.css');
+  const targets = [
+    [css, '.site-nav__link'],
+    [css, '.site-header .theme-toggle button'],
+    [ui, '.ui-button--sm'],
+    [ui, '.ui-card__link'],
+    [read('src/pages/projects/projects-page.css'), '.archive-filter__option'],
+    [read('src/pages/hire/hire-page.css'), '.hire-build__proof'],
+  ];
+  for (const [source, selector] of targets) assert.match(rule(source, selector), /min-height: 44px;/, `${selector} is at least 44px tall`);
+  assert.match(rule(targets[4][0], '.archive-filter__option'), /min-width: 44px;/, 'the shortest filter label is still 44px wide');
+  assert.ok(!/min-height: 3\dpx/.test(css + ui), 'no control in the header or the shared kit is set below 44px');
+  assert.match(read('scripts/qa.mjs'), /b\.width < 44 \|\| b\.height < 44/, 'QA still reports targets under 44px');
+});

@@ -90,6 +90,9 @@
 }
 
 .hire-build__proof {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: auto;
   align-self: flex-start;
   font-weight: var(--font-weight-bold);
