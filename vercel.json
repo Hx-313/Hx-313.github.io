@@ -18,11 +18,15 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, noimageindex"
+          "value": "noindex, noimageindex, noai, noimageai"
         },
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "same-site"
+        },
+        {
+          "key": "tdm-reservation",
+          "value": "1"
         }
       ]
     }

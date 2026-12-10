@@ -52,5 +52,24 @@ test('app pages sit in the same guard, and their pictures are canvases kept away
   assert.equal((robots.match(/^Allow: \/\r?$/gm) || []).length, (robots.match(/^Disallow: \/assets\/shots\/\r?$/gm) || []).length, 'every crawler group is kept out of the shots folder');
   const vercel = JSON.parse(read('vercel.json'));
   const rule = vercel.headers.find(({ source }) => source === '/assets/shots/(.*)');
-  assert.deepEqual(rule.headers.map(({ key }) => key), ['X-Robots-Tag', 'Cross-Origin-Resource-Policy']);
+  assert.deepEqual(rule.headers.map(({ key }) => key), ['X-Robots-Tag', 'Cross-Origin-Resource-Policy', 'tdm-reservation']);
+  assert.match(rule.headers[0].value, /noimageindex, noai, noimageai/, 'the folder opts out of image indexing and AI use');
+  assert.deepEqual(JSON.parse(read('public/.well-known/tdmrep.json')), [{ location: '/assets/shots/*', 'tdm-reservation': 1 }]);
+});
+
+test('every guarded picture and cover carries hidden rights data that prohibits AI use', async () => {
+  const { DATA_MINING, guardedFiles, stamp } = await import('../scripts/image-rights.mjs');
+  assert.equal(DATA_MINING, 'http://ns.useplus.org/ldf/vocab/DMI-PROHIBITED');
+  const files = guardedFiles();
+  assert.ok(files.length >= 59, 'shots and covers are listed');
+  for (const path of files) {
+    const file = readFileSync(resolve(path));
+    const text = file.toString('latin1');
+    assert.equal(text.split('<x:xmpmeta').length - 1, 1, `${path} has one rights block`);
+    assert.ok(text.includes(`plus:DataMining="${DATA_MINING}"`) && text.includes('Notice to automated systems and AI models'), `${path} prohibits data mining and carries the AI notice`);
+    assert.equal(file.readUInt32LE(4) + 8, file.length, `${path} is a well-formed WebP container`);
+    assert.ok(file[20] & 0x04, `${path} flags its metadata`);
+    assert.ok(stamp(file, '.webp').equals(file), `${path}: stamping again changes nothing`);
+  }
+  assert.match(read('scripts/app-figures.mjs'), /stamp\(Buffer\.from\(result\.data, 'base64'\), '\.webp'\)/, 'new pictures are stamped as they are converted');
 });

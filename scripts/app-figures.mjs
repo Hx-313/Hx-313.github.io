@@ -2,11 +2,13 @@
 //   node scripts/app-figures.mjs "D:/ithx/projects" [--watermark]
 // Sources live outside the repo (the owner's folder); the outputs in public/assets/shots/ are committed.
 // Uses the browser Playwright already drives for QA (no image library in the project).
+// Each output also gets the hidden rights data from scripts/image-rights.mjs.
 // --watermark burns "solithx.com" into the bottom-left corner of every output, for copies that leave the site
 // (bottom right is where the on-page watermark layer sits). The committed files are built WITH it (owner, 2026-12-10).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, sep } from 'node:path';
 import { chromium } from 'playwright';
+import { stamp } from './image-rights.mjs';
 
 const SOURCE = process.argv[2];
 const WATERMARK = process.argv.includes('--watermark');
@@ -95,7 +97,8 @@ for (const [app, figures] of Object.entries(FIGURES)) {
       return { height, data: canvas.toDataURL('image/webp', 0.82).split(',')[1] };
     }, { dataUrl, width, keep, mark: WATERMARK ? 'solithx.com' : '' });
     const out = join(OUT, app, `${name}.webp`);
-    const buffer = Buffer.from(result.data, 'base64');
+    // Hidden rights data (creator, copyright, AI use prohibited) goes into every output.
+    const buffer = stamp(Buffer.from(result.data, 'base64'), '.webp');
     writeFileSync(out, buffer);
     manifest[app][name] = { width, height: result.height };
     console.log(`${out.split(sep).join('/')}  ${width}x${result.height}  ${(buffer.length / 1024).toFixed(0)} KB`);

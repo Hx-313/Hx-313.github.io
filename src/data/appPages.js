@@ -43,7 +43,7 @@ export const appPages = [
     tools: 'Research planning · SDK selection · Purchasing management · Custom document rendering engines',
     platforms: ['Android'],
     pricing: 'Free, with ads and in-app purchases',
-    image: assetPath('/assets/readmate/featured.png'),
+    image: assetPath('/assets/readmate/featured.webp'),
     imageWidth: 1448,
     imageHeight: 1086,
     imageAlt: 'ReadMate mobile office suite banner showing document tools and reader screens on two phones',
