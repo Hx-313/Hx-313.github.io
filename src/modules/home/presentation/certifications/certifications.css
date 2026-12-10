@@ -270,3 +270,37 @@
     display: none;
   }
 }
+
+/* ── Phone: newest four first, the rest on request ─── */
+.record-more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .record-list[data-expanded='false'] > li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .record-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    border: var(--stroke) solid var(--outline);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--on-surface);
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+
+  .record-more:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}

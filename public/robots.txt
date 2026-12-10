@@ -1,41 +1,54 @@
 User-agent: *
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Applebot
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /assets/shots/
 
 User-agent: CCBot
 Allow: /
+Disallow: /assets/shots/
 
 Sitemap: https://solithx.com/sitemap.xml
 

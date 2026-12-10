@@ -135,4 +135,35 @@ test('LawyerSaaS shows its real opening screen until more captures arrive', () =
   assert.deepEqual(lawyersaas.screenshots.map((s) => s.src.split('/').pop()), ['screen-1.webp']);
   const jsx = read('src/pages/projects/AppDetailPage.jsx');
   assert.match(jsx, /\{app\.screenshots\.length > 1 && <p className="app-screens__hint">/, 'the scroll hint only shows when there is something to scroll to');
+  assert.match(jsx, /<li key=\{shot\.src\} className="app-screens__item" data-guard-media data-watermark=\{guard\.watermark\}>\s*<GuardedImage /, 'each screen is a guarded canvas');
+});
+
+test('owner pictures are spread through the page sections, never in one gallery', () => {
+  const SLOTS = ['overview', 'highlights', 'split', 'faq'];
+  const withFigures = appPages.filter((app) => app.figures);
+  assert.deepEqual(withFigures.map((app) => app.id), ['readmate', 'expenseflow', 'speak-and-translate', 'quickscan', 'dietify']);
+  const seen = new Set();
+  for (const app of withFigures) {
+    const slots = Object.keys(app.figures);
+    assert.ok(slots.length >= 2 && slots.every((slot) => SLOTS.includes(slot)), `${app.id} uses two or more known slots`);
+    for (const [slot, figure] of Object.entries(app.figures)) {
+      assert.match(figure.kind, /^(wide|phones)$/);
+      assert.ok(figure.caption.length > 20, `${app.id} ${slot} has a caption`);
+      assert.ok(figure.kind === 'wide' ? figure.items.length === 1 : [2, 4].includes(figure.items.length), `${app.id} ${slot} holds one graphic, or two or four phones`);
+      for (const item of figure.items) {
+        assert.ok(item.src.includes('/assets/shots/') && existsSync(resolve(`public${item.src}`)), `${item.src} exists in the guarded folder`);
+        assert.ok(item.width && item.height && item.alt.length > 20, `${item.src} declares size and a descriptive alt`);
+        assert.ok(!seen.has(item.src), `${item.src} is used once`);
+        seen.add(item.src);
+      }
+    }
+  }
+  for (const app of appPages) for (const shot of app.screenshots) assert.ok(shot.src.includes('/assets/shots/'), `${shot.src} is in the guarded folder`);
+
+  const jsx = read('src/pages/projects/AppDetailPage.jsx');
+  assert.ok(jsx.includes('<AppFigure figure={figures.overview} tone={app.tone} placement="side" />'), 'beside the overview');
+  assert.ok(jsx.includes('<AppFigure figure={figures.highlights} tone={app.tone} placement="band" />'), 'under the highlights');
+  assert.ok(jsx.includes('<AppFigure figure={figures.split} tone={app.tone} placement="band" flip />'), 'under the audience and trust lists');
+  assert.ok(jsx.includes('<AppFigure figure={figures.faq} tone={app.tone} placement="side" />'), 'beside the questions');
+  assert.equal((jsx.match(/<img\b/g) || []).length, 2, 'only the cover and the mascot spotlight are plain images');
 });

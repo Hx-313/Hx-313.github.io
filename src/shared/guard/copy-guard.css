@@ -6,7 +6,8 @@
   -webkit-touch-callout: none;
 }
 
-.copy-guard [data-guard-media] img {
+.copy-guard [data-guard-media] img,
+.copy-guard [data-guard-media] canvas {
   pointer-events: none;
   -webkit-user-drag: none;
 }
@@ -26,6 +27,8 @@
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
   opacity: 0.4;
+  text-align: right;
+  text-shadow: 0 0 2px var(--on-pastel-inverse), 0 0 2px var(--on-pastel-inverse);
   background-image: repeating-linear-gradient(
     -35deg,
     transparent 0 var(--space-16),
@@ -45,5 +48,24 @@
 @media print {
   .copy-guard [data-guard-media] > * {
     visibility: hidden;
+  }
+}
+
+/* GuardedImage: a canvas the picture is drawn into (no <img> in the page). */
+.guarded-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.guarded-image.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guarded-image {
+    transition: none;
   }
 }

@@ -1,5 +1,6 @@
 import ContactChannels from './ContactChannels.jsx';
 import ContactForm from './ContactForm.jsx';
+import ContactReviews from './ContactReviews.jsx';
 import { CONTACT_TEXT } from '../../../core/constants/contact/contactText.js';
 import ChapterHeader from '../../../shared/ui/ChapterHeader.jsx';
 import './contact.css';
@@ -30,6 +31,8 @@ export default function ContactSection({
           </Title>
           <p className="contact-lead">{lead}</p>
         </div>
+
+        <ContactReviews headingTag={headingTag} />
 
         <div className="contact-grid">
           <ContactForm headingTag={headingTag} />

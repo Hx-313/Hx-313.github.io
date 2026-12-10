@@ -21,6 +21,9 @@ export const CERTIFICATIONS_TEXT = Object.freeze({
 
   action: 'View credential',
 
+  // Phone only: the list opens with the newest few and this button shows the rest.
+  showAll: (count) => `Show all ${count}`,
+
   // Shown under the intro, counted from the records.
   tally: (certifications, achievements) => `${certifications} certifications · ${achievements} achievements`,
 

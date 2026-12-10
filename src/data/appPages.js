@@ -6,8 +6,15 @@ import { assetPath } from '../shared/assetPath.js';
 // `screenshots` holds the owner's real screens (system bars cropped, any IP masked); the section hides when empty.
 // Each record also carries the archive-card fields (summary, role, tech, tools, image) used on /projects,
 // and is the only archive record for that app, so no app is listed twice.
+// `figures` places the owner's pictures with sections of the page instead of one gallery: `overview` and `faq`
+// sit beside the text, `highlights` and `split` are full-width bands. Each is { kind: 'wide' | 'phones', caption,
+// items }. Files come from `npm run app-figures`; pictures showing an email, a phone number or a bill reference
+// are left out. Captions and alt text describe only what the picture shows.
 // Optional: `seoTitle` (search-intent page title), `languages`, `pricing` and `role` (their glance rows hide
 // when absent), `featured` + `proof` (the featured card on /projects).
+
+const WIDE = [1200, 900];
+const shot = (path, [width, height], alt) => ({ src: assetPath(`/assets/shots/${path}.webp`), width, height, alt });
 
 export const appPages = [
   {
@@ -36,7 +43,7 @@ export const appPages = [
     tools: 'Research planning · SDK selection · Purchasing management · Custom document rendering engines',
     platforms: ['Android'],
     pricing: 'Free, with ads and in-app purchases',
-    image: assetPath('/assets/readmate/featured.png'),
+    image: assetPath('/assets/readmate/featured.webp'),
     imageWidth: 1448,
     imageHeight: 1086,
     imageAlt: 'ReadMate mobile office suite banner showing document tools and reader screens on two phones',
@@ -70,6 +77,36 @@ export const appPages = [
       { question: 'Why does it ask for access to my files?', answer: 'So it can find, open, convert and save the documents on your phone. Your files are used only for those features.' },
       { question: 'Is ReadMate free?', answer: 'Yes, it is free on Google Play. It shows ads and offers in-app purchases.' },
     ],
+    figures: {
+      overview: {
+        kind: 'wide',
+        caption: 'Markdown, JSON, HTML and text files open formatted, next to your PDFs and Office files.',
+        items: [shot('readmate/formats', WIDE, 'Four phones showing Markdown, JSON, HTML and plain text files opened and formatted in ReadMate.')],
+      },
+      highlights: {
+        kind: 'phones',
+        caption: 'Browse by file type, edit a spreadsheet or a Word document, and have a book read aloud.',
+        items: [
+          shot('readmate/home', [480, 1006], 'ReadMate home: files grouped as All, PDF, Word, Excel, PPT, Others, Directories, Favorites and EPUB books, with create and convert tools below.'),
+          shot('readmate/spreadsheet', [480, 1006], 'Spreadsheet editor: a sheet with its sum and average, function buttons and a formula being typed.'),
+          shot('readmate/word', [480, 1006], 'Word editor: meeting notes with headings and lists, a formatting toolbar and a Save as PDF button.'),
+          shot('readmate/listen', [480, 1006], 'An EPUB book open with playback controls for having it read aloud, including speed.'),
+        ],
+      },
+      split: {
+        kind: 'wide',
+        caption: 'Read PDFs, turn images and scans into a PDF, and protect one with a password.',
+        items: [shot('readmate/pdf', WIDE, 'Three phones showing a PDF with a chart, the ReadMate home screen and a document being saved as a password-protected PDF.')],
+      },
+      faq: {
+        kind: 'phones',
+        caption: 'Add a password when you save a PDF, and set the reader up the way you like to read.',
+        items: [
+          shot('readmate/protect', [480, 1006], 'Save as PDF: a document name, a Protect with Password switch turned on and a password field.'),
+          shot('readmate/reading', [480, 1006], 'Reader settings: vertical or horizontal scrolling, five background colours, brightness and page-by-page mode.'),
+        ],
+      },
+    },
     screenshots: [],
     storeLinks: {
       googlePlay: 'https://play.google.com/store/apps/details?id=com.amabytes.alldocumentreader.office.viewer.filereader',
@@ -131,6 +168,36 @@ export const appPages = [
       { question: 'Can I use it for my business?', answer: 'Yes. Alongside personal spending, you can track business transactions, cheques, loans, invoices and statements.' },
       { question: 'Is it free?', answer: 'Yes, it is free on Google Play, with ads and in-app purchases.' },
     ],
+    figures: {
+      overview: {
+        kind: 'wide',
+        caption: 'Balance, income, expenses and net flow on one screen.',
+        items: [shot('expenseflow/glance', WIDE, 'Two phones showing the Expense Flow dashboard with a total balance, income and expenses, and a financial report with net flow.')],
+      },
+      highlights: {
+        kind: 'phones',
+        caption: 'Spending by category, subscriptions, money lent and savings goals each get their own screen.',
+        items: [
+          shot('expenseflow/spending', [480, 1040], 'Spending distribution: a chart of this month’s spending by category, with the top five below.'),
+          shot('expenseflow/subscriptions', [480, 1040], 'Subscriptions: a monthly forecast, upcoming payments with a mark-paid button and the full list.'),
+          shot('expenseflow/debts', [480, 1040], 'Debts and loans: the total you are owed, this month’s active loans and the settled ones.'),
+          shot('expenseflow/goals', [480, 1040], 'Saving goals: the total saved against the target, an active goal with its progress and insights.'),
+        ],
+      },
+      split: {
+        kind: 'wide',
+        caption: 'Cards, cash, bank accounts and wallets sit side by side, each in its own currency.',
+        items: [shot('expenseflow/accounts', WIDE, 'Two phones showing Manage Accounts with a card and a wallet above recent transactions, and the Add Account form with type, currency and colour.')],
+      },
+      faq: {
+        kind: 'phones',
+        caption: 'Lock the app with a PIN or fingerprint, and export a statement when you need one.',
+        items: [
+          shot('expenseflow/lock', [480, 1040], 'Settings: app lock switched on, lock after one minute, a PIN and fingerprint unlock.'),
+          shot('expenseflow/statement', [480, 1040], 'Detailed statement for a date range with income, expense and net flow, and buttons to export it as PDF or CSV.'),
+        ],
+      },
+    },
     screenshots: [],
     storeLinks: {
       googlePlay: 'https://play.google.com/store/apps/details?id=com.expensetracker.nextep.expenseflow',
@@ -195,6 +262,36 @@ export const appPages = [
       { question: 'Which languages can I speak into it?', answer: 'Voice translation covers languages including Arabic, Bengali, Chinese (Mandarin), Dutch, English, French, German, Hindi, Japanese, Korean, Portuguese, Russian, Spanish, Turkish, Urdu and Vietnamese, among others.' },
       { question: 'Is it free?', answer: 'Yes, it is free on Google Play, with ads and in-app purchases.' },
     ],
+    figures: {
+      overview: {
+        kind: 'wide',
+        caption: 'The same look in dark and light themes.',
+        items: [shot('speak-and-translate/themes', WIDE, 'Two phones showing the translator in its dark and light themes, with a translation chat in English, Arabic and French.')],
+      },
+      highlights: {
+        kind: 'phones',
+        caption: 'Translate by voice or text, pick from more than 100 languages, and switch between dark and light.',
+        items: [
+          shot('speak-and-translate/chat', [480, 1008], 'Translation chat in the dark theme: English lines with Arabic and French translations, a text box, a translate button and two microphone buttons.'),
+          shot('speak-and-translate/languages', [480, 1008], 'Select Language: a search box above a list of more than 100 languages with their flags.'),
+          shot('speak-and-translate/menu', [480, 1008], 'Menu: voice settings, notifications, app theme, remove ads, share, privacy policy and rate us.'),
+          shot('speak-and-translate/light', [480, 1008], 'The same translation chat in the light theme.'),
+        ],
+      },
+      split: {
+        kind: 'wide',
+        caption: 'The redesigned language picker: search across more than 100 languages.',
+        items: [shot('speak-and-translate/picker', WIDE, 'The language picker before and after the redesign: a plain list on the left, a dark searchable list on the right.')],
+      },
+      faq: {
+        kind: 'phones',
+        caption: 'The app asks before it clears your history, and ads can be removed with a one-time purchase.',
+        items: [
+          shot('speak-and-translate/history', [480, 1008], 'Clear History: a confirmation that asks before deleting past conversations, with keep and clear buttons.'),
+          shot('speak-and-translate/remove-ads', [480, 1008], 'Remove Ads: a one-time purchase for an ad-free experience, with buy and cancel buttons.'),
+        ],
+      },
+    },
     screenshots: [],
     storeLinks: {
       googlePlay: 'https://play.google.com/store/apps/details?id=com.nextep.alllanguage.translator.alllanguagetranslator&pcampaignid=web_share',
@@ -388,6 +485,18 @@ export const appPages = [
       { question: 'Can I scan many codes at once?', answer: 'Yes. Batch scanning collects codes one after another, and you can export the list as a CSV file.' },
       { question: 'Is it free?', answer: 'Yes. QuickScan is free, with ads.' },
     ],
+    figures: {
+      overview: {
+        kind: 'wide',
+        caption: 'Make a QR code for text, a website, Wi-Fi, a contact and more, in your own colours.',
+        items: [shot('quickscan/create', WIDE, 'Two phones showing the Create QR screen with types such as text, website, Wi-Fi and contact, and a finished QR code with colour options.')],
+      },
+      split: {
+        kind: 'wide',
+        caption: 'Every scan is saved on your phone, tagged by type and source.',
+        items: [shot('quickscan/history', WIDE, 'A phone showing Scan History with three saved scans, each tagged with its type and where it came from.')],
+      },
+    },
     screenshots: [],
     storeLinks: {},
     related: ['readmate', 'expenseflow'],
@@ -440,6 +549,23 @@ export const appPages = [
       { question: 'Which phones does it run on?', answer: 'Android and iOS.' },
       { question: 'Who is Dietify for?', answer: 'Anyone who wants a calm way to keep an eye on food, water and movement day to day.' },
     ],
+    figures: {
+      overview: {
+        kind: 'wide',
+        caption: 'Calories, meals, water and steps for the day in one view.',
+        items: [shot('dietify/tracking', WIDE, 'Two phones showing Dietify: a day view with calories, water intake and steps, and the welcome screen.')],
+      },
+      highlights: {
+        kind: 'wide',
+        caption: 'Scan a barcode or search for a food to see its nutrition details.',
+        items: [shot('dietify/scan', WIDE, 'Three phones showing a barcode being scanned, a food search and the nutrition details for a product.')],
+      },
+      split: {
+        kind: 'wide',
+        caption: 'Meal suggestions come with their calories and nutrition breakdown.',
+        items: [shot('dietify/meals', [1200, 896], 'A phone showing a recommended meal with its calories and a list of ingredients.')],
+      },
+    },
     screenshots: [],
     storeLinks: {},
     related: ['pet-care', 'habit-tracker'],
@@ -511,21 +637,21 @@ export const appPages = [
       { question: 'When can I download it?', answer: 'It is in development. This page will link to the store listings once it is released.' },
     ],
     screenshots: [
-      { src: assetPath('/assets/habit-tracker/screen-1.webp'), width: 540, height: 1090, alt: 'Welcome screen: build healthy habits with us, with Pip holding a trophy.' },
-      { src: assetPath('/assets/habit-tracker/screen-2.webp'), width: 540, height: 1090, alt: 'Home: a greeting, the day streak, the week at a glance and a momentum chart.' },
-      { src: assetPath('/assets/habit-tracker/screen-3.webp'), width: 540, height: 1090, alt: 'Home: up next, the day’s tasks and habits in time order with priority and status tags.' },
-      { src: assetPath('/assets/habit-tracker/screen-4.webp'), width: 540, height: 1090, alt: 'Home: weekly consistency and today’s progress across tasks, habits and wellness.' },
-      { src: assetPath('/assets/habit-tracker/screen-5.webp'), width: 540, height: 1090, alt: 'The eight areas: tasks, habits, time, controlling habits, health, finances, relationships and goals.' },
-      { src: assetPath('/assets/habit-tracker/screen-6.webp'), width: 540, height: 1090, alt: 'Tasks: today’s list with filters, daily focus and a weekly completion rate.' },
-      { src: assetPath('/assets/habit-tracker/screen-7.webp'), width: 540, height: 1090, alt: 'Habits: today’s progress, with active, paused and archived routines grouped by time of day.' },
-      { src: assetPath('/assets/habit-tracker/screen-8.webp'), width: 540, height: 1090, alt: 'A habit’s own page: the current period, a quick log button and current and best streaks.' },
-      { src: assetPath('/assets/habit-tracker/screen-9.webp'), width: 540, height: 1090, alt: 'Focus timer: a paused 20-minute session with resume, add five minutes and finish.' },
-      { src: assetPath('/assets/habit-tracker/screen-10.webp'), width: 540, height: 1090, alt: 'Time: the day’s time blocks, each with a reminder, progress and a button to start tracking.' },
-      { src: assetPath('/assets/habit-tracker/screen-11.webp'), width: 540, height: 1090, alt: 'Control your habits: today’s check, with a check-in and an urge log for each plan.' },
-      { src: assetPath('/assets/habit-tracker/screen-12.webp'), width: 540, height: 1090, alt: 'Health: a daily weight goal, seven-day averages for sleep, energy and stress, and box breathing.' },
-      { src: assetPath('/assets/habit-tracker/screen-13.webp'), width: 540, height: 1090, alt: 'Relationships: your circle, when you last connected with each person and who is due a message.' },
-      { src: assetPath('/assets/habit-tracker/screen-14.webp'), width: 540, height: 1090, alt: 'Finances: savings in several currencies, with progress toward each target.' },
-      { src: assetPath('/assets/habit-tracker/screen-15.webp'), width: 540, height: 1090, alt: 'Finances: savings and debt payoff goals with progress rings.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-1.webp'), width: 540, height: 1090, alt: 'Welcome screen: build healthy habits with us, with Pip holding a trophy.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-2.webp'), width: 540, height: 1090, alt: 'Home: a greeting, the day streak, the week at a glance and a momentum chart.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-3.webp'), width: 540, height: 1090, alt: 'Home: up next, the day’s tasks and habits in time order with priority and status tags.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-4.webp'), width: 540, height: 1090, alt: 'Home: weekly consistency and today’s progress across tasks, habits and wellness.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-5.webp'), width: 540, height: 1090, alt: 'The eight areas: tasks, habits, time, controlling habits, health, finances, relationships and goals.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-6.webp'), width: 540, height: 1090, alt: 'Tasks: today’s list with filters, daily focus and a weekly completion rate.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-7.webp'), width: 540, height: 1090, alt: 'Habits: today’s progress, with active, paused and archived routines grouped by time of day.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-8.webp'), width: 540, height: 1090, alt: 'A habit’s own page: the current period, a quick log button and current and best streaks.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-9.webp'), width: 540, height: 1090, alt: 'Focus timer: a paused 20-minute session with resume, add five minutes and finish.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-10.webp'), width: 540, height: 1090, alt: 'Time: the day’s time blocks, each with a reminder, progress and a button to start tracking.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-11.webp'), width: 540, height: 1090, alt: 'Control your habits: today’s check, with a check-in and an urge log for each plan.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-12.webp'), width: 540, height: 1090, alt: 'Health: a daily weight goal, seven-day averages for sleep, energy and stress, and box breathing.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-13.webp'), width: 540, height: 1090, alt: 'Relationships: your circle, when you last connected with each person and who is due a message.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-14.webp'), width: 540, height: 1090, alt: 'Finances: savings in several currencies, with progress toward each target.' },
+      { src: assetPath('/assets/shots/habit-tracker/screen-15.webp'), width: 540, height: 1090, alt: 'Finances: savings and debt payoff goals with progress rings.' },
     ],
     storeLinks: {},
     related: ['nextep-vpn', 'lawyersaas'],
@@ -589,11 +715,11 @@ export const appPages = [
       { question: 'When can I download it?', answer: 'It is in development for Android. This page will link to the store listing once it is released.' },
     ],
     screenshots: [
-      { src: assetPath('/assets/nextep-vpn/screen-1.webp'), width: 540, height: 1090, alt: 'Welcome screen: private with one tap, showing encrypted, IP hidden and safe on public Wi-Fi.' },
-      { src: assetPath('/assets/nextep-vpn/screen-2.webp'), width: 540, height: 1090, alt: 'Welcome screen: fast servers everywhere, with the quickest location picked automatically and options to transfer or recover an account.' },
-      { src: assetPath('/assets/nextep-vpn/screen-3.webp'), width: 540, height: 1090, alt: 'Setup complete: your private connection is ready to go.' },
-      { src: assetPath('/assets/nextep-vpn/screen-4.webp'), width: 540, height: 1090, alt: 'Home screen before connecting: a large power button, the location picker and 20 minutes of free time today.' },
-      { src: assetPath('/assets/nextep-vpn/screen-5.webp'), width: 540, height: 1090, alt: 'Home screen while connected: protected, with the session timer running.' },
+      { src: assetPath('/assets/shots/nextep-vpn/screen-1.webp'), width: 540, height: 1090, alt: 'Welcome screen: private with one tap, showing encrypted, IP hidden and safe on public Wi-Fi.' },
+      { src: assetPath('/assets/shots/nextep-vpn/screen-2.webp'), width: 540, height: 1090, alt: 'Welcome screen: fast servers everywhere, with the quickest location picked automatically and options to transfer or recover an account.' },
+      { src: assetPath('/assets/shots/nextep-vpn/screen-3.webp'), width: 540, height: 1090, alt: 'Setup complete: your private connection is ready to go.' },
+      { src: assetPath('/assets/shots/nextep-vpn/screen-4.webp'), width: 540, height: 1090, alt: 'Home screen before connecting: a large power button, the location picker and 20 minutes of free time today.' },
+      { src: assetPath('/assets/shots/nextep-vpn/screen-5.webp'), width: 540, height: 1090, alt: 'Home screen while connected: protected, with the session timer running.' },
     ],
     storeLinks: {},
     related: ['habit-tracker', 'lawyersaas'],
@@ -657,7 +783,7 @@ export const appPages = [
       { question: 'When can I download it?', answer: 'It is in development for Android. This page will link to the store listing once it is released.' },
     ],
     screenshots: [
-      { src: assetPath('/assets/lawyersaas/screen-1.webp'), width: 362, height: 716, alt: 'Opening screen: legal practice and case management, with the workspace syncing over an encrypted connection.' },
+      { src: assetPath('/assets/shots/lawyersaas/screen-1.webp'), width: 362, height: 716, alt: 'Opening screen: legal practice and case management, with the workspace syncing over an encrypted connection.' },
     ],
     storeLinks: {},
     related: ['habit-tracker', 'nextep-vpn'],

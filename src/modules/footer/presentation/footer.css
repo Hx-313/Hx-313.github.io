@@ -82,6 +82,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  min-width: 44px;
   min-height: 44px;
   color: var(--on-brand-plate);
   font-size: 0.9375rem;

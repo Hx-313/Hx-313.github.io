@@ -9,6 +9,10 @@ const highlightWords = HERO_TEXT.title.highlight.split(' ');
 export default function HeroContent() {
   return (
     <div className="hero-content">
+      <p className="hero-intro" data-hero-enter style={{ '--hero-enter-delay': '0ms' }}>
+        {HERO_TEXT.intro.lead} <strong>{HERO_TEXT.intro.name}</strong>
+      </p>
+
       <p className="hero-kicker" data-hero-enter style={{ '--hero-enter-delay': '0ms' }}>
         {HERO_TEXT.kicker}
       </p>
@@ -35,6 +39,15 @@ export default function HeroContent() {
           {HERO_TEXT.actions.letPlan}
         </Button>
       </div>
+
+      <dl className="hero-kpis" aria-label={HERO_TEXT.aria.kpis} data-hero-enter style={{ '--hero-enter-delay': '360ms' }}>
+        {HERO_TEXT.kpis.map((kpi, index) => (
+          <div className={`hero-kpi hero-kpi--${index + 1}`} key={kpi.id}>
+            <dt>{kpi.label}</dt>
+            <dd>{kpi.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

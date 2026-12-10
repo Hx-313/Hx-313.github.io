@@ -4,6 +4,7 @@ import SiteHeader from '../modules/home/presentation/header/SiteHeader.jsx';
 import SiteFooter from '../modules/footer/presentation/SiteFooter.jsx';
 import { useTheme } from '../shared/theme/useTheme.js';
 import ScrollToTop from './ScrollToTop.jsx';
+import PhoneCta from '../shared/ui/PhoneCta.jsx';
 import { UI_TEXT } from '../core/constants/ui/uiText.js';
 
 export default function Layout() {
@@ -19,6 +20,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <PhoneCta />
     </div>
   );
 }
