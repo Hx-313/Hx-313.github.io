@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { APP_PAGE_TEXT } from '../../core/constants/projects/appPageText.js';
+import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageText.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { breadcrumbSchema, faqSchema, softwareAppSchema } from '../../core/constants/seo/schemas.js';
 import { findAppPage } from '../../data/appPages.js';
+import CopyGuard from '../../shared/guard/CopyGuard.jsx';
+import GuardedImage from '../../shared/guard/GuardedImage.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
@@ -10,6 +13,32 @@ import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './app-detail.css';
+
+const { guard } = PROJECTS_PAGE_TEXT;
+
+// One of the owner's pictures placed with a section: a wide graphic, or two to four phone captures.
+// placement: 'side' (beside the section's text) | 'band' (full width under it; 'flip' swaps the sides).
+// Every picture is a GuardedImage inside the page's CopyGuard.
+function AppFigure({ figure, tone, placement, flip = false }) {
+  if (!figure) return null;
+  return (
+    <figure className={`app-figure app-figure--${figure.kind} app-figure--${placement}${flip ? ' app-figure--flip' : ''}`}>
+      <div
+        className={`app-figure__frame app-figure__frame--${tone}`}
+        data-count={figure.items.length}
+        data-guard-media
+        data-watermark={guard.watermark}
+      >
+        {figure.items.map((item) => (
+          <div key={item.src} className="app-figure__item">
+            <GuardedImage src={item.src} width={item.width} height={item.height} alt={item.alt} />
+          </div>
+        ))}
+      </div>
+      <figcaption className="app-figure__caption">{figure.caption}</figcaption>
+    </figure>
+  );
+}
 
 function Section({ id, title, children }) {
   return (
@@ -22,9 +51,13 @@ function Section({ id, title, children }) {
 
 // Full app page template at /projects/<slug>. Content from src/data/appPages.js (user-facing only),
 // chrome from APP_PAGE_TEXT. Sections without content (screenshots, spotlight) are left out.
+// `app.figures` spreads the owner's pictures through the page (beside the overview, under the highlights,
+// under the audience and trust lists, beside the questions) instead of one gallery. The whole page sits in
+// the copy and screenshot guard used on /projects.
 export default function AppDetailPage({ app }) {
   const { back, chapter, status, glance, sections, screenshots: shotsText, related, cta, store } = APP_PAGE_TEXT;
   const storeLinks = getStoreLinks(app);
+  const figures = app.figures ?? {};
   const relatedApps = app.related.map(findAppPage).filter(Boolean);
   const statusLabel = status[app.status];
   // Rows the sources cannot back (e.g. pricing with no store listing) are left off, not guessed.
@@ -50,7 +83,7 @@ export default function AppDetailPage({ app }) {
     <article className="ui-page app" aria-labelledby="app-title">
       <SEO title={seoTitle} description={app.summary} schemas={schemas} ogType="article" />
 
-      <div className="app__inner">
+      <CopyGuard notice={guard.notice} className="app__inner">
         <Link to={back.href} className="app__back">
           <span aria-hidden="true">←</span> {back.label}
         </Link>
@@ -68,7 +101,7 @@ export default function AppDetailPage({ app }) {
         </header>
 
         <Card variant="filled" tone={app.tone} className="app-hero">
-          <div className={`app-hero__art app-hero__art--${app.imageFit ?? 'cover'}`}>
+          <div className={`app-hero__art app-hero__art--${app.imageFit ?? 'cover'}`} data-guard-media data-watermark={guard.watermark}>
             <img
               src={app.image}
               alt={app.imageAlt}
@@ -104,10 +137,13 @@ export default function AppDetailPage({ app }) {
         </Card>
 
         <Section id="app-overview" title={sections.overview}>
-          <div className="app-prose">
-            {app.overview.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className={`app-section__body${figures.overview ? ' app-section__body--split' : ''}`}>
+            <div className="app-prose">
+              {app.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <AppFigure figure={figures.overview} tone={app.tone} placement="side" />
           </div>
         </Section>
 
@@ -123,6 +159,7 @@ export default function AppDetailPage({ app }) {
               </Card>
             ))}
           </ol>
+          <AppFigure figure={figures.highlights} tone={app.tone} placement="band" />
         </Section>
 
         {app.screenshots.length > 0 && (
@@ -130,8 +167,8 @@ export default function AppDetailPage({ app }) {
             {app.screenshots.length > 1 && <p className="app-screens__hint">{shotsText.hint}</p>}
             <ul className="app-screens" aria-label={shotsText.aria} tabIndex={0}>
               {app.screenshots.map((shot) => (
-                <li key={shot.src} className="app-screens__item">
-                  <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+                <li key={shot.src} className="app-screens__item" data-guard-media data-watermark={guard.watermark}>
+                  <GuardedImage src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} />
                 </li>
               ))}
             </ul>
@@ -159,6 +196,8 @@ export default function AppDetailPage({ app }) {
           </Section>
         </div>
 
+        <AppFigure figure={figures.split} tone={app.tone} placement="band" flip />
+
         {app.spotlight && (
           <Section id="app-spotlight" title={sections.spotlight}>
             <Card variant="filled" tone={app.tone} className="app-spotlight">
@@ -180,13 +219,16 @@ export default function AppDetailPage({ app }) {
         )}
 
         <Section id="app-faq" title={sections.faq}>
-          <div className="app-faq">
-            {app.faq.map(({ question, answer }) => (
-              <details key={question} className="app-faq__item">
-                <summary className="app-faq__question">{question}</summary>
-                <p className="app-faq__answer">{answer}</p>
-              </details>
-            ))}
+          <div className={`app-section__body${figures.faq ? ' app-section__body--split' : ''}`}>
+            <div className="app-faq">
+              {app.faq.map(({ question, answer }) => (
+                <details key={question} className="app-faq__item">
+                  <summary className="app-faq__question">{question}</summary>
+                  <p className="app-faq__answer">{answer}</p>
+                </details>
+              ))}
+            </div>
+            <AppFigure figure={figures.faq} tone={app.tone} placement="side" />
           </div>
         </Section>
 
@@ -221,7 +263,7 @@ export default function AppDetailPage({ app }) {
             <span className="ui-button__trailing" aria-hidden="true">↗</span>
           </Link>
         </aside>
-      </div>
+      </CopyGuard>
     </article>
   );
 }
