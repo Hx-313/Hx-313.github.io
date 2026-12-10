@@ -2,7 +2,8 @@
 //   node scripts/app-figures.mjs "D:/ithx/projects" [--watermark]
 // Sources live outside the repo (the owner's folder); the outputs in public/assets/shots/ are committed.
 // Uses the browser Playwright already drives for QA (no image library in the project).
-// --watermark burns "solithx.com" into the corner of every output, for copies that leave the site.
+// --watermark burns "solithx.com" into the bottom-left corner of every output, for copies that leave the site
+// (bottom right is where the on-page watermark layer sits). The committed files are built WITH it (owner, 2026-12-10).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, sep } from 'node:path';
 import { chromium } from 'playwright';
@@ -83,13 +84,13 @@ for (const [app, figures] of Object.entries(FIGURES)) {
       if (mark) {
         const size = Math.max(12, Math.round(width / 46));
         ctx.font = `600 ${size}px system-ui, sans-serif`;
-        ctx.textAlign = 'right';
+        ctx.textAlign = 'left';
         ctx.textBaseline = 'bottom';
         ctx.lineWidth = Math.max(2, size / 6);
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-        ctx.strokeText(mark, width - size, height - size * 0.8);
-        ctx.fillText(mark, width - size, height - size * 0.8);
+        ctx.strokeText(mark, size, height - size * 0.8);
+        ctx.fillText(mark, size, height - size * 0.8);
       }
       return { height, data: canvas.toDataURL('image/webp', 0.82).split(',')[1] };
     }, { dataUrl, width, keep, mark: WATERMARK ? 'solithx.com' : '' });
