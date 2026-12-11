@@ -9,6 +9,26 @@ export function pageUrl(path = '/') {
 }
 const AUTHOR_NAME = 'Hafiz Ali Abdullah';
 
+// One entity for the person and one for the practice, shared by every page and by index.html,
+// so answer engines tie the name, the brand, the skills and the base together.
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+const RAWALPINDI_ADDRESS = Object.freeze({
+  '@type': 'PostalAddress',
+  addressLocality: 'Rawalpindi',
+  addressRegion: 'Punjab',
+  addressCountry: 'PK',
+});
+const HOME_LOCATION = Object.freeze({ '@type': 'Place', name: 'Rawalpindi, Pakistan', address: RAWALPINDI_ADDRESS });
+const PERSON_SAME_AS = Object.freeze([
+  'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
+  'https://github.com/Hx-313',
+  'https://www.upwork.com/freelancers/~0179945c6161e50e59',
+  'https://www.instagram.com/ithx313/',
+]);
+// Global reach is the goal (owner, 2026-12-11): Rawalpindi is the base address, not a limit.
+const AREA_SERVED = 'Worldwide';
+
 export function breadcrumbSchema(items) {
   return {
     '@context': 'https://schema.org',
@@ -29,31 +49,29 @@ export const profilePageSchema = Object.freeze({
   url: SITE_URL,
   mainEntity: {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: AUTHOR_NAME,
     alternateName: 'HX313',
     jobTitle: 'Flutter Developer & Node.js Backend Engineer',
     url: SITE_URL,
-    sameAs: [
-      'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
-      'https://github.com/Hx-313',
-      'https://www.upwork.com/freelancers/~0179945c6161e50e59',
-      'https://www.instagram.com/ithx313/',
-    ],
+    homeLocation: HOME_LOCATION,
+    worksFor: { '@id': BUSINESS_ID },
+    sameAs: PERSON_SAME_AS,
   },
 });
 
 export const personSchema = Object.freeze({
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: AUTHOR_NAME,
   url: SITE_URL,
   jobTitle: 'Flutter Developer & Node.js Backend Engineer',
-  sameAs: [
-    'https://www.linkedin.com/in/hafiz-ali-abdullah-660429207',
-    'https://github.com/Hx-313',
-    'https://www.upwork.com/freelancers/~0179945c6161e50e59',
-  ],
+  homeLocation: HOME_LOCATION,
+  worksFor: { '@id': BUSINESS_ID },
+  sameAs: PERSON_SAME_AS,
 });
+
 
 export function softwareAppSchema(project) {
   const schema = {
@@ -188,13 +206,15 @@ export function hireServiceSchema(builds) {
     name: 'Mobile app and backend development',
     serviceType: 'Mobile application development',
     url: pageUrl('/hire'),
-    areaServed: 'Worldwide',
+    areaServed: AREA_SERVED,
     availableLanguage: 'English',
     provider: {
-      '@type': 'Person',
-      name: AUTHOR_NAME,
+      '@type': 'ProfessionalService',
+      '@id': BUSINESS_ID,
+      name: 'Solithx',
       url: SITE_URL,
-      jobTitle: 'Flutter Developer & Node.js Backend Engineer',
+      address: RAWALPINDI_ADDRESS,
+      founder: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR_NAME, jobTitle: 'Flutter Developer & Node.js Backend Engineer' },
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
