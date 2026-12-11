@@ -12,9 +12,9 @@ Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, P
 
 - Name: Hafiz Ali Abdullah
 - Handle: HX313
-- Brand: ITHX / Solithx
+- Brand: Solithx (by ITHX), spelled S-O-L-I-T-H-X; not related to similarly named studios
 - Role: Flutter Developer & Node.js Backend Engineer
-- Location: Pakistan
+- Location: Based in Rawalpindi, Pakistan (UTC+5); works remotely with clients worldwide
 - Availability: Freelance & contract work
 - Website: https://solithx.com
 - GitHub: https://github.com/Hx-313

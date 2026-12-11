@@ -19,12 +19,18 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://solithx.com/#person",
       "name": "Hafiz Ali Abdullah",
       "alternateName": ["HX313", "HX"],
       "url": "https://solithx.com",
-      "description": "Flutter developer and Node.js backend engineer building production mobile apps for Android and iOS, plus the APIs, dashboards, and backend services behind them.",
+      "description": "Flutter developer and Node.js backend engineer working with clients worldwide, based in Rawalpindi, Pakistan. Builds production mobile apps for Android and iOS, plus the APIs, dashboards, and backend services behind them, and publishes open-source Flutter packages on pub.dev.",
       "jobTitle": "Flutter Developer & Node.js Backend Engineer",
       "nationality": { "@type": "Country", "name": "Pakistan" },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Rawalpindi, Pakistan",
+        "address": { "@type": "PostalAddress", "addressLocality": "Rawalpindi", "addressRegion": "Punjab", "addressCountry": "PK" }
+      },
       "knowsAbout": [
         "Flutter",
         "Dart",
@@ -39,11 +45,7 @@
         "Restaurant Operating Systems",
         "Point of Sale Systems"
       ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "ITHX",
-        "url": "https://solithx.com"
-      },
+      "worksFor": { "@id": "https://solithx.com/#business" },
       "hasCreativeWork": [
         {
           "@type": "SoftwareApplication",
@@ -55,11 +57,54 @@
             "name": "Webticians",
             "url": "https://webticians.com"
           }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "smart_inapp_purchase",
+          "url": "https://pub.dev/packages/smart_inapp_purchase",
+          "programmingLanguage": "Dart"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "smart_google_ads",
+          "url": "https://pub.dev/packages/smart_google_ads",
+          "programmingLanguage": "Dart"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "flutter_local_smart_notifications",
+          "url": "https://pub.dev/packages/flutter_local_smart_notifications",
+          "programmingLanguage": "Dart"
         }
       ],
       "sameAs": [
         "https://www.linkedin.com/in/hafiz-ali-abdullah-660429207",
         "https://github.com/Hx-313",
+        "https://www.upwork.com/freelancers/~0179945c6161e50e59",
+        "https://www.instagram.com/ithx313/"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://solithx.com/#business",
+      "name": "Solithx",
+      "alternateName": ["ITHX", "Solithx by ITHX"],
+      "description": "Remote Flutter and Node.js app development for clients worldwide: mobile apps for Android and iOS with their backend, API and admin dashboard. Based in Rawalpindi, Pakistan.",
+      "url": "https://solithx.com",
+      "logo": "https://solithx.com/favicon.png",
+      "image": "https://solithx.com/favicon.png",
+      "founder": { "@id": "https://solithx.com/#person" },
+      "employee": { "@id": "https://solithx.com/#person" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Rawalpindi", "addressRegion": "Punjab", "addressCountry": "PK" },
+      "areaServed": "Worldwide",
+      "knowsAbout": ["Flutter", "Dart", "Node.js", "Mobile Application Development", "Android Development", "iOS Development", "Backend Development"],
+      "telephone": "+923475662750",
+      "sameAs": [
+        "https://github.com/Hx-313",
+        "https://www.linkedin.com/in/hafiz-ali-abdullah-660429207",
         "https://www.upwork.com/freelancers/~0179945c6161e50e59",
         "https://www.instagram.com/ithx313/"
       ]

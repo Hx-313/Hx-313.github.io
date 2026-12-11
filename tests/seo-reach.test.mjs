@@ -99,3 +99,29 @@ test('the Upwork profile is linked from the footer, contact page, Hire page and 
   assert.ok(read('index.html').includes(UPWORK), 'site-wide Person sameAs');
   assert.ok(read('public/llms.txt').includes(UPWORK));
 });
+
+test('entity: Person and ProfessionalService tie the name, Solithx and Flutter to a Rawalpindi base, serving worldwide', async () => {
+  const { personSchema, profilePageSchema, hireServiceSchema, PERSON_ID, BUSINESS_ID } = await import(
+    '../src/core/constants/seo/schemas.js'
+  );
+  assert.equal(personSchema['@id'], PERSON_ID);
+  assert.equal(personSchema.homeLocation.address.addressLocality, 'Rawalpindi');
+  assert.deepEqual(personSchema.worksFor, { '@id': BUSINESS_ID });
+  assert.equal(profilePageSchema.mainEntity['@id'], PERSON_ID);
+  assert.ok(personSchema.sameAs.includes('https://www.instagram.com/ithx313/'));
+  assert.equal(hireServiceSchema([]).provider['@id'], BUSINESS_ID);
+  assert.equal(hireServiceSchema([]).areaServed, 'Worldwide');
+
+  const blocks = [...read('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const person = blocks.find((b) => b['@type'] === 'Person');
+  const business = blocks.find((b) => b['@type'] === 'ProfessionalService');
+  assert.equal(person['@id'], PERSON_ID);
+  assert.equal(person.homeLocation.address.addressLocality, 'Rawalpindi');
+  assert.equal(business['@id'], BUSINESS_ID);
+  assert.equal(business.address.addressLocality, 'Rawalpindi');
+  assert.equal(business.name, 'Solithx');
+  assert.equal(business.areaServed, 'Worldwide');
+  assert.deepEqual(business.founder, { '@id': PERSON_ID });
+  assert.ok(person.hasCreativeWork.some((w) => w.url === 'https://pub.dev/packages/smart_inapp_purchase'));
+  assert.match(read('public/llms.txt'), /- Location: Based in Rawalpindi, Pakistan \(UTC\+5\); works remotely with clients worldwide/);
+});
