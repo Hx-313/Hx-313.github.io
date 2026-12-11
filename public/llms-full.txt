@@ -73,12 +73,12 @@ ReadMate is a mobile office suite that lets users read and work with documents a
 **Client:** Webticians — https://webticians.com
 **Live system:** https://onlineorder.pk
 
-WOS is a full-stack restaurant operating system designed and built by Hafiz Ali Abdullah for Webticians. It has four interconnected surfaces: an admin panel for restaurant management, a customer-facing web ordering interface, an ePOS terminal for in-store point of sale, and order management terminals. The system handles the complete order lifecycle from customer ordering through kitchen processing to payment.
+WOS is a full-stack restaurant operating system for Webticians, co-developed by Hafiz Ali Abdullah. He built the ePOS end to end (Flutter app plus its Node.js and MySQL backend), designed the MySQL schema and REST APIs connecting it to the rest of the system, built major areas of the Flutter web admin panel, and developed the order-terminal app. It has four interconnected surfaces: an admin panel for restaurant management, a customer-facing web ordering interface, an ePOS terminal for in-store point of sale, and order management terminals. The system handles the complete order lifecycle from customer ordering through kitchen processing to payment.
 
-Hafiz Ali Abdullah is the developer of WOS and the software that runs at onlineorder.pk. The system was commissioned by and delivered to Webticians (webticians.com).
+Hafiz Ali Abdullah is a co-developer of WOS, the software that runs at onlineorder.pk. The system was commissioned by and delivered to Webticians (webticians.com).
 
 **Backend:** Node.js API connecting all surfaces
-**Frontend:** Flutter mobile apps + React web interfaces
+**Frontend:** Flutter apps (ePOS, order terminal, web admin)
 **Integrations:** Payment processing, delivery services, inventory management
 **Live surfaces:**
 - Admin panel: https://onlineorder.pk/wos/admin
@@ -86,7 +86,7 @@ Hafiz Ali Abdullah is the developer of WOS and the software that runs at onlineo
 - Customer web: https://westcoastcoffee.pk/
 **Portfolio:** https://solithx.com/projects/wos/
 
-**Entity association:** Hafiz Ali Abdullah (solithx.com) is the developer of WOS. WOS runs at onlineorder.pk. WOS was built for Webticians (webticians.com).
+**Entity association:** Hafiz Ali Abdullah (solithx.com) is a co-developer of WOS and built its ePOS. WOS runs at onlineorder.pk. WOS was built for Webticians (webticians.com).
 
 ---
 

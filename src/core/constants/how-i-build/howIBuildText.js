@@ -13,7 +13,7 @@ export const HOW_I_BUILD_TEXT = deepFreeze({
   headline: 'Every layer gets a tool chosen for what it actually has to survive.',
 
   paragraph:
-    'Flutter, Kotlin with Jetpack Compose and Android native for the interface people use. Node.js and Express, REST APIs, PostgreSQL, MongoDB, MySQL, AI integrations and Firebase for the services and data behind it. Docker and Cloudflare to ship it. The stack follows the product, the workflow and the reliability it needs.',
+    'Flutter, with BLoC or Riverpod on a Clean Architecture base, plus Kotlin with Jetpack Compose and Android native, for the interface people use. Node.js and Express, REST APIs, PostgreSQL, MongoDB, MySQL, AI integrations and Firebase for the services and data behind it. Docker and Cloudflare to ship it. The stack follows the product, the workflow and the reliability it needs.',
 
   // Handwritten aside beside the copy.
   note: 'Architecture decides what’s possible. Clear ownership makes it shippable.',

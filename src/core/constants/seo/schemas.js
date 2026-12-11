@@ -103,7 +103,7 @@ export const wosEntitySchemas = Object.freeze([
     '@type': 'SoftwareApplication',
     name: 'WOS — Restaurant Operating System',
     description:
-      'Full-stack restaurant operating system connecting customer ordering, administration, ePOS terminals, and payment processing. Designed and built by Hafiz Ali Abdullah for Webticians.',
+      'Full-stack restaurant operating system connecting customer ordering, administration, ePOS terminals, and payment processing. Co-developed by Hafiz Ali Abdullah for Webticians; he built the ePOS end to end.',
     url: 'https://onlineorder.pk',
     sameAs: [pageUrl('/projects/wos'), 'https://onlineorder.pk/wos/admin'],
     applicationCategory: 'BusinessApplication',

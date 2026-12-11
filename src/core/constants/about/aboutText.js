@@ -27,7 +27,7 @@ export const ABOUT_TEXT = Object.freeze({
 
   featured: Object.freeze({
     product: 'OnlineOrder.pk / WOS',
-    text: 'is a restaurant ordering and POS system I built for Webticians.',
+    text: 'is a restaurant ordering and POS system I co-developed for Webticians, building its ePOS end to end.',
     closing: 'The work connected mobile, backend, and operations.',
     href: '/projects/wos/',
   }),

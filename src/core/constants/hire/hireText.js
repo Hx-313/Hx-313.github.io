@@ -74,7 +74,7 @@ export const HIRE_TEXT = Object.freeze({
     items: Object.freeze([
       Object.freeze({
         question: 'Can you build both the mobile app and the backend?',
-        answer: 'Yes. Hafiz Ali Abdullah builds the Flutter app, the Node.js backend and the admin dashboard as one project. WOS, a restaurant ordering and POS system he built for Webticians, connects a customer app, an ePOS terminal and an admin panel to one backend.',
+        answer: 'Yes. Hafiz Ali Abdullah builds the Flutter app, the Node.js backend and the admin dashboard as one project. On WOS, a restaurant ordering and POS system for Webticians, he co-developed the platform and built the ePOS end to end: the Flutter app and its Node.js and MySQL backend.',
       }),
       Object.freeze({
         question: 'Do you work with clients outside Pakistan?',

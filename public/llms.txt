@@ -51,7 +51,7 @@ Document reader and editor for Android. Supports PDF, Word, Excel, PowerPoint, E
 - Detail: https://solithx.com/projects/
 
 ### WOS — Restaurant Operating System
-Full-stack restaurant platform built by Hafiz Ali Abdullah for Webticians (webticians.com). The live system runs at onlineorder.pk.
+Full-stack restaurant platform for Webticians (webticians.com), co-developed by Hafiz Ali Abdullah, who built its ePOS end to end (Flutter app plus Node.js and MySQL backend). The live system runs at onlineorder.pk.
 - Client: Webticians — https://webticians.com
 - Live system: https://onlineorder.pk
 - Admin panel: https://onlineorder.pk/wos/admin
