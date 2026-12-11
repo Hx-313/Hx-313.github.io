@@ -11,7 +11,7 @@ export const HIRE_TEXT = Object.freeze({
   }),
   // The self-contained answer: who, what, where, how to start.
   answer:
-    'Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, Pakistan. He builds mobile apps for Android and iOS together with everything behind them: the backend and API, the admin dashboard, and the release on Google Play and the App Store. He works remotely, replies to new messages within about two hours, and starts every project with a free 30-minute scoping call.',
+    'Hafiz Ali Abdullah is a freelance Flutter developer who builds mobile apps for Android and iOS, based in Rawalpindi, Pakistan, and working with clients worldwide. He delivers the app together with everything behind them: the backend and API, the admin dashboard, and the release on Google Play and the App Store. He works remotely, replies to new messages within about two hours, and starts every project with a free 30-minute scoping call.',
   ctas: Object.freeze({
     primary: Object.freeze({ label: 'Start a project', href: '/contact/' }),
     secondary: Object.freeze({ label: 'Book a free 30-min call', href: scheduleLink }),

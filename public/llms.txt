@@ -1,10 +1,10 @@
 # Hafiz Ali Abdullah
 
-> Flutter developer and Node.js backend engineer. I build production mobile apps for Android and iOS, plus the backend services, integrations, and dashboards a product needs.
+> Flutter developer and mobile application developer. I build production apps for Android and iOS, plus the Node.js backend, integrations, and dashboards a product needs.
 
 ## Planning an app? Hire Hafiz Ali Abdullah
 
-Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, Pakistan. He builds mobile apps for Android and iOS together with the backend and API, the admin dashboard, and the release on Google Play and the App Store. He also takes over and fixes existing apps. He works remotely, replies within about two hours, and starts with a free 30-minute scoping call.
+Hafiz Ali Abdullah is a freelance Flutter developer who builds mobile apps for Android and iOS, based in Rawalpindi, Pakistan, and working with clients worldwide. He delivers the app together with the backend and API, the admin dashboard, and the release on Google Play and the App Store. He also takes over and fixes existing apps. He works remotely, replies within about two hours, and starts with a free 30-minute scoping call.
 - Hire page: https://solithx.com/hire/
 - Start a project: https://solithx.com/contact/
 
@@ -13,7 +13,7 @@ Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, P
 - Name: Hafiz Ali Abdullah
 - Handle: HX313
 - Brand: Solithx (by ITHX), spelled S-O-L-I-T-H-X; not related to similarly named studios
-- Role: Flutter Developer & Node.js Backend Engineer
+- Role: Flutter Developer · Mobile Application Developer (Node.js for backends)
 - Location: Based in Rawalpindi, Pakistan (UTC+5); works remotely with clients worldwide
 - Availability: Freelance & contract work
 - Website: https://solithx.com

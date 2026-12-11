@@ -8,7 +8,7 @@
 - Name: Hafiz Ali Abdullah
 - Handle: HX313
 - Brand: Solithx (by ITHX), spelled S-O-L-I-T-H-X; not related to similarly named studios
-- Role: Flutter Developer & Node.js Backend Engineer
+- Role: Flutter Developer · Mobile Application Developer (Node.js for backends)
 - Location: Based in Rawalpindi, Pakistan (UTC+5); works remotely with clients worldwide
 - Availability: Open to freelance and contract work globally
 - Portfolio: https://solithx.com

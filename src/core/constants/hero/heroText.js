@@ -12,7 +12,7 @@ export const HERO_TEXT = Object.freeze({
     name: ABOUT_TEXT.credit.name,
   }),
 
-  kicker: 'Flutter & Node.js Developer · Mobile Apps & Backend Systems',
+  kicker: 'Flutter Developer · Mobile Apps for Android & iOS',
 
   title: Object.freeze({
     prefix: 'I build mobile apps that',
@@ -21,7 +21,7 @@ export const HERO_TEXT = Object.freeze({
   }),
 
   description:
-    'Flutter developer and Node.js backend engineer. I build production mobile apps for Android and iOS — plus the backend services, integrations, and dashboards when the product needs them.',
+    'Flutter developer and mobile application developer. I build production apps for Android and iOS — plus the Node.js backend, integrations, and dashboards when the product needs them.',
 
   actions: Object.freeze({
     seeWork: 'See My Work',
@@ -65,7 +65,7 @@ export const HERO_TEXT = Object.freeze({
 
   // Profile rows under the headline: the one-second facts.
   facts: Object.freeze([
-    Object.freeze({ label: 'Role', value: 'Flutter & Node.js Developer' }),
+    Object.freeze({ label: 'Role', value: 'Flutter / Mobile Application Developer' }),
     Object.freeze({ label: 'Base', value: 'Rawalpindi, Pakistan' }),
     Object.freeze({ label: 'Local time', value: 'PKT / UTC+5' }),
     Object.freeze({ label: 'Availability', value: 'Freelance & full-time · remote' }),
