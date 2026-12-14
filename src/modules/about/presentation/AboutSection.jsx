@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
 import ChapterHeader from '../../../shared/ui/ChapterHeader.jsx';
+import Button from '../../../shared/ui/Button.jsx';
+import { assetPath } from '../../../shared/assetPath.js';
+import { cvLinks } from '../../../core/constants/links.js';
 import { ABOUT_TEXT } from '../../../core/constants/about/aboutText.js';
 import './about.css';
 
@@ -41,6 +44,21 @@ export default function AboutSection({ headingTag = 'h2' } = {}) {
               <span className="about-credit__name">{ABOUT_TEXT.credit.name}</span>
               <span className="about-credit__title">{ABOUT_TEXT.credit.title}</span>
             </p>
+            <div className="about-cv" role="group" aria-label={ABOUT_TEXT.aria.cv}>
+              <Button variant="outline" size="sm" href={cvLinks.view} external trailing="↗" aria-label={ABOUT_TEXT.cv.view.aria}>
+                {ABOUT_TEXT.cv.view.label}
+              </Button>
+              <Button
+                variant="glossy"
+                size="sm"
+                href={assetPath(cvLinks.download)}
+                download={cvLinks.downloadName}
+                trailing="↓"
+                aria-label={ABOUT_TEXT.cv.download.aria}
+              >
+                {ABOUT_TEXT.cv.download.label}
+              </Button>
+            </div>
           </div>
 
           <dl className="about-stats" aria-label={ABOUT_TEXT.aria.stats}>

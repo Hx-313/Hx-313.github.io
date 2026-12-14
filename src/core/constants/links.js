@@ -27,6 +27,13 @@ export const wosLinks = Object.freeze({
   clientSite: 'https://webticians.com',
 });
 
+// CV: the live CV site, and a PDF of it served from public/ (regenerate with `npm run cv:pdf`).
+export const cvLinks = Object.freeze({
+  view: 'https://cv-github-io-nine.vercel.app/',
+  download: '/cv/hafiz-ali-abdullah-cv.pdf',
+  downloadName: 'Hafiz-Ali-Abdullah-CV.pdf',
+});
+
 export const scheduleLink = 'https://cal.com/hafiz-ali-abdullah-wb7fqf';
 
 // Open-source Flutter packages: pub.dev listing and GitHub source, keyed by pub name.

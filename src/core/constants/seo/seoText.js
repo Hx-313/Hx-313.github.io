@@ -1,19 +1,19 @@
 export const SEO_TEXT = Object.freeze({
-  homeTitle: 'Hafiz Ali Abdullah — Flutter & Node.js Developer for Hire',
-  homeDescription: 'Hafiz Ali Abdullah — Flutter developer & Node.js engineer. Production apps for Android and iOS, plus APIs and dashboards. 15+ apps shipped, 100K+ downloads.',
-  defaultTitle: 'Hafiz Ali Abdullah | Mobile + Node.js Developer',
+  homeTitle: 'Hafiz Ali Abdullah — Flutter App Developer for Hire',
+  homeDescription: 'Hafiz Ali Abdullah — Flutter and mobile app developer. Production apps for Android and iOS, with Node.js backends when needed. 15+ apps shipped, 100K+ downloads.',
+  defaultTitle: 'Hafiz Ali Abdullah | Flutter & Mobile App Developer',
   defaultDescription:
-    'Hafiz Ali Abdullah builds Flutter mobile applications, Node.js backends, APIs, dashboards, and connected operational systems.',
-  projectsTitle: 'Projects by Hafiz Ali Abdullah — Flutter & Node.js Apps',
+    'Hafiz Ali Abdullah builds Flutter mobile applications for Android and iOS, plus the Node.js backends, APIs and dashboards they need.',
+  projectsTitle: 'Projects by Hafiz Ali Abdullah — Flutter Mobile Apps',
   projectsDescription:
     'Apps by Hafiz Ali Abdullah: ReadMate, Dietify, ExpenseFlow, Noor ul Quran, QuickScan and the WOS restaurant system, plus open-source Flutter packages.',
   aboutTitle: 'About Hafiz Ali Abdullah — Flutter Developer',
   aboutDescription:
-    'Hafiz Ali Abdullah is a Flutter and Node.js developer based in Pakistan. I build mobile applications, REST APIs, and backend systems for production use.',
-  contactTitle: 'Contact Hafiz Ali Abdullah — Flutter & Node.js Developer',
+    'Hafiz Ali Abdullah is a Flutter and mobile app developer working worldwide. I build production apps for Android and iOS, with Node.js backends when needed.',
+  contactTitle: 'Contact Hafiz Ali Abdullah — Flutter Developer',
   contactDescription:
-    'Get in touch with Hafiz Ali Abdullah for Flutter development, Node.js backends, or full-stack mobile projects. Available for freelance and contract work.',
-  hireTitle: 'Hire a Flutter & Node.js App Developer — Hafiz Ali Abdullah',
+    'Contact Hafiz Ali Abdullah for Flutter app development for Android and iOS, with the Node.js backend when needed. Open to freelance and contract work.',
+  hireTitle: 'Hire a Flutter App Developer — Hafiz Ali Abdullah',
   hireDescription:
     'Planning an app? Hafiz Ali Abdullah builds Android and iOS apps in Flutter with the Node.js backend, admin dashboard and store release. Free 30-minute scoping call.',
   hireCrumb: 'Hire me',
@@ -28,17 +28,17 @@ export const SEO_TEXT = Object.freeze({
   keywords: Object.freeze([
     'Flutter Developer',
     'Mobile Application Developer',
-    'SaaS Developer',
-    'Node.js Engineer',
-    'Systems Engineer',
-    'Full-Stack Developer',
+    'Flutter App Developer',
+    'Android & iOS App Developer',
+    'Flutter Packages',
+    'Node.js Backend',
     'Pakistan Software Engineer',
   ]),
   openGraph: Object.freeze({
     type: 'website',
-    title: 'Hafiz Ali Abdullah | Mobile + Node.js Developer',
+    title: 'Hafiz Ali Abdullah | Flutter & Mobile App Developer',
     description:
-      'Flutter mobile applications, Node.js backends, APIs, dashboards, and connected systems built by Hafiz Ali Abdullah.',
+      'Flutter mobile apps for Android and iOS, with the Node.js backends, APIs and dashboards behind them, built by Hafiz Ali Abdullah.',
     twitterCard: 'summary_large_image',
   }),
 });

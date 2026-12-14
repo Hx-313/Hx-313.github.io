@@ -36,15 +36,15 @@ export const WOS_TEXT = Object.freeze({
   }),
   role: Object.freeze({
     heading: 'My Role',
-    title: 'Full-Stack Developer',
+    title: 'Flutter & Backend Developer (co-developer)',
     client: 'Webticians, Pakistan',
     aria: 'Responsibilities on this project',
     scope: Object.freeze([
-      'Designed and built the entire 4-surface system architecture',
-      'Built the Node.js backend, real-time order pipeline, and multi-tenant data layer',
-      'Developed the React admin dashboard and ePOS terminal interfaces',
-      'Integrated customer ordering website with live restaurant menus',
-      'Deployed the system to production across initial restaurant clients',
+      'Co-developed the platform: customer ordering, administration, ePOS, order terminal and kitchen display (KDS)',
+      'Built the ePOS end to end: the Flutter app plus its complete Node.js and MySQL backend for orders, payments and receipts',
+      'Designed the MySQL schema and REST APIs that connect the ePOS to the admin panel, customer ordering and the KDS',
+      'Built major areas of the Flutter web admin panel: partners, outlets, products, locations and delivery pricing',
+      'Developed the order-terminal app and contributed to the KDS station workflows (head, line, counter)',
     ]),
   }),
   architecture: Object.freeze({

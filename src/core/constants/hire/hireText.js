@@ -11,7 +11,7 @@ export const HIRE_TEXT = Object.freeze({
   }),
   // The self-contained answer: who, what, where, how to start.
   answer:
-    'Hafiz Ali Abdullah is a freelance Flutter and Node.js developer in Rawalpindi, Pakistan. He builds mobile apps for Android and iOS together with everything behind them: the backend and API, the admin dashboard, and the release on Google Play and the App Store. He works remotely, replies to new messages within about two hours, and starts every project with a free 30-minute scoping call.',
+    'Hafiz Ali Abdullah is a freelance Flutter developer who builds mobile apps for Android and iOS, based in Rawalpindi, Pakistan, and working with clients worldwide. He delivers the app together with everything behind them: the backend and API, the admin dashboard, and the release on Google Play and the App Store. He works remotely, replies to new messages within about two hours, and starts every project with a free 30-minute scoping call.',
   ctas: Object.freeze({
     primary: Object.freeze({ label: 'Start a project', href: '/contact/' }),
     secondary: Object.freeze({ label: 'Book a free 30-min call', href: scheduleLink }),
@@ -74,7 +74,7 @@ export const HIRE_TEXT = Object.freeze({
     items: Object.freeze([
       Object.freeze({
         question: 'Can you build both the mobile app and the backend?',
-        answer: 'Yes. Hafiz Ali Abdullah builds the Flutter app, the Node.js backend and the admin dashboard as one project. WOS, a restaurant ordering and POS system he built for Webticians, connects a customer app, an ePOS terminal and an admin panel to one backend.',
+        answer: 'Yes. Hafiz Ali Abdullah builds the Flutter app, the Node.js backend and the admin dashboard as one project. On WOS, a restaurant ordering and POS system for Webticians, he co-developed the platform and built the ePOS end to end: the Flutter app and its Node.js and MySQL backend.',
       }),
       Object.freeze({
         question: 'Do you work with clients outside Pakistan?',

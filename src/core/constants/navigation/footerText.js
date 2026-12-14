@@ -11,7 +11,7 @@ export const FOOTER_TEXT = Object.freeze({
     backToTop: 'Back to top of page',
     opensNewTab: 'opens in a new tab',
   }),
-  pitch: 'Flutter and Node.js developer. I build mobile apps and the backends behind them, for products that have to hold together in real use.',
+  pitch: 'Flutter and mobile app developer. I build apps for Android and iOS, and the Node.js backends behind them, for products that have to hold together in real use.',
   cta: Object.freeze({ label: 'Start a project', href: '/contact/' }),
   columns: Object.freeze([
     Object.freeze({

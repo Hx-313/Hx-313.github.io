@@ -23,6 +23,7 @@
     "postbuild": "node scripts/copy-404.mjs && node scripts/build-sitemap.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "og:images": "node scripts/og-images.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
     "qa": "node scripts/qa.mjs",
     "tool-icons": "node scripts/tool-icons.mjs",
     "app-figures": "node scripts/app-figures.mjs",
