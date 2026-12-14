@@ -37,8 +37,15 @@ export const ABOUT_TEXT = Object.freeze({
     title: 'Mobile Application Developer · Flutter (Android & iOS) · Node.js Backend',
   }),
 
+  // See the CV online, or download it as a PDF.
+  cv: Object.freeze({
+    view: Object.freeze({ label: 'See CV', aria: 'See my CV (opens in a new tab)' }),
+    download: Object.freeze({ label: 'Download CV', aria: 'Download my CV as a PDF' }),
+  }),
+
   aria: Object.freeze({
     stats: 'Key numbers',
+    cv: 'CV',
   }),
 
   stats: Object.freeze([

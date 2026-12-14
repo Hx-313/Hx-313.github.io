@@ -22,6 +22,7 @@ Hafiz Ali Abdullah is a freelance Flutter developer who builds mobile apps for A
 - Instagram: https://www.instagram.com/ithx313/
 - Upwork: https://www.upwork.com/freelancers/~0179945c6161e50e59
 - Contact: https://solithx.com/contact/
+- CV: https://cv-github-io-nine.vercel.app/ (PDF: https://solithx.com/cv/hafiz-ali-abdullah-cv.pdf)
 
 ## Technical Expertise
 

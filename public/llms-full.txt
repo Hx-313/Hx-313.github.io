@@ -15,6 +15,7 @@
 - Projects: https://solithx.com/projects/
 - About: https://solithx.com/about/
 - Contact: https://solithx.com/contact/
+- CV: https://cv-github-io-nine.vercel.app/ (PDF: https://solithx.com/cv/hafiz-ali-abdullah-cv.pdf)
 - GitHub: https://github.com/Hx-313
 - LinkedIn: https://www.linkedin.com/in/hafiz-ali-abdullah-660429207
 - Instagram: https://www.instagram.com/ithx313/
