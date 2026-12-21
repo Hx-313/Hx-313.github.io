@@ -23,9 +23,10 @@ test('every title and description fits a search result without being cut off', a
   assert.match(read('package.json'), /"seo:audit": "node scripts\/seo-audit\.mjs dist"/);
 });
 
-test('pages that lack a next step get one: About and WOS point to contact and hire', async () => {
+test('pages that lack a next step get one: About and WOS point to booking/contact and hire', async () => {
   const { ABOUT_TEXT } = await import('../src/core/constants/about/aboutText.js');
-  assert.equal(ABOUT_TEXT.pageCta.primary.href, '/contact/');
+  const { scheduleLink } = await import('../src/core/constants/links.js');
+  assert.equal(ABOUT_TEXT.pageCta.primary.href, scheduleLink);
   assert.equal(ABOUT_TEXT.pageCta.secondary.href, '/hire/');
   assert.ok(read('src/pages/about/AboutPage.jsx').includes('className="about-page-cta ui-cta"'));
   const { WOS_TEXT } = await import('../src/core/constants/projects/wosText.js');
@@ -86,16 +87,15 @@ test('the /hire page answers a planner in one quotable block, with FAQ and Servi
   assert.match(page, /faqSchema\(faq\.items\)/);
   assert.match(page, /<h1 id="hire-heading"/);
   const copy = read('src/core/constants/hire/hireText.js');
-  assert.match(copy, /answer:\r?\n\s+'Hafiz Ali Abdullah is a freelance Flutter developer who builds mobile apps for Android and iOS/);
+  assert.match(copy, /answer:\r?\n\s+'Hafiz Ali Abdullah is a freelance Flutter developer who builds production mobile apps for Android and iOS/);
   assert.match(read('src/core/constants/navigation/footerText.js'), /label: 'Hire me', href: '\/hire\/'/);
   assert.match(read('public/llms.txt'), /Hire page: https:\/\/solithx\.com\/hire\//);
 });
 
-test('the Upwork profile is linked from the footer, contact page, Hire page and Person schema', () => {
+test('the Upwork profile is linked from the footer, contact page and Person schema', () => {
   assert.match(read('src/core/constants/links.js'), new RegExp(`upwork: '${UPWORK.replace(/[.~]/g, '\\$&')}'`));
   assert.match(read('src/core/constants/navigation/footerText.js'), /id: 'upwork'/);
   assert.match(read('src/core/constants/contact/contactText.js'), /id: 'upwork'/);
-  assert.match(read('src/core/constants/hire/hireText.js'), /upwork: Object\.freeze\(\{ label: 'Hire me on Upwork', href: siteLinks\.upwork \}\)/);
   assert.ok(read('index.html').includes(UPWORK), 'site-wide Person sameAs');
   assert.ok(read('public/llms.txt').includes(UPWORK));
 });

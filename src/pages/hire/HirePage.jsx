@@ -26,9 +26,6 @@ function Ctas() {
       <Button variant="outline" href={ctas.secondary.href} external aria-label={`${ctas.secondary.label} (${aria.opensNewTab})`}>
         {ctas.secondary.label}
       </Button>
-      <Button variant="outline" href={ctas.upwork.href} external aria-label={`${ctas.upwork.label} (${aria.opensNewTab})`}>
-        {ctas.upwork.label}
-      </Button>
     </div>
   );
 }

@@ -75,11 +75,28 @@ test('each capability note links to the contact form with its service and a vali
       assert.ok(CONTACT_TEXT.projectCategories.includes(item.contactCategory), `${item.id} maps to a real form option`);
     }
   }
-  assert.equal(SERVICES_TEXT.note.ariaPrefix, 'Ask about');
+  assert.equal(SERVICES_TEXT.note.ariaPrefix, 'Scope');
   assert.match(jsx, /href=\{`#\$\{CONTACT_FORM_ID\}`\}/, 'plain anchor: still reaches the form without JavaScript');
   assert.match(jsx, /aria-label=\{`\$\{SERVICES_TEXT\.note\.ariaPrefix\} \$\{service\.name\}`\}/, 'accessible name contains the visible service name');
   assert.match(jsx, /new CustomEvent\(CONTACT_PREFILL_EVENT, \{\s*detail: \{ category: service\.contactCategory, service: service\.name \}/);
   assert.match(jsx, /className="capabilities-note__cta" aria-hidden="true">\{SERVICES_TEXT\.note\.cta\}/);
   assert.match(css, /\.capabilities-note__link::before \{[^}]*inset: 0/, 'the whole note is one target');
   assert.match(css, /\.capabilities-note__link:focus-visible::before \{[^}]*var\(--focus-ring\)/);
+});
+
+test('mobile-app capability cards use phone proportions and hover previews, with Before/After revamping', () => {
+  const jsx = read('src/modules/home/presentation/services/Services.jsx');
+  const css = read('src/modules/home/presentation/services/services.css');
+  const mobileTab = SERVICES_TEXT.tabs.find((tab) => tab.id === 'mobile-apps');
+  const revamp = mobileTab.items.find((item) => item.id === 'app-revamping');
+
+  assert.equal(revamp.preview.kind, 'compare');
+  assert.ok(revamp.preview.before.includes('before-revamp.webp'));
+  assert.ok(revamp.preview.after.includes('speak-and-translate/chat.webp'));
+  for (const item of mobileTab.items) {
+    assert.ok(item.preview, `${item.id} has a hover preview`);
+  }
+  assert.match(jsx, /capabilities-compare__before/);
+  assert.match(css, /aspect-ratio:\s*9\s*\/\s*17/);
+  assert.match(css, /capabilities-note--has-preview:hover \.capabilities-note__face/);
 });

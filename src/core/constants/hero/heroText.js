@@ -21,7 +21,7 @@ export const HERO_TEXT = Object.freeze({
   }),
 
   description:
-    'Flutter developer and mobile application developer. I build production apps for Android and iOS — plus the Node.js backend, integrations, and dashboards when the product needs them.',
+    'I ship production Android and iOS apps for startups and software agencies — plus the Node.js backends, APIs, and admin dashboards behind them — without the overhead of a multi-person team.',
 
   actions: Object.freeze({
     seeWork: 'See My Work',
@@ -68,7 +68,7 @@ export const HERO_TEXT = Object.freeze({
     Object.freeze({ label: 'Role', value: 'Flutter / Mobile Application Developer' }),
     Object.freeze({ label: 'Base', value: 'Rawalpindi, Pakistan' }),
     Object.freeze({ label: 'Local time', value: 'PKT / UTC+5' }),
-    Object.freeze({ label: 'Availability', value: 'Freelance & full-time · remote' }),
+    Object.freeze({ label: 'Availability', value: 'Client builds & agency sprints · remote' }),
   ]),
 
   apps: Object.freeze({

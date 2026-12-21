@@ -1,3 +1,5 @@
+import { assetPath } from '../../../shared/assetPath.js';
+
 function deepFreeze(value) {
   Object.keys(value).forEach((key) => {
     const nestedValue = value[key];
@@ -20,7 +22,7 @@ export const SERVICES_TEXT = deepFreeze({
 
   // The process window's title-bar path; the active tab id is appended.
   window: {
-    path: 'hx313 / capabilities',
+    path: 'solithx / capabilities',
   },
 
   aria: {
@@ -31,8 +33,10 @@ export const SERVICES_TEXT = deepFreeze({
   // Each note links to the contact form with its service selected. contactCategory on an item is
   // the project-type option the form selects (one of CONTACT_TEXT.projectCategories).
   note: {
-    cta: 'Ask about this →',
-    ariaPrefix: 'Ask about',
+    cta: 'Scope this →',
+    ariaPrefix: 'Scope',
+    previewHint: 'Hover to preview',
+    compareHint: 'Before / After',
   },
 
   tabs: [
@@ -43,32 +47,65 @@ export const SERVICES_TEXT = deepFreeze({
         {
           id: 'mobile-app-development',
           contactCategory: 'Mobile app',
-          name: 'Flutter + Native Apps',
-          description: 'Customer-facing and internal mobile applications shaped around real workflows',
+          name: 'Flutter & Native Apps',
+          description:
+            'Production Android and iOS apps from one Flutter codebase — or native Android — built for daily real-world use',
+          preview: {
+            kind: 'app',
+            image: assetPath('/assets/shots/habit-tracker/screen-2.webp'),
+            label: 'Habit Tracker',
+          },
         },
         {
           id: 'app-revamping',
           contactCategory: 'Mobile app',
-          name: 'App Revamping',
-          description: 'Modernizing existing apps for clearer architecture, better performance, and smoother flows',
+          name: 'Codebase Rescue & Revamp',
+          description:
+            'Taking over stalled or messy Flutter apps, untangling architecture, and getting delayed releases back on track',
+          preview: {
+            kind: 'compare',
+            before: assetPath('/assets/shots/speak-and-translate/before-revamp.webp'),
+            after: assetPath('/assets/shots/speak-and-translate/chat.webp'),
+            beforeLabel: 'Before',
+            afterLabel: 'After',
+            label: 'Speak & Translate revamp',
+          },
         },
         {
           id: 'performance-optimization',
           contactCategory: 'Mobile app',
-          name: 'Performance Optimization',
-          description: 'Speed and resource usage tuned for a smoother experience',
+          name: 'Speed & Offline Performance',
+          description:
+            'Fixing UI jank, slow startups, memory leaks, and heavy offline workloads so users stay in the app',
+          preview: {
+            kind: 'app',
+            image: assetPath('/assets/shots/nextep-vpn/screen-5.webp'),
+            label: 'Nextep VPN',
+          },
         },
         {
           id: 'app-deployment',
           contactCategory: 'Mobile app',
-          name: 'App Delivery',
-          description: 'Prepared, tested, and shipped to the App Store and Google Play',
+          name: 'Store Release & CI/CD',
+          description:
+            'Signing, compliance, TestFlight and Play Console rollouts, and automated pipelines without review headaches',
+          preview: {
+            kind: 'app',
+            image: assetPath('/assets/shots/readmate/home.webp'),
+            label: 'ReadMate',
+          },
         },
         {
           id: 'bug-fixes-maintenance',
           contactCategory: 'Mobile app',
-          name: 'Stabilization',
-          description: 'Ongoing support, troubleshooting, and the unglamorous work that keeps software dependable',
+          name: 'White-Label Sprints & Support',
+          description:
+            'Plugging directly into software agencies for overflow sprints, or keeping shipped apps stable post-launch',
+          preview: {
+            kind: 'app',
+            image: assetPath('/assets/shots/habit-tracker/screen-14.webp'),
+            label: 'Habit Tracker · Finances',
+          },
         },
       ],
     },
@@ -79,14 +116,16 @@ export const SERVICES_TEXT = deepFreeze({
         {
           id: 'backend-development',
           contactCategory: 'Business tool',
-          name: 'Node.js Backend',
-          description: 'APIs and server-side systems built to hold business state reliably',
+          name: 'Node.js APIs & Backends',
+          description:
+            'Production Node.js and Express services on PostgreSQL, MySQL, MongoDB, or Firebase built to hold business state reliably',
         },
         {
           id: 'api-integration',
           contactCategory: 'Connect existing tools',
-          name: 'API Integration',
-          description: 'REST APIs and third-party services integrated cleanly',
+          name: 'Payments, Auth & API Integrations',
+          description:
+            'Payments, webhooks, notifications, and third-party services wired cleanly with zero brittle workarounds',
         },
       ],
     },
@@ -97,14 +136,16 @@ export const SERVICES_TEXT = deepFreeze({
         {
           id: 'saas-product-development',
           contactCategory: 'Business tool',
-          name: 'Connected Systems',
-          description: 'Full products, not just apps — mobile, backend, dashboards, and integrations',
+          name: 'End-to-End SaaS & Admin Panels',
+          description:
+            'Mobile apps, Node.js backends, and dashboards shipped as one system — no stitching multiple freelancers together',
         },
         {
           id: 'ordering-pos-systems',
           contactCategory: 'Website or store',
-          name: 'Ordering & POS Systems',
-          description: 'Commerce workflows connecting ordering, terminals, admin tools, and backend services',
+          name: 'Ordering & Multi-Branch POS',
+          description:
+            'Proven commerce architecture linking customer ordering apps, ePOS terminals, staff tools, and backend services',
         },
       ],
     },
