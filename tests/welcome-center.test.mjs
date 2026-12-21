@@ -30,7 +30,7 @@ test('decision tree routes every visitor to a real section', () => {
     assert.deepEqual(backWelcomeStep(kind), goal);
     assert.deepEqual(backWelcomeStep(goal), INITIAL_WELCOME_STATE);
   }
-  assert.equal(goalOptions('hiring')[0].id, 'credentials', 'recruiters see credentials first');
+  assert.equal(goalOptions('hiring')[0].id, 'mobile', 'agencies/hiring see shipped apps first');
   assert.equal(goalOptions('client')[0].id, 'project', 'clients see "start a project" first');
 });
 
