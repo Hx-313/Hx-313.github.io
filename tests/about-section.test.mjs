@@ -68,8 +68,8 @@ test('About offers the CV: See CV opens the CV site, Download CV serves the PDF 
   assert.equal(cvLinks.view, 'https://cv-github-io-nine.vercel.app/');
   assert.match(cvLinks.download, /^\/cv\/.+\.pdf$/);
   assert.ok(existsSync(`public${cvLinks.download}`), 'run npm run cv:pdf to create the PDF');
-  assert.equal(ABOUT_TEXT.cv.view.label, 'See CV');
-  assert.equal(ABOUT_TEXT.cv.download.label, 'Download CV');
+  assert.equal(ABOUT_TEXT.cv.view.label, 'See Profile');
+  assert.equal(ABOUT_TEXT.cv.download.label, 'Download PDF');
   assert.match(section, /href=\{cvLinks\.view\} external/);
   assert.match(section, /href=\{assetPath\(cvLinks\.download\)\}/);
   assert.match(section, /download=\{cvLinks\.downloadName\}/);

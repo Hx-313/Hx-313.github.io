@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import AboutSection from '../../modules/about/presentation/AboutSection.jsx';
 import SEO from '../../shared/seo/SEO.jsx';
+import Button from '../../shared/ui/Button.jsx';
 import { breadcrumbSchema, personSchema } from '../../core/constants/seo/schemas.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { ABOUT_TEXT } from '../../core/constants/about/aboutText.js';
@@ -26,9 +27,9 @@ export default function AboutPage() {
             <p className="ui-cta__text">{ABOUT_TEXT.pageCta.text}</p>
           </div>
           <div className="ui-cta__actions">
-            <Link to={ABOUT_TEXT.pageCta.primary.href} className="ui-button ui-button--glossy ui-button--md">
-              <span className="ui-button__label">{ABOUT_TEXT.pageCta.primary.label}</span>
-            </Link>
+            <Button variant="glossy" href={ABOUT_TEXT.pageCta.primary.href} external>
+              {ABOUT_TEXT.pageCta.primary.label}
+            </Button>
             <Link to={ABOUT_TEXT.pageCta.secondary.href} className="ui-button ui-button--outline ui-button--md">
               <span className="ui-button__label">{ABOUT_TEXT.pageCta.secondary.label}</span>
             </Link>

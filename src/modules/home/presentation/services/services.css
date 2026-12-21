@@ -1,4 +1,4 @@
-/* Capabilities v2: chapter 03, tab pills and a process window of sticky notes. Tokens only. */
+/* Capabilities v2: chapter 03, tab pills and a process window of uneven mobile-sized sticky notes. Tokens only. */
 .capabilities {
   position: relative;
   padding: 0 var(--space-6) clamp(var(--space-16), 8vw, var(--space-24));
@@ -104,7 +104,7 @@
 
 .capabilities-panel {
   min-height: 300px;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-10) var(--space-5) var(--space-12);
   background-image: radial-gradient(var(--outline-variant) 1px, transparent 1px);
   background-size: 22px 22px;
 }
@@ -114,28 +114,32 @@
   outline-offset: -3px;
 }
 
-/* ── Sticky notes ──────────────────────────────────── */
+/* ── Mobile-sized uneven sticky notes ─────────────── */
 .capabilities-notes {
   margin: 0;
-  padding: 0;
+  padding: var(--space-3) 0 var(--space-4);
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .capabilities-note {
-  flex: 1 1 230px;
-  max-width: 300px;
-  padding: var(--space-4);
+  --split: 50%;
+  flex: 0 1 196px;
+  width: 100%;
+  max-width: 206px;
+  aspect-ratio: 9 / 17;
+  margin-top: var(--note-offset, 0px);
   border: var(--stroke) solid var(--on-pastel);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--note-bg);
   color: var(--on-pastel);
   transform: rotate(var(--note-tilt, 0deg));
   position: relative;
+  display: flex;
   transition: transform var(--dur-base) var(--ease-standard);
   /* Notes pop in one after another whenever their panel is shown (first view and every tab switch). */
   animation: capabilities-note-in var(--dur-slow) var(--ease-out-expo) backwards;
@@ -155,15 +159,154 @@
   transition: opacity var(--dur-base) var(--ease-standard);
 }
 
+/* Front pastel face lifts/fades out on hover to expose the phone screen behind it. */
+.capabilities-note__face {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: calc(var(--radius-lg) - var(--stroke));
+  background: var(--note-bg);
+  display: flex;
+  flex-direction: column;
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
+}
+
+.capabilities-note__badge {
+  align-self: flex-start;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--on-pastel);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* App screen preview sitting behind the sticky-note face. */
+.capabilities-note__preview {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius-lg) - var(--stroke));
+  overflow: hidden;
+  background: var(--surface-inverse);
+  pointer-events: none;
+}
+
+.capabilities-note__screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.capabilities-note__caption {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-2);
+  max-width: calc(100% - var(--space-4));
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--on-pastel);
+  color: var(--on-pastel-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Before/After split comparison inside the App Revamping card. */
+.capabilities-compare__before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+
+.capabilities-compare__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: var(--on-pastel-inverse);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capabilities-compare__handle {
+  width: 22px;
+  height: 28px;
+  border: var(--stroke) solid var(--on-pastel);
+  border-radius: var(--radius-pill);
+  background: var(--on-pastel-inverse);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.capabilities-compare__grip {
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--on-pastel);
+}
+
+.capabilities-compare__badge {
+  position: absolute;
+  top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.capabilities-compare__badge--before {
+  left: var(--space-2);
+  background: var(--on-pastel);
+  color: var(--on-pastel-inverse);
+}
+
+.capabilities-compare__badge--after {
+  right: var(--space-2);
+  background: var(--pastel-lime);
+  color: var(--on-pastel);
+}
+
 /* Hover (mouse only, so it never sticks after a tap): the note straightens, lifts and casts its shadow. */
 @media (hover: hover) {
   .capabilities-note:hover {
     z-index: var(--z-raised);
-    transform: rotate(0deg) translateY(calc(var(--space-2) * -1)) scale(1.03);
+    transform: rotate(0deg) translateY(calc(var(--space-2) * -1)) scale(1.04);
   }
 
   .capabilities-note:hover::after {
     opacity: 1;
+  }
+
+  .capabilities-note--has-preview:hover .capabilities-note__face {
+    opacity: 0;
+    transform: translateY(calc(var(--space-2) * -1)) scale(0.98);
   }
 }
 
@@ -195,7 +338,7 @@
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
   font-weight: var(--font-weight-black);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -209,8 +352,8 @@
 .capabilities-note__link::before {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  border-radius: var(--radius-md);
+  z-index: 2;
+  border-radius: var(--radius-lg);
   content: '';
 }
 
@@ -225,7 +368,8 @@
 
 .capabilities-note__cta {
   display: block;
-  margin-top: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: var(--font-weight-bold);
@@ -235,16 +379,41 @@
 
 .capabilities-note__text {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--on-pastel-muted);
 }
 
 /* ── Breakpoints and motion ────────────────────────── */
-@media (max-width: 599px) {
+@media (min-width: 1024px) {
+  .capabilities-notes {
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+  }
+
   .capabilities-note {
+    flex: 0 1 200px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .capabilities-notes {
+    padding: 0;
+  }
+
+  .capabilities-note {
+    flex: 1 1 100%;
     max-width: none;
+    aspect-ratio: auto;
+    min-height: 180px;
+    margin-top: 0;
     transform: rotate(calc(var(--note-tilt, 0deg) / 2));
+  }
+
+  .capabilities-note__badge,
+  .capabilities-note__preview {
+    display: none;
   }
 }
 
@@ -260,9 +429,17 @@
     animation: none;
   }
 
+  .capabilities-note__face {
+    transition: none;
+  }
+
   .capabilities-note:hover,
   .capabilities-note:active {
     transform: rotate(var(--note-tilt, 0deg));
+  }
+
+  .capabilities-note--has-preview:hover .capabilities-note__face {
+    transform: none;
   }
 
   .capabilities-tab:hover,

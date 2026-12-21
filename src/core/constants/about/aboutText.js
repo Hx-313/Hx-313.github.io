@@ -1,3 +1,5 @@
+import { scheduleLink } from '../links.js';
+
 export const ABOUT_TEXT = Object.freeze({
   chapter: Object.freeze({ index: '01', label: 'About me' }),
 
@@ -22,13 +24,13 @@ export const ABOUT_TEXT = Object.freeze({
   ]),
 
   paragraphs: Object.freeze([
-    "I'm a mobile application developer specializing in Flutter, with Android native (Java) and iOS development via Flutter. I build mobile applications and connect them to the Node.js services, APIs, and operational tools they need to work in production.",
+    "I'm a mobile application developer specializing in Flutter for Android and iOS, alongside native Android (Kotlin & Java) and Node.js backends. I partner with startups and software agencies to ship production apps, APIs, and operational dashboards — or step in to stabilize and scale existing codebases.",
   ]),
 
   featured: Object.freeze({
     product: 'OnlineOrder.pk / WOS',
-    text: 'is a restaurant ordering and POS system I co-developed for Webticians, building its ePOS end to end.',
-    closing: 'The work connected mobile, backend, and operations.',
+    text: 'is a multi-branch restaurant ordering and POS platform I co-developed for Webticians, building the Flutter ePOS and its Node.js and MySQL backend end to end.',
+    closing: 'Mobile, backend, and daily restaurant operations running as one system.',
     href: '/projects/wos/',
   }),
 
@@ -37,15 +39,15 @@ export const ABOUT_TEXT = Object.freeze({
     title: 'Mobile Application Developer · Flutter (Android & iOS) · Node.js Backend',
   }),
 
-  // See the CV online, or download it as a PDF.
+  // See the capability profile online, or download it as a PDF.
   cv: Object.freeze({
-    view: Object.freeze({ label: 'See CV', aria: 'See my CV (opens in a new tab)' }),
-    download: Object.freeze({ label: 'Download CV', aria: 'Download my CV as a PDF' }),
+    view: Object.freeze({ label: 'See Profile', aria: 'See my technical profile (opens in a new tab)' }),
+    download: Object.freeze({ label: 'Download PDF', aria: 'Download my technical profile as a PDF' }),
   }),
 
   aria: Object.freeze({
     stats: 'Key numbers',
-    cv: 'CV',
+    cv: 'Technical profile',
   }),
 
   stats: Object.freeze([
@@ -56,9 +58,9 @@ export const ABOUT_TEXT = Object.freeze({
 
   // /about/ only: the next step after reading who I am.
   pageCta: Object.freeze({
-    heading: 'Planning an app or a system?',
-    text: 'Tell me what it has to do. I usually reply within about two hours, and the first 30-minute scoping call is free.',
-    primary: Object.freeze({ label: 'Start a project', href: '/contact/' }),
+    heading: 'Planning an app or need sprint support?',
+    text: 'Book a free 30-minute scoping call to walk through what needs to be built and how it connects. I usually reply within about two hours.',
+    primary: Object.freeze({ label: 'Book a free 30-min call', href: scheduleLink }),
     secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
   }),
 });
