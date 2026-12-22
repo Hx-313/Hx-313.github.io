@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T10:36:00.456Z",
+  "fetchedAt": "2026-12-16T09:40:36.997Z",
   "source": "https://pub.dev/api/packages",
   "packages": {
     "smart_google_ads": {
@@ -8,7 +8,7 @@
       "grantedPoints": 160,
       "maxPoints": 160,
       "likeCount": 1,
-      "downloadCount30Days": 694,
+      "downloadCount30Days": 956,
       "platforms": [
         "Android",
         "iOS"
@@ -21,7 +21,7 @@
       "grantedPoints": 160,
       "maxPoints": 160,
       "likeCount": 0,
-      "downloadCount30Days": 129,
+      "downloadCount30Days": 147,
       "platforms": [
         "Android",
         "iOS",
@@ -35,7 +35,7 @@
       "grantedPoints": 150,
       "maxPoints": 160,
       "likeCount": 0,
-      "downloadCount30Days": 138,
+      "downloadCount30Days": 168,
       "platforms": [
         "Android",
         "iOS",
