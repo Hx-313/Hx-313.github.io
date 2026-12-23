@@ -44,7 +44,20 @@ export default function HeroContent() {
         {HERO_TEXT.kpis.map((kpi, index) => (
           <div className={`hero-kpi hero-kpi--${index + 1}`} key={kpi.id}>
             <dt>{kpi.label}</dt>
-            <dd>{kpi.value}</dd>
+            <dd>
+              {kpi.value}
+              {/* Stretched over the whole tile, so the link's own box is the 44px target the QA
+                  script measures. Its name comes from aria-label and opens with the visible label. */}
+              {kpi.href ? (
+                <a
+                  className="hero-kpi__link"
+                  href={kpi.href}
+                  target={kpi.external ? '_blank' : undefined}
+                  rel={kpi.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${kpi.label} ${kpi.value} — ${HERO_TEXT.aria.kpiEvidence}`}
+                />
+              ) : null}
+            </dd>
           </div>
         ))}
       </dl>

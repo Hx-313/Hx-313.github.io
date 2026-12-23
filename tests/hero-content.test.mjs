@@ -9,8 +9,10 @@ const read = (p) => readFileSync(resolve(p), 'utf-8');
 test('HeroContent presents the approved punchline and conversion paths, primary CTA first', () => {
   const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
 
-  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps that');
-  assert.equal(HERO_TEXT.title.highlight, 'hold together.');
+  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps and commerce software that hold up under');
+  assert.equal(HERO_TEXT.title.highlight, 'real use.');
+  assert.equal(HERO_TEXT.title.combined, `${HERO_TEXT.title.prefix} ${HERO_TEXT.title.highlight}`);
+  assert.equal(HERO_TEXT.title.highlight.split(' ').length, 2, 'two words, so each gets its own colour');
   assert.equal(HERO_TEXT.actions.seeWork, 'See My Work');
   assert.equal(HERO_TEXT.actions.letPlan, "Let's Work Together");
 
@@ -101,7 +103,11 @@ test('the hero says who is speaking and backs the claim with key numbers', async
   const css = read('src/modules/home/presentation/hero/hero.css');
 
   assert.equal(HERO_TEXT.intro.name, ABOUT_TEXT.credit.name, 'one source for the name');
-  assert.deepEqual(HERO_TEXT.kpis.slice(0, 3), [...ABOUT_TEXT.stats], 'hero numbers are the About stats, so they cannot disagree');
+  assert.deepEqual(
+    HERO_TEXT.kpis.slice(0, 3).map((kpi) => [kpi.id, kpi.label, kpi.value]),
+    ABOUT_TEXT.stats.map((stat) => [stat.id, stat.label, stat.value]),
+    'hero numbers are the About stats, so they cannot disagree',
+  );
   const packageCount = (read('src/data/packages.js').match(/^\s+kind: 'package',/gm) || []).length;
   assert.equal(Number(HERO_TEXT.kpis.find((kpi) => kpi.id === 'packages').value), packageCount, 'package count matches packages.js');
 
@@ -112,6 +118,31 @@ test('the hero says who is speaking and backs the claim with key numbers', async
   assert.match(content, /HERO_TEXT\.kpis\.map/);
   assert.match(css, /\.hero-kpis \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, '2×2 on phones');
   assert.match(css, /@media \(min-width: 600px\) \{\s*\.hero-kpis \{\s*grid-template-columns: repeat\(4/, 'one row from 600px');
+});
+
+test('every hero number links to the work that proves it (owner, 2026-12-23)', async () => {
+  const { siteLinks } = await import('../src/core/constants/links.js');
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+
+  for (const kpi of HERO_TEXT.kpis) {
+    assert.ok(kpi.href, `${kpi.id} carries a receipt link`);
+    assert.ok(kpi.href.startsWith('/') || kpi.external, `${kpi.id} marks an off-site receipt as external`);
+  }
+  assert.equal(HERO_TEXT.kpis.find((kpi) => kpi.id === 'systems').href, '/projects/wos/');
+  assert.equal(HERO_TEXT.kpis.find((kpi) => kpi.id === 'packages').href, siteLinks.github);
+
+  assert.match(content, /className="hero-kpi__link"\s+href=\{kpi\.href\}/);
+  assert.match(content, /target=\{kpi\.external \? '_blank' : undefined\}/);
+  assert.match(content, /rel=\{kpi\.external \? 'noopener noreferrer' : undefined\}/);
+  assert.match(content, /HERO_TEXT\.aria\.kpiEvidence/, 'the link says where it goes, from constants');
+
+  assert.match(css, /\.hero-kpi \{\s*position: relative;/, 'the tile anchors the link');
+  // The link's own box must be the tile, not an ::after overlay: the QA script measures the
+  // element, so an overlay leaves it a 75×16 target and fails the 44px rule (2026-12-10).
+  assert.match(css, /\.hero-kpi__link \{\s*position: absolute;\s*inset: 0;/, 'the link is the whole tile');
+  assert.ok(!/\.hero-kpi__link::after/.test(css), 'no pseudo-element overlay');
+  assert.match(css, /\.hero-kpi:has\(\.hero-kpi__link:focus-visible\) \{[\s\S]*?var\(--focus-ring\)/, 'visible focus');
 });
 
 test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibly', async () => {

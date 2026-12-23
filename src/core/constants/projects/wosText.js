@@ -191,7 +191,7 @@ export const WOS_TEXT = Object.freeze({
   }),
   cta: Object.freeze({
     heading: 'Want something like this built?',
-    body: 'I design and build operational systems — multi-surface products with backends that handle real load and interfaces that teams actually use.',
+    body: 'I design and build the software a business runs on: customer apps, staff terminals, and the backend that keeps them in step through a dinner rush.',
     primary: Object.freeze({ label: 'Start a project brief', href: '/contact/' }),
     secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
   }),

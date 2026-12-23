@@ -1,6 +1,8 @@
 export const SEO_TEXT = Object.freeze({
-  homeTitle: 'Hafiz Ali Abdullah — Flutter App Developer for Hire',
-  homeDescription: 'Hafiz Ali Abdullah — Flutter and mobile app developer. Production apps for Android and iOS, with Node.js backends when needed. 15+ apps shipped, 100K+ downloads.',
+  // 60 characters is the cap (tests/seo-reach.test.mjs); "(Solithx)" binds the brand on the home
+  // title, where the entity confusion with solithix.com actually happens.
+  homeTitle: 'Hafiz Ali Abdullah — Flutter App Developer (Solithx)',
+  homeDescription: 'Hafiz Ali Abdullah (Solithx) — Flutter and mobile app developer. 15+ apps shipped, 100K+ downloads, plus restaurant ordering and ePOS live in 30+ restaurants.',
   defaultTitle: 'Hafiz Ali Abdullah | Flutter & Mobile App Developer',
   defaultDescription:
     'Hafiz Ali Abdullah builds Flutter mobile applications for Android and iOS, plus the Node.js backends, APIs and dashboards they need.',
@@ -32,11 +34,13 @@ export const SEO_TEXT = Object.freeze({
     'Android & iOS App Developer',
     'Flutter Packages',
     'Node.js Backend',
+    'Restaurant Ordering System',
+    'Multi-Branch POS Software',
     'Pakistan Software Engineer',
   ]),
   openGraph: Object.freeze({
     type: 'website',
-    title: 'Hafiz Ali Abdullah | Flutter & Mobile App Developer',
+    title: 'Hafiz Ali Abdullah | Flutter & Mobile App Developer (Solithx)',
     description:
       'Flutter mobile apps for Android and iOS, with the Node.js backends, APIs and dashboards behind them, built by Hafiz Ali Abdullah.',
     twitterCard: 'summary_large_image',
