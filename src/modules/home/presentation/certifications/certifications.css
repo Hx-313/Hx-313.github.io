@@ -259,7 +259,6 @@
 
   .record-card__kind {
     white-space: nowrap;
-    font-size: 0.6875rem;
   }
 
   .record-card__title {
@@ -277,7 +276,7 @@
 }
 
 @media (max-width: 767px) {
-  .record-list[data-expanded='false'] > li:nth-child(n + 5) {
+  .record-list[data-expanded='false'] > li:nth-child(n + 3) {
     display: none;
   }
 

@@ -36,6 +36,11 @@
   padding-top: var(--space-20);
 }
 
+/* Phones: the page's own padding is enough; the title belongs near the top of a small screen. */
+@media (max-width: 767px) {
+  .ui-page { padding-top: 0; }
+}
+
 /* ── Call to action box (closing "next step" on a page) ── */
 .ui-cta {
   display: flex;

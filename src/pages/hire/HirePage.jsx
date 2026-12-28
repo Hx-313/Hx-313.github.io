@@ -48,7 +48,7 @@ export default function HirePage() {
           <h2 className="hire-heading">{builds.heading}</h2>
           <ul className="hire-builds">
             {builds.items.map((item) => (
-              <Card as="li" key={item.id} variant="filled" tone={item.tone} className="hire-build">
+              <Card as="li" key={item.id} id={`build-${item.id}`} variant="filled" tone={item.tone} className="hire-build">
                 <h3 className="hire-build__name">{item.name}</h3>
                 <p className="hire-build__text">{item.text}</p>
                 <Link className="hire-build__proof" to={item.proof.href}>{item.proof.label}</Link>

@@ -1,19 +1,86 @@
-/* Analytics consent: the notice and the privacy page's switch. Tokens only. */
+/* Analytics consent: the notice and the privacy page's switch, drawn as isometric blocks. Tokens only.
+   A block is a flat face (so its text stays readable) plus a right and a bottom side that recede at 30°. */
+.consent-block,
+.consent-block .ui-button {
+  --iso-x: 14px;
+  --iso-y: calc(var(--iso-x) * 0.577);
+  position: relative;
+  border: var(--stroke) solid var(--outline);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.consent-block .ui-button {
+  --iso-x: 7px;
+}
+
+.consent-block::before,
+.consent-block::after,
+.consent-block .ui-button::before,
+.consent-block .ui-button::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.consent-block::before,
+.consent-block .ui-button::before {
+  top: calc(-1 * var(--stroke));
+  bottom: calc(-1 * var(--stroke));
+  left: calc(100% + var(--stroke));
+  width: var(--iso-x);
+  background: var(--primary);
+  transform: skewY(30deg);
+  transform-origin: left top;
+}
+
+.consent-block::after,
+.consent-block .ui-button::after {
+  top: calc(100% + var(--stroke));
+  left: calc(-1 * var(--stroke));
+  right: calc(-1 * var(--stroke));
+  height: var(--iso-y);
+  background: color-mix(in srgb, var(--primary) 55%, var(--surface));
+  transform: skewX(60deg);
+  transform-origin: left top;
+}
+
+/* Hover lifts the block a little; pressing pushes it flat into the page. */
+@media (hover: hover) {
+  .consent-block .ui-button:not(:disabled):hover {
+    box-shadow: none;
+    transform: translate(-2px, -1px);
+  }
+}
+
+.consent-block .ui-button:not(:disabled):active {
+  box-shadow: none;
+  transform: translate(var(--iso-x), var(--iso-y));
+}
+
+.consent-block .ui-button:not(:disabled):active::before,
+.consent-block .ui-button:not(:disabled):active::after {
+  opacity: 0;
+}
+
 .consent-notice {
   position: fixed;
-  right: max(var(--space-4), env(safe-area-inset-right));
-  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  right: calc(max(var(--space-4), env(safe-area-inset-right)) + var(--iso-x));
+  bottom: calc(max(var(--space-4), env(safe-area-inset-bottom)) + var(--iso-y));
   z-index: var(--z-sticky);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   width: 400px;
   padding: var(--space-5);
-  border: var(--stroke) solid var(--outline);
-  border-radius: var(--radius-lg);
   background: var(--surface-raised);
   color: var(--on-surface);
-  box-shadow: var(--lift-card);
+}
+
+.consent-notice__body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .consent-notice__text {
@@ -34,19 +101,41 @@
 .consent-notice__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
+  gap: var(--space-5);
+  padding-right: var(--space-2);
 }
+
+/* ── The small isometric chart ── */
+.iso-chart {
+  flex: none;
+  width: 64px;
+  height: auto;
+}
+
+.iso-box--lime { --iso-tone: var(--pastel-lime); }
+.iso-box--pink { --iso-tone: var(--pastel-pink); }
+.iso-box--sky { --iso-tone: var(--pastel-sky); }
+.iso-box__top { fill: var(--iso-tone); }
+.iso-box__left { fill: color-mix(in srgb, var(--iso-tone) 72%, var(--surface)); }
+.iso-box__right { fill: color-mix(in srgb, var(--iso-tone) 45%, var(--surface)); }
 
 /* Phones: across the screen, above the Welcome Center launcher and the quick-contact buttons. */
 @media (max-width: 767px) {
   .consent-notice {
+    --iso-x: 10px;
     left: var(--space-4);
-    right: var(--space-4);
-    bottom: calc(max(var(--space-4), env(safe-area-inset-bottom)) + var(--space-16));
+    bottom: calc(max(var(--space-4), env(safe-area-inset-bottom)) + var(--space-16) + var(--iso-y));
     width: auto;
     gap: var(--space-3);
     padding: var(--space-4);
   }
+
+  .iso-chart { width: 52px; }
+}
+
+/* Too narrow for the drawing: the words need the room. */
+@media (max-width: 359px) {
+  .iso-chart { display: none; }
 }
 
 .consent-controls {
@@ -54,9 +143,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-4);
+  margin-right: var(--iso-x);
   padding: var(--space-5);
-  border: var(--stroke) solid var(--outline);
-  border-radius: var(--radius-lg);
   background: var(--surface-raised);
 }
 
@@ -68,5 +156,5 @@
 .consent-controls__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-4) var(--space-5);
 }

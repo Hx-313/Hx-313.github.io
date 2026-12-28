@@ -29,9 +29,11 @@ test('pages that lack a next step get one: About and WOS point to booking/contac
   assert.equal(ABOUT_TEXT.pageCta.primary.href, scheduleLink);
   assert.equal(ABOUT_TEXT.pageCta.secondary.href, '/hire/');
   assert.ok(read('src/pages/about/AboutPage.jsx').includes('className="about-page-cta ui-cta"'));
-  const { WOS_TEXT } = await import('../src/core/constants/projects/wosText.js');
-  assert.equal(WOS_TEXT.cta.primary.href, '/contact/');
-  assert.equal(WOS_TEXT.cta.secondary.href, '/hire/');
+  const { PROJECT_CTA_TEXT } = await import('../src/core/constants/projects/projectCtaText.js');
+  assert.equal(PROJECT_CTA_TEXT.start.href, '/contact/');
+  assert.equal(PROJECT_CTA_TEXT.hire.href, '/hire/');
+  assert.equal(PROJECT_CTA_TEXT.call.href, scheduleLink);
+  assert.match(read('src/pages/projects/wos.jsx'), /<ProjectCtaPanel /);
 });
 
 test('Cloudflare Workers serves a real 404 for unknown URLs, never the home page', () => {

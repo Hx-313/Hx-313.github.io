@@ -5,6 +5,7 @@ import pubStats from './pubStats.json' with { type: 'json' };
 // Open-source Flutter packages published on pub.dev. Each record is a `kind: 'package'` project
 // at /projects/<pub-name>. Live numbers (version, points, likes, downloads) come from
 // src/data/pubStats.json, refreshed by scripts/fetch-pub-stats.mjs before every build.
+// `leadGuide` (optional) puts one how-to right under the hero, for a package whose readers mostly want the steps.
 // Copy here is original: it describes the package, it does not reproduce the README.
 
 const stats = (pubName) => pubStats.packages[pubName];
@@ -153,6 +154,10 @@ export const packages = [
     platforms: ['Android', 'iOS'],
     license: 'MIT',
     requires: 'Flutter 3.50+ · Android compileSdk 37 with Java 17 desugaring',
+    leadGuide: {
+      slug: 'schedule-local-notifications-flutter',
+      text: 'Android set-up, permission, one-time and daily schedules, and what to check when a notification does not show. Includes the plain flutter_local_notifications version.',
+    },
     links: packageLinks.flutter_local_smart_notifications,
     detailHref: '/projects/flutter_local_smart_notifications/',
     stats: stats('flutter_local_smart_notifications'),

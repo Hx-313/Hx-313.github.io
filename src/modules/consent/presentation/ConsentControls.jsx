@@ -11,7 +11,7 @@ export default function ConsentControls() {
   const state = answer ?? (optedOut ? 'optedOut' : 'unanswered');
 
   return (
-    <div className="consent-controls">
+    <div className="consent-block consent-controls">
       <p className="consent-controls__status" role="status">{ready ? status[state] : status.unanswered}</p>
       <div className="consent-controls__actions">
         <Button variant={answer === DENIED ? 'ink' : 'outline'} aria-pressed={answer === DENIED} onClick={() => saveConsent(DENIED)}>

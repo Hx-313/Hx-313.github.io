@@ -20,6 +20,7 @@ export default function BrandLogo({ size = 'sm', decorative = false, className =
         width="360"
         height="120"
         alt={decorative ? '' : UI_TEXT.brandLogo.alt}
+        loading={size === 'lg' ? 'lazy' : undefined}
         decoding="async"
         draggable="false"
       />

@@ -38,13 +38,6 @@ export const APP_PAGE_TEXT = Object.freeze({
     cta: 'View project',
   }),
 
-  cta: Object.freeze({
-    heading: 'Building something like this?',
-    text: 'I design and ship mobile products end to end, from the first screen to the store listing. Tell me what you have in mind.',
-    label: 'Start a project',
-    href: '/contact/',
-  }),
-
   store: Object.freeze({
     label: 'Get the app',
     aria: 'opens in a new tab',

@@ -48,3 +48,8 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+/* Phones: less air above the mascot. */
+@media (max-width: 767px) {
+  .not-found { padding-top: var(--space-8); }
+}

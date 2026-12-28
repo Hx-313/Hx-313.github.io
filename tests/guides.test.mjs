@@ -48,7 +48,7 @@ test('every guide is complete, dated, versioned and sourced', () => {
     for (const section of guide.sections) {
       assert.match(section.id, /^[a-z0-9-]+$/);
       for (const block of section.code ?? []) {
-        assert.ok(block.label && block.code && /^(dart|bash|xml)$/.test(block.language), `${name} code block is labelled`);
+        assert.ok(block.label && block.code && /^(dart|bash|xml|kotlin)$/.test(block.language), `${name} code block is labelled`);
         assert.match(block.source.href, /^https:\/\/(pub\.dev|github\.com)\//, `${name} snippet links the README or example it came from`);
       }
     }
@@ -58,6 +58,20 @@ test('every guide is complete, dated, versioned and sourced', () => {
     assert.ok(code.some((b) => b.code === `flutter pub add ${guide.pubName}`), `${guide.slug} installs its package`);
     assert.ok(!guide.official && !guide.table, 'how-tos carry no comparison table');
   }
+});
+
+test('the notifications how-to answers the plain search: both packages, native set-up and fixes', () => {
+  const guide = findGuide('schedule-local-notifications-flutter');
+  assert.match(guide.seoTitle, /^Flutter local notifications/, 'the search title leads with the words people type');
+  assert.ok(guide.seoTitle.length <= 60);
+  const ids = guide.sections.map(({ id }) => id);
+  for (const id of ['android-setup', 'one-time', 'daily', 'plugin-only', 'not-showing']) assert.ok(ids.includes(id), `has ${id}`);
+  const code = guide.sections.flatMap((s) => s.code ?? []).map((b) => b.code).join('\n');
+  assert.match(code, /ScheduledNotificationBootReceiver/);
+  assert.match(code, /notifications\.zonedSchedule\(/, 'shows the official plugin on its own');
+  assert.match(guide.answer, /I maintain the second one/, 'says who wrote the package');
+  const steps = guide.sections.map(({ heading }) => heading.match(/^Step (\d+):/)?.[1]).filter(Boolean).map(Number);
+  assert.deepEqual(steps, steps.map((_, i) => i + 1), 'steps are numbered in order');
 });
 
 test('comparisons are honest: disclosure, official plugin, table and both verdicts', () => {

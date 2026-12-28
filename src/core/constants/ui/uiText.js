@@ -9,6 +9,16 @@ export const UI_TEXT = Object.freeze({
     start: 'Start a project',
     whatsappAria: 'Chat on WhatsApp (opens in a new tab)',
   }),
+  // Phones: long sections open short, and these buttons show the rest.
+  phoneFold: Object.freeze({
+    less: 'Show less',
+    about: 'Read more about me',
+    projects: (count) => `Show ${count} more projects`,
+    packages: (count) => `Show ${count} more packages`,
+    services: (count) => `Show ${count} more services`,
+    tools: (count) => `Show all ${count} tools`,
+    routes: (count) => `Show ${count} more ways to reach me`,
+  }),
   copyEmail: Object.freeze({
     copy: 'Copy',
     copied: 'Copied ✓',

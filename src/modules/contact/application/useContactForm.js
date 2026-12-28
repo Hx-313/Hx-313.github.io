@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { CONTACT_CHANNELS, CONTACT_PREFILL_EVENT, CONTACT_TEXT, PROJECT_CATEGORIES } from '../domain/contactData.js';
 import { WELCOME_CATEGORY_EVENT } from '../../welcome/domain/welcomeFlow.js';
 import { contactFormService } from '../../../core/constants/links.js';
@@ -91,6 +92,8 @@ export function buildMailtoUrl(formData) {
 }
 
 export function useContactForm() {
+  // Project pages link here with { contactPrefill: { category, service } } as the link's state.
+  const contactPrefill = useLocation().state?.contactPrefill;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -116,8 +119,7 @@ export function useContactForm() {
 
   // A capability note (or any other section) can name the service the visitor is asking about.
   useEffect(() => {
-    const prefill = (event) => {
-      const { category, service } = event.detail ?? {};
+    const apply = ({ category, service }) => {
       setFormData((previous) => ({
         ...previous,
         category: PROJECT_CATEGORIES.includes(category) ? category : previous.category,
@@ -125,9 +127,11 @@ export function useContactForm() {
       }));
       setStatus((current) => (current === 'sending' ? current : 'idle'));
     };
+    if (contactPrefill) apply(contactPrefill);
+    const prefill = (event) => apply(event.detail ?? {});
     window.addEventListener(CONTACT_PREFILL_EVENT, prefill);
     return () => window.removeEventListener(CONTACT_PREFILL_EVENT, prefill);
-  }, []);
+  }, [contactPrefill]);
 
   const handleChange = useCallback((field, value) => {
     setFormData((previous) => ({ ...previous, [field]: value }));
