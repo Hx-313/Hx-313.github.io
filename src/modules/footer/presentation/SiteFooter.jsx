@@ -77,6 +77,7 @@ export default function SiteFooter() {
 
         <div className="site-footer__bar">
           <p className="site-footer__legal">{FOOTER_TEXT.colophon.copyright}</p>
+          <Link to={FOOTER_TEXT.colophon.privacy.href} className="site-footer__link site-footer__link--privacy">{FOOTER_TEXT.colophon.privacy.label}</Link>
           <p className="site-footer__meta">
             <span>{FOOTER_TEXT.colophon.studio}</span>
             <span>{FOOTER_TEXT.colophon.timezone}</span>

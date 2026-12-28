@@ -60,6 +60,7 @@ export const FOOTER_TEXT = Object.freeze({
   backToTop: 'Back to top',
   colophon: Object.freeze({
     copyright: '© 2026 Hafiz Ali Abdullah. All rights reserved.',
+    privacy: Object.freeze({ label: 'Privacy', href: '/privacy/' }),
     studio: 'Solithx by ITHX, with ethics.',
     timezone: 'PKT / UTC+5 (Rawalpindi)',
   }),

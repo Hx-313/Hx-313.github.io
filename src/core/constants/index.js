@@ -22,3 +22,5 @@ export * from './projects/wosText.js';
 export * from './not-found/notFoundText.js';
 export * from './hire/hireText.js';
 export * from './guides/guidesText.js';
+export * from './privacy/consentText.js';
+export * from './privacy/privacyText.js';

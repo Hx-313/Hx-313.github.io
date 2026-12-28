@@ -19,6 +19,9 @@ export const SEO_TEXT = Object.freeze({
   hireDescription:
     'Planning an app? Hafiz Ali Abdullah builds Android and iOS apps in Flutter with the Node.js backend, admin dashboard and store release. Free 30-minute scoping call.',
   hireCrumb: 'Hire me',
+  privacyTitle: 'Privacy — Hafiz Ali Abdullah (Solithx)',
+  privacyDescription:
+    'What solithx.com collects and what it does not: no accounts, no ads, and analytics that only run if you accept. Change your choice here at any time.',
   projectSuffix: 'Project by Hafiz Ali Abdullah',
   packageSuffix: 'Flutter package by Hafiz Ali Abdullah',
   // Used instead when the full title would pass 60 characters and be cut off in results.
