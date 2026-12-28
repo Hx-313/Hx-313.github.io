@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HEADER_TEXT } from '../../../../core/constants/navigation/headerText.js';
-import ThemeToggle from '../../../../shared/theme/ThemeToggle.jsx';
 import Pill from '../../../../shared/ui/Pill.jsx';
 import CopyEmail from '../../../../shared/ui/CopyEmail.jsx';
 import BrandLogo from '../../../../shared/ui/BrandLogo.jsx';
@@ -17,7 +16,7 @@ function routeItemId(pathname) {
   return match ? match.id : 'none';
 }
 
-export default function SiteHeader({ theme, setTheme }) {
+export default function SiteHeader() {
   const location = useLocation();
   const [activeSection, setActiveSection] = useState('top');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -126,7 +125,6 @@ export default function SiteHeader({ theme, setTheme }) {
         </Pill>
 
         <div className="site-header__tools">
-          <ThemeToggle theme={theme} onChange={setTheme} />
           <Pill className="site-email" aria-label={HEADER_TEXT.aria.email}>
             <span className="site-email__address">{HEADER_TEXT.email.address}</span>
             <CopyEmail address={HEADER_TEXT.email.address} mailto={HEADER_TEXT.email.mailto} variant="ink" className="site-email__copy" />
@@ -152,9 +150,6 @@ export default function SiteHeader({ theme, setTheme }) {
             ))}
           </ul>
         </nav>
-        <div className="site-menu__row">
-          <ThemeToggle theme={theme} onChange={setTheme} />
-        </div>
         <div className="site-menu__row site-menu__email">
           <a className="site-menu__address" href={HEADER_TEXT.email.mailto}>{HEADER_TEXT.email.address}</a>
           <CopyEmail address={HEADER_TEXT.email.address} mailto={HEADER_TEXT.email.mailto} />

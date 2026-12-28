@@ -5,6 +5,7 @@ import { packages } from '../../../../data/packages.js';
 import Card from '../../../../shared/ui/Card.jsx';
 import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import Tag from '../../../../shared/ui/Tag.jsx';
+import { CrewPerch } from '../../../../shared/mascots/index.js';
 import './work.css';
 
 // Chapter 02: the featured WOS card, then the color-coded grid. All records come from src/data/projects.js.
@@ -16,7 +17,7 @@ export default function WorkSection() {
     <section id="work" className="work" aria-labelledby="work-heading">
       <div className="work-inner">
         <div className="work-chapter">
-          <ChapterHeader index={WORK_TEXT.chapter.index} label={WORK_TEXT.chapter.label} />
+          <ChapterHeader index={WORK_TEXT.chapter.index} label={WORK_TEXT.chapter.label} perch={<CrewPerch who="aero" expression="analyzing" className="work-crew" />} />
           <Link className="work-all" to={WORK_TEXT.all.href}>
             {WORK_TEXT.all.label} <span aria-hidden="true">→</span>
           </Link>

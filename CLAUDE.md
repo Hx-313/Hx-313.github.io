@@ -34,8 +34,8 @@ There is no linter or formatter configured. CI (`.github/workflows/ci.yml`) runs
 
 ## How the app is built (big picture)
 - **Static site generation, not a SPA entry.** `src/main.jsx` calls `ViteReactSSG({ routes })`. `src/app/App.jsx` exports the `routes` array; its default `App` component returns `null` and is unused. Every route is pre-rendered at build. Dynamic routes, such as `projects/:slug`, are only pre-rendered if listed in that route's `getStaticPaths`. A new project page needs its slug added there, or it won't exist in `dist/`.
-- **SSR-safe code required.** Pages render in Node during build (`ssgOptions.mock: true`). Guard `window`, `document`, `localStorage`, and `matchMedia` behind effects (see `SectionReveal`, `ScrollToTop`, `useTheme`).
-- **Layout shell:** `src/app/Layout.jsx` wraps every route with the background, `ScrollToTop`, `SiteHeader`, `<main>`, and `SiteFooter`. Theme state comes from `src/shared/theme/useTheme.js` (System/Light/Dark, stored in `localStorage` key `portfolio-theme`). Colors are CSS variables in `src/shared/theme/tokens.css`.
+- **SSR-safe code required.** Pages render in Node during build (`ssgOptions.mock: true`). Guard `window`, `document`, `localStorage`, and `matchMedia` behind effects (see `SectionReveal`, `ScrollToTop`).
+- **Layout shell:** `src/app/Layout.jsx` wraps every route with the background, `ScrollToTop`, `SiteHeader`, `<main>`, and `SiteFooter`. The site is dark only (owner, 2026-12-28; no theme switch). Colors are CSS variables in `src/shared/theme/tokens.css`.
 - **Home page** (`src/modules/home/presentation/HomePage.jsx`) mounts `Hero`, the sections inside `SectionReveal`, and `WelcomeCenter`, in a fixed order. That order is locked and asserted by `tests/portfolio-flow.test.mjs`.
 - **Feature modules** (`src/modules/<feature>/`) use `domain/` (data), `application/` (hooks), and `presentation/` (JSX plus co-located CSS). Standalone routes live in `src/pages/`. The WOS case study is `src/pages/projects/wos.jsx`, selected inside `ProjectDetailPage` when `slug === 'wos'`.
 - **Content pipeline:**
@@ -57,7 +57,7 @@ The current dark-green HUD, globe, and command-center look is being replaced. Th
 - `memory/decisions.md`, the owner's decision log.
 - Mockup: https://claude.ai/artifact/LobU9yFpxtyQMK7RtEwHiE
 
-Fixed inputs: content and section order stay. Visuals, both themes, section treatment, and motion are being replaced. There is no intro sequence (removed in Phase 7, together with `animejs`). Dash and Aero mascots stay as the v1 art on v2 tokens. Package detail pages are added (Phase 6b). Niche SEO comes in Stage 2.
+Fixed inputs: content and section order stay. Visuals, section treatment, and motion are being replaced. There is no intro sequence (removed in Phase 7, together with `animejs`). Dash and Aero mascots stay as the v1 art on v2 tokens. Package detail pages are added (Phase 6b). Niche SEO comes in Stage 2.
 
 Status (2026-12-09): Phases 0–8, 6b and the Stage 2 build-out (full app pages, guides, data-driven pre-rendering, generated sitemap, per-page share cards) are done on `redesign/v2-*` branches; what remains is release (merge, deploy, `npm run indexnow`) and measuring Search Console data. `npm run qa` is the Phase 8 check, `npm run seo:audit` (after a build) the SEO check; `npm run og:images` regenerates share cards after adding pages. Dependencies are down to react, react-dom, react-router-dom and react-icons. Check `docs/component-registry.md` before editing a file you think is live.
 

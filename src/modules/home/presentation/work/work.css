@@ -27,6 +27,23 @@
   margin: 0;
 }
 
+/* Aero hovers over the chapter line, in the padding above it, so he can never cover the headline. */
+@media (min-width: 1024px) {
+  /* The "All projects" link beside it squeezed the line to nothing; he needs its full length. */
+  .work-chapter .ui-chapter__rule { position: relative; flex: 0 0 6rem; }
+}
+
+.work-crew {
+  --perch-size: 84px;
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(var(--perch-size) / -2);
+}
+
+@media (min-width: 1280px) {
+  .work-crew { --perch-size: 96px; }
+}
+
 .work-all {
   display: inline-flex;
   align-items: center;
