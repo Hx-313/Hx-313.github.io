@@ -182,6 +182,18 @@
   color: var(--on-surface);
 }
 
+/* Reading-pace reveal: each word fades up when a reader would reach it. The delay per word comes
+   from headlinePace.js. The keyframe has no end state, so a highlight settles into its own tilt. */
+.hero-title__word {
+  display: inline-block;
+  animation: hero-word var(--dur-slow) var(--ease-out-expo) backwards;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+@keyframes hero-word {
+  from { opacity: 0; transform: translateY(0.22em); }
+}
+
 /* One highlight per word. inline-block gives each its own box, and the block margin opens a gap
    between two highlights on consecutive lines (the headline's leading is below 1). */
 .hero-title__mark {
@@ -234,6 +246,7 @@
 
 /* Number first, label under it; the dl keeps label-then-value order for assistive tech. */
 .hero-kpi {
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
@@ -241,6 +254,27 @@
   gap: var(--space-2);
   padding: var(--space-4) var(--space-3);
   background: var(--surface-raised);
+}
+
+/* Each number links to the work that proves it. The link covers the whole tile, so its own box is
+   the tap target (an ::after overlay would leave the measured box at label size). */
+.hero-kpi__link {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-kpi__link:focus-visible {
+  outline: none;
+}
+
+.hero-kpi:has(.hero-kpi__link:hover),
+.hero-kpi:has(.hero-kpi__link:focus-visible) {
+  background: var(--surface-container);
+}
+
+.hero-kpi:has(.hero-kpi__link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
 }
 
 .hero-kpi dt {
@@ -377,6 +411,9 @@
   .hero { padding-top: var(--space-6); }
   .hero-stage { gap: var(--space-10) var(--space-6); }
   .hero-content { gap: var(--space-5); }
+  /* A long headline at the display size wraps to six lines on a phone. Scaling with the screen
+     keeps it on four from 320px up; min() hands back to the display token at about 576px. */
+  .hero-title { font-size: min(9.6vw, var(--text-display)); }
   /* Profile facts two by two instead of four stacked rows. */
   .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-fact { padding: var(--space-4) var(--space-3); }
@@ -388,22 +425,46 @@
   .hero-crew__mascot { width: 180px; }
 }
 
+/* Desktop: the headline takes the full stage width, so a long claim stays on about three lines
+   and the buttons stay on the opening screen. The crew sit below it and flank the description,
+   buttons and numbers. .hero-content steps out of the box tree so its children land straight on
+   the stage grid; the DOM, reading order and focus order are unchanged. */
 @media (min-width: 1024px) {
   .hero-stage {
-    grid-template-columns: 240px minmax(0, 1fr) 240px;
-    grid-template-areas: 'dash content aero';
-    gap: var(--space-8);
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    grid-template-areas:
+      'intro intro intro'
+      'kicker kicker kicker'
+      'title title title'
+      'dash description aero'
+      'dash actions aero'
+      'dash kpis aero';
+    gap: var(--space-6) var(--space-8);
+    justify-items: center;
   }
-  .hero-crew--aero { justify-self: center; }
-  .hero-crew--dash { justify-self: center; }
-  .hero-crew__mascot { width: 220px; }
+  .hero-content { display: contents; }
+  .hero-intro { grid-area: intro; }
+  .hero-kicker { grid-area: kicker; }
+  .hero-title { grid-area: title; max-width: none; }
+  .hero-description { grid-area: description; }
+  .hero-actions { grid-area: actions; }
+  .hero-kpis { grid-area: kpis; }
+  /* Bottom-aligned, so the speech bubbles rise into the gap under the headline, never over it. */
+  .hero-crew--dash,
+  .hero-crew--aero { justify-self: center; align-self: end; }
   .hero-note { bottom: calc(-1 * var(--space-8)); }
+}
+
+@media (min-width: 1280px) {
+  .hero-stage { grid-template-columns: 240px minmax(0, 1fr) 240px; }
+  .hero-crew__mascot { width: 220px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero [data-hero-enter] {
     animation: none;
   }
+  .hero-title__word { animation: none; }
   .hero-crew__button,
   .hero-crew__button:hover { transition: none; transform: none; }
   .hero-bubble { transition: none; }

@@ -37,6 +37,7 @@ export const routes = [
       { path: 'projects/:slug', lazy: projectPage },
       { path: 'guides', lazy: page(() => import('../pages/guides/GuidesPage.jsx')) },
       { path: 'guides/:slug', lazy: guidePage },
+      { path: 'privacy', lazy: page(() => import('../pages/privacy/PrivacyPage.jsx')) },
       { path: '404', lazy: page(() => import('../pages/not-found/NotFound.jsx')) },
       { path: '*', lazy: page(() => import('../pages/not-found/NotFound.jsx')) },
     ],

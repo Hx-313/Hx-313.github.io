@@ -60,6 +60,22 @@
   gap: var(--space-6);
 }
 
+/* Dash stands on the form card's top edge, in the empty column left of the centred headline.
+   Reviews would fill that space, so he leaves once there are any. */
+.contact-grid { position: relative; }
+
+.contact-crew {
+  --perch-size: 112px;
+  bottom: 100%;
+  left: var(--space-4);
+}
+
+.contact-reviews + .contact-grid .contact-crew { display: none; }
+
+@media (min-width: 1280px) {
+  .contact-crew { --perch-size: 152px; left: var(--space-8); }
+}
+
 /* ── Form card ─────────────────────────────────────── */
 .contact-form {
   /* Capability notes link straight to the form, below the sticky header. */

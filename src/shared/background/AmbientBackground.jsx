@@ -27,7 +27,7 @@ function toRgb(value) {
   return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 }
 
-// Particle palette and strength come from the --ambient-particle-* tokens of the active theme.
+// Particle palette and strength come from the --ambient-particle-* tokens.
 function readColors() {
   const style = getComputedStyle(document.documentElement);
   const color = (name) => toRgb(style.getPropertyValue(`--ambient-particle-${name}`));
@@ -57,9 +57,6 @@ export default function AmbientBackground() {
     let cancelled = false;
     const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
     const cancelIdle = window.cancelIdleCallback || clearTimeout;
-    const refreshColors = () => engineRef.current?.setColors(readColors());
-    const themeObserver = new MutationObserver(refreshColors);
-    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotionChange = () => {
       if (!motionQuery.matches) return;
@@ -76,8 +73,6 @@ export default function AmbientBackground() {
       if (!engine) return;
       engineRef.current = engine;
       canvas.dataset.state = 'live';
-      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      darkQuery.addEventListener('change', refreshColors);
       motionQuery.addEventListener('change', onMotionChange);
       window.dispatchEvent(new Event('ambient:ready'));
     }, { timeout: 2500 });
@@ -86,8 +81,6 @@ export default function AmbientBackground() {
       cancelled = true;
       if (root) delete root.dataset.motion;
       cancelIdle(handle);
-      themeObserver.disconnect();
-      darkQuery.removeEventListener('change', refreshColors);
       motionQuery.removeEventListener('change', onMotionChange);
       engineRef.current?.destroy();
       engineRef.current = null;

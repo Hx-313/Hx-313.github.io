@@ -31,6 +31,7 @@ test('SiteFooter: logo, columns, Connect and the lower bar, all from constants',
   assert.match(jsx, /FOOTER_TEXT\.columns\.map/);
   assert.match(jsx, /FOOTER_TEXT\.socials\.map/);
   assert.match(jsx, /<div className="site-footer__bar">/, 'the lower bar is present');
+  assert.match(jsx, /<Link to=\{FOOTER_TEXT\.colophon\.privacy\.href\}/, 'the privacy page is one click from every page');
   assert.match(jsx, /href="#top" onClick=\{scrollToTop\}/);
   assert.match(jsx, /prefers-reduced-motion/, 'back to top jumps instead of scrolling under reduced motion');
   assert.ok(!/react-icons|footerData/.test(jsx), 'no icon packs or data shim');

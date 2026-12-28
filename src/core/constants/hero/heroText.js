@@ -1,6 +1,16 @@
 import { ABOUT_TEXT } from '../about/aboutText.js';
+import { siteLinks } from '../links.js';
 
 const statValue = (id) => ABOUT_TEXT.stats.find((stat) => stat.id === id).value;
+
+// Every hero number points at the work that proves it, so no figure sits on the page unsourced
+// (owner, 2026-12-23). `external` opens off-site receipts in a new tab.
+const KPI_EVIDENCE = Object.freeze({
+  apps: Object.freeze({ href: '/projects/' }),
+  downloads: Object.freeze({ href: '/projects/' }),
+  systems: Object.freeze({ href: '/projects/wos/' }),
+  packages: Object.freeze({ href: siteLinks.github, external: true }),
+});
 
 // One line of the crew's conversation: who says it, the speaker's face, and the other one's face.
 const line = (who, text, mood, listener) => Object.freeze({ who, text, mood, listener });
@@ -12,16 +22,18 @@ export const HERO_TEXT = Object.freeze({
     name: ABOUT_TEXT.credit.name,
   }),
 
-  kicker: 'Flutter Developer · Mobile Apps for Android & iOS',
+  kicker: 'Flutter Developer · Android & iOS Apps · Commerce Software',
 
   title: Object.freeze({
-    prefix: 'I build mobile apps that',
-    highlight: 'hold together.',
-    combined: 'I build mobile apps that hold together.',
+    prefix: 'I build mobile apps and commerce software that hold up under',
+    highlight: 'real use.',
+    combined: 'I build mobile apps and commerce software that hold up under real use.',
   }),
 
+  // The counts sit in the linked KPI strip right below, so they are deliberately not repeated here:
+  // a longer paragraph pushed the home LCP past its 2 s budget at 375 px.
   description:
-    'I ship production Android and iOS apps for startups and software agencies — plus the Node.js backends, APIs, and admin dashboards behind them — without the overhead of a multi-person team.',
+    'I ship production Android and iOS apps in Flutter, plus the Node.js backends and dashboards behind them. The restaurant ordering and ePOS system I co-developed runs in 30+ restaurants across three countries.',
 
   actions: Object.freeze({
     seeWork: 'See My Work',
@@ -57,11 +69,14 @@ export const HERO_TEXT = Object.freeze({
   }),
 
   // Numbers that back the claim, right under the buttons. The first three are the About stats,
-  // so the two places can never disagree; the fourth is the count of pub.dev packages.
-  kpis: Object.freeze([
-    ...ABOUT_TEXT.stats,
-    Object.freeze({ id: 'packages', label: 'Open-source packages', value: '03' }),
-  ]),
+  // so the two places can never disagree; the fourth is the count of pub.dev packages. Each one
+  // carries the link to its receipt from KPI_EVIDENCE above.
+  kpis: Object.freeze(
+    [
+      ...ABOUT_TEXT.stats,
+      Object.freeze({ id: 'packages', label: 'Open-source packages', value: '03' }),
+    ].map((kpi) => Object.freeze({ ...kpi, ...KPI_EVIDENCE[kpi.id] })),
+  ),
 
   // Profile rows under the headline: the one-second facts.
   facts: Object.freeze([
@@ -79,5 +94,7 @@ export const HERO_TEXT = Object.freeze({
   aria: Object.freeze({
     facts: 'Profile at a glance',
     kpis: 'Key numbers',
+    // Appended to a linked number so a screen reader says where the link goes.
+    kpiEvidence: 'see the work behind this number',
   }),
 });

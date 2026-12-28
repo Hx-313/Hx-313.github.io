@@ -1,4 +1,4 @@
-/* Site header v2: wordmark, pill nav, copy-email pill, theme toggle. Tokens only. */
+/* Site header v2: wordmark, pill nav, copy-email pill. Tokens only. */
 :root {
   --header-offset: 84px;
 }
@@ -81,40 +81,11 @@
   outline-offset: 2px;
 }
 
-/* ── Tools: theme toggle, email pill, menu button ──── */
+/* ── Tools: email pill, menu button ────────────────── */
 .site-header__tools {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-.site-header .theme-toggle button {
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--on-surface-muted);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.02em;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-}
-
-.site-header .theme-toggle button:hover {
-  color: var(--on-surface);
-}
-
-.site-header .theme-toggle button.is-active {
-  background: var(--surface-inverse);
-  color: var(--on-surface-inverse);
-}
-
-.site-header .theme-toggle button:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
 }
 
 .site-email {
@@ -247,7 +218,6 @@
   }
 
   .site-nav,
-  .site-header__tools > .theme-toggle,
   .site-header__tools > .site-email {
     display: none;
   }
@@ -264,8 +234,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav__link,
-  .site-header .theme-toggle button {
+  .site-nav__link {
     transition: none;
   }
 }

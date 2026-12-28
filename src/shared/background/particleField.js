@@ -244,7 +244,6 @@ export function createParticleField(canvas, colors) {
   start();
 
   return {
-    setColors,
     setFormation(next) {
       if (next === to) return;
       if (mix >= 0.5) from = to;

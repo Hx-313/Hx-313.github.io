@@ -34,11 +34,10 @@ test('HEADER_TEXT carries the five pills, the email and the menu copy', async ()
   assert.ok(Object.isFrozen(HEADER_TEXT.navItems));
 });
 
-test('SiteHeader renders the ITHX logo, pill nav, theme toggle and the copy-email pill from constants', () => {
+test('SiteHeader renders the ITHX logo, pill nav and the copy-email pill from constants', () => {
   assert.match(jsx, /HEADER_TEXT\.navItems/);
   assert.match(jsx, /className="site-brand" aria-label=\{HEADER_TEXT\.aria\.brand\}[^\n]*\n\s*<BrandLogo size="sm" decorative \/>/, 'the brand link shows the ITHX logo');
   assert.match(jsx, /<Pill as="nav" className="site-nav" aria-label=\{HEADER_TEXT\.aria\.mainNav\}>/, 'the nav is an outlined Pill');
-  assert.match(jsx, /<ThemeToggle theme=\{theme\} onChange=\{setTheme\} \/>/);
   assert.match(jsx, /<CopyEmail address=\{HEADER_TEXT\.email\.address\} mailto=\{HEADER_TEXT\.email\.mailto\} variant="ink"/, 'desktop copy button is the ink variant');
   assert.match(jsx, /aria-current=\{isActive \? 'page' : undefined\}/, 'active pill is announced');
   assert.match(jsx, /IntersectionObserver/, 'home scroll-spy uses IntersectionObserver');
@@ -73,8 +72,7 @@ test('header.css is sticky, on tokens, and collapses to the menu button under 90
   assert.deepEqual(remOutsideType, [], 'spacing comes from --space-* tokens');
 });
 
-test('home.css no longer styles the header, the theme toggle or the intro shell', () => {
-  assert.ok(!/\.theme-toggle/.test(homeCss), 'theme toggle styles live in header.css');
+test('home.css no longer styles the header or the intro shell', () => {
   assert.ok(!/heroContentAssemble|site-experience/.test(homeCss), 'the intro shell and its keyframe are gone');
   assert.match(homeCss, /\.home-page > main \{\s*position: relative;\s*\}/, 'page content paints above the fixed ambient background');
 });
@@ -88,14 +86,13 @@ test('every standalone control is a full 44px target at every width (QA lists an
   const ui = read('src/shared/ui/ui.css');
   const targets = [
     [css, '.site-nav__link'],
-    [css, '.site-header .theme-toggle button'],
     [ui, '.ui-button--sm'],
     [ui, '.ui-card__link'],
     [read('src/pages/projects/projects-page.css'), '.archive-filter__option'],
     [read('src/pages/hire/hire-page.css'), '.hire-build__proof'],
   ];
   for (const [source, selector] of targets) assert.match(rule(source, selector), /min-height: 44px;/, `${selector} is at least 44px tall`);
-  assert.match(rule(targets[4][0], '.archive-filter__option'), /min-width: 44px;/, 'the shortest filter label is still 44px wide');
+  assert.match(rule(targets[3][0], '.archive-filter__option'), /min-width: 44px;/, 'the shortest filter label is still 44px wide');
   assert.ok(!/min-height: 3\dpx/.test(css + ui), 'no control in the header or the shared kit is set below 44px');
   assert.match(read('scripts/qa.mjs'), /b\.width < 44 \|\| b\.height < 44/, 'QA still reports targets under 44px');
 });

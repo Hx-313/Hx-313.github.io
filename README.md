@@ -32,7 +32,7 @@ npm run preview
 - `src/modules/home/` — home presentation, hero, WOS command center, and opening experience.
 - `src/data/` — projects, technologies, activity, and proof metrics.
 - `src/hooks/` — stateful command-center behavior.
-- `src/shared/theme/` — System/Light/Dark theme state and tokens.
+- `src/shared/theme/` — design tokens (dark only) and global styles.
 - `public/assets/` — deployable images and logos.
 - `assets/source/` — original source screenshots and working assets that are not imported by the app.
 - `docs/superpowers/` — design specs and sprint plans.

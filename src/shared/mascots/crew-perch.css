@@ -1,0 +1,30 @@
+/* A crew member's spot in a chapter. The chapter's own CSS places and sizes it; it is out of the
+   flow, so it never moves the content, and it only exists where the layout has spare room. */
+.crew-perch { display: none; }
+
+@media (min-width: 1024px) {
+  .crew-perch {
+    position: absolute;
+    display: block;
+    width: var(--perch-size, 96px);
+    pointer-events: none;
+  }
+}
+
+.crew-perch__body { display: block; }
+
+/* Aero glides in along the line; Dash drops onto the edge. The perch itself never moves, so the
+   observer watches a steady box. */
+.crew-perch[data-arrival='waiting'] .crew-perch__body { opacity: 0; }
+.crew-perch--aero[data-arrival='waiting'] .crew-perch__body { transform: translateX(var(--space-16)); }
+.crew-perch--dash[data-arrival='waiting'] .crew-perch__body { transform: translateY(calc(-1 * var(--space-10))); }
+
+.crew-perch[data-arrival='here'] .crew-perch__body {
+  transition:
+    opacity var(--dur-slow) var(--ease-standard) 200ms,
+    transform 700ms var(--ease-out-expo) 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-perch .crew-perch__body { opacity: 1; transform: none; transition: none; }
+}
