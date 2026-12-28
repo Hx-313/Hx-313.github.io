@@ -1,0 +1,72 @@
+/* Analytics consent: the notice and the privacy page's switch. Tokens only. */
+.consent-notice {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 400px;
+  padding: var(--space-5);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  box-shadow: var(--lift-card);
+}
+
+.consent-notice__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.consent-notice__link { color: var(--primary); }
+
+.consent-notice__link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.consent-notice__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* Phones: across the screen, above the Welcome Center launcher and the quick-contact buttons. */
+@media (max-width: 767px) {
+  .consent-notice {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: calc(max(var(--space-4), env(safe-area-inset-bottom)) + var(--space-16));
+    width: auto;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+}
+
+.consent-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+
+.consent-controls__status {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.consent-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
