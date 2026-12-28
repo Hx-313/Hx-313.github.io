@@ -185,7 +185,7 @@ export default function PackageDetailPage({ pkg }) {
           </ol>
         </Section>
 
-        <ProjectCtaBand tone={pkg.tone} heading={ctaText.bandHeading} text={ctaText.bandText} request={request} />
+        <ProjectCtaBand tone={pkg.tone} heading={ctaText.bandHeading} text={ctaText.bandText} startLabel={ctaText.start} request={request} />
 
         {packageGuides.length > 0 && (
           <Section id="pkg-guides" title={sections.guides}>
@@ -272,7 +272,7 @@ export default function PackageDetailPage({ pkg }) {
           </Section>
         )}
 
-        <ProjectCtaPanel heading={ctaText.heading} text={ctaText.text} request={request}>
+        <ProjectCtaPanel heading={ctaText.heading} text={ctaText.text} startLabel={ctaText.start} request={request}>
           <Button href={pkg.links.issues} external variant="outline" trailing="↗" aria-label={`${links.issues} (${links.external})`}>
             {links.issues}
           </Button>

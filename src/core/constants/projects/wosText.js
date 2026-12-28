@@ -191,7 +191,7 @@ export const WOS_TEXT = Object.freeze({
     ]),
   }),
   cta: Object.freeze({
-    heading: 'Want something like this built?',
-    body: 'I design and build the software a business runs on: customer apps, staff terminals, and the backend that keeps them in step through a dinner rush.',
+    heading: 'You built the business. Who is helping you run it?',
+    body: 'I build the software behind the counter: customer apps, staff terminals and the backend that keeps them in step through a dinner rush. Tell me what your hardest hour looks like.',
   }),
 });

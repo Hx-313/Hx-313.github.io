@@ -190,7 +190,7 @@ export default function WosCaseStudy() {
       {/* Offer, right after the results */}
       <div className="wos-section">
         <div className="wos-section-inner">
-          <ProjectCtaBand tone="coral" heading={ctaText.bandHeading} text={ctaText.bandText} request={ctaText.request} />
+          <ProjectCtaBand tone="coral" heading={ctaText.bandHeading} text={ctaText.bandText} startLabel={ctaText.start} request={ctaText.request} />
         </div>
       </div>
 
@@ -219,7 +219,7 @@ export default function WosCaseStudy() {
       {/* CTA */}
       <div className="wos-section wos-cta">
         <div className="wos-section-inner">
-          <ProjectCtaPanel heading={cta.heading} text={cta.body} request={ctaText.request} routeIds={['systems', 'mobile', 'rescue']} />
+          <ProjectCtaPanel heading={cta.heading} text={cta.body} startLabel={ctaText.start} request={ctaText.request} routeIds={['systems', 'mobile', 'rescue']} />
         </div>
       </div>
     </article>

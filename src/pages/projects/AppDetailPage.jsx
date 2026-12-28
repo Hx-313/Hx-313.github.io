@@ -165,7 +165,7 @@ export default function AppDetailPage({ app }) {
           <AppFigure figure={figures.highlights} tone={app.tone} placement="band" />
         </Section>
 
-        <ProjectCtaBand tone={app.tone} heading={ctaText.bandHeading(app.name)} text={app.pitch} request={request} />
+        <ProjectCtaBand tone={app.tone} heading={app.hook} text={app.pitch} request={request} />
 
         {app.screenshots.length > 0 && (
           <Section id="app-screens" title={sections.screenshots}>

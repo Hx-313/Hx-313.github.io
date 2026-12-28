@@ -30,8 +30,8 @@ function CallButton() {
   );
 }
 
-/** Partway down a project page, right after the visitor has seen what the product does. */
-export function ProjectCtaBand({ tone, heading, text, request }) {
+/** Partway down a project page, right after the visitor has seen what the product does. One button, so there is nothing to weigh up. */
+export function ProjectCtaBand({ tone, heading, text, request, startLabel }) {
   return (
     <Card as="aside" variant="filled" tone={tone} className="project-band" aria-labelledby="project-band-title">
       <div>
@@ -39,15 +39,14 @@ export function ProjectCtaBand({ tone, heading, text, request }) {
         <p className="project-band__text">{text}</p>
       </div>
       <div className="ui-cta__actions">
-        <StartLink request={request} />
-        <CallButton />
+        <StartLink request={request}>{startLabel}</StartLink>
       </div>
     </Card>
   );
 }
 
 /** Closes a project page: start, call or read how hiring works, then the kinds of work on offer. */
-export function ProjectCtaPanel({ heading, text, request, routeIds = APP_ROUTES, children }) {
+export function ProjectCtaPanel({ heading, text, request, startLabel, routeIds = APP_ROUTES, children }) {
   return (
     <aside className="project-panel" aria-labelledby="project-panel-title">
       <div className="ui-cta">
@@ -57,7 +56,7 @@ export function ProjectCtaPanel({ heading, text, request, routeIds = APP_ROUTES,
           <p className="project-panel__note">{reassurance}</p>
         </div>
         <div className="ui-cta__actions">
-          <StartLink request={request} />
+          <StartLink request={request}>{startLabel}</StartLink>
           <CallButton />
           <Link to={hire.href} className="ui-button ui-button--outline ui-button--md">
             <span className="ui-button__label">{hire.label}</span>
