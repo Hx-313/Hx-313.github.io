@@ -17,6 +17,7 @@ export const WOS_TEXT = Object.freeze({
       { value: '0%', label: 'Commission' },
       { value: '3', label: 'Countries' },
     ]),
+    live: Object.freeze({ label: 'See it live', href: 'https://onlineorder.pk', aria: 'opens in a new tab' }),
     image: Object.freeze({
       src: '/assets/wos/hero.webp',
       alt: 'WOS restaurant operating system shown across admin laptop, tablets, phone, and payment terminal',
@@ -192,7 +193,5 @@ export const WOS_TEXT = Object.freeze({
   cta: Object.freeze({
     heading: 'Want something like this built?',
     body: 'I design and build the software a business runs on: customer apps, staff terminals, and the backend that keeps them in step through a dinner rush.',
-    primary: Object.freeze({ label: 'Start a project brief', href: '/contact/' }),
-    secondary: Object.freeze({ label: 'How hiring me works', href: '/hire/' }),
   }),
 });

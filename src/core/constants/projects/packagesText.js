@@ -68,12 +68,6 @@ export const PACKAGES_TEXT = Object.freeze({
     guide: 'How-to',
     comparison: 'Comparison',
     cta: 'Read the guide',
-  }),
-
-  cta: Object.freeze({
-    heading: 'Need this wired into your app?',
-    text: 'I ship the apps these packages came from. Bring the product and I will handle the monetisation, billing and notification plumbing.',
-    label: 'Start a project',
-    href: '/contact/',
+    lead: 'Start with the guide',
   }),
 });

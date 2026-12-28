@@ -69,20 +69,19 @@ test('certifications.css is a card wall on tokens with card states', () => {
   assert.ok(!/overflow-x:\s*auto|scroll-snap/.test(css), 'no horizontal rail');
 });
 
-test('phones open with the newest four credentials and a button shows the rest', () => {
+test('phones open with the newest two credentials and a button shows the rest', () => {
   const jsx = readFileSync(resolve('src/modules/home/presentation/certifications/CertificationsSection.jsx'), 'utf8');
   const css = readFileSync(resolve('src/modules/home/presentation/certifications/certifications.css'), 'utf8');
 
-  // The button is dormant at four records (it renders only past PHONE_PREVIEW_COUNT) but the
-  // collapse must keep working, because records get added back.
+  // Two of the four records since 2026-12-28, to keep the phone home page short.
   assert.equal(CERTIFICATIONS_TEXT.showAll(12), 'Show all 12');
   assert.equal(CERTIFICATIONS_TEXT.tally(4, 0), '4 certifications', 'no "0 achievements" clause');
   assert.equal(CERTIFICATIONS_TEXT.tally(4, 2), '4 certifications · 2 achievements');
-  assert.match(jsx, /export const PHONE_PREVIEW_COUNT = 4;/);
+  assert.match(jsx, /export const PHONE_PREVIEW_COUNT = 2;/);
   assert.match(jsx, /<ol id=\{LIST_ID\} className="record-list"[^>]*data-expanded=\{expanded\}>/);
   assert.match(jsx, /className="record-more" aria-expanded="false" aria-controls=\{LIST_ID\} onClick=\{\(\) => setExpanded\(true\)\}>/);
   assert.match(jsx, /CERTIFICATIONS_TEXT\.showAll\(CERTIFICATION_RECORDS\.length\)/, 'the count comes from the records');
   assert.match(jsx, /li:nth-child\(\$\{PHONE_PREVIEW_COUNT \+ 1\}\) a`\)\?\.focus\(\)/, 'focus moves to the first newly shown credential');
   assert.match(css, /\.record-more \{\s*display: none;\s*\}/, 'no button from tablet up: every card shows');
-  assert.match(css, /@media \(max-width: 767px\) \{\s*\.record-list\[data-expanded='false'\] > li:nth-child\(n \+ 5\) \{\s*display: none;/, 'only phones collapse the list');
+  assert.match(css, /@media \(max-width: 767px\) \{\s*\.record-list\[data-expanded='false'\] > li:nth-child\(n \+ 3\) \{\s*display: none;/, 'only phones collapse the list');
 });

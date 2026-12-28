@@ -89,10 +89,14 @@ test('the notice is on every page, says what is recorded, and gives both answers
   const notice = read('src/modules/consent/presentation/ConsentNotice.jsx');
   assert.match(notice, /<Button onClick=\{\(\) => saveConsent\(DENIED\)\}>\{decline\}<\/Button>\s*<Button onClick=\{\(\) => saveConsent\(GRANTED\)\}>\{accept\}<\/Button>/, 'same component, no variant on either');
   assert.doesNotMatch(notice, /role="dialog"|autoFocus/, 'it never blocks the page');
-  assert.match(CONSENT_TEXT.notice.text, /Plerdy[\s\S]*replay of your visit[\s\S]*only starts if you accept/);
+  assert.match(CONSENT_TEXT.notice.text, /analytics[\s\S]*recording of your visit[\s\S]*only starts if you accept/);
   assert.equal(CONSENT_TEXT.notice.link.href, '/privacy/');
   const css = read('src/modules/consent/presentation/consent.css') + read('src/pages/privacy/privacy.css');
   assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b|var\(--ref-/, 'roles only');
+});
+
+test('visitor-facing copy never names the analytics platform', () => {
+  assert.doesNotMatch(JSON.stringify([CONSENT_TEXT, PRIVACY_TEXT]), /plerdy/i);
 });
 
 test('the privacy page matches what the site does', () => {

@@ -383,37 +383,6 @@
   padding-bottom: clamp(var(--space-16), 8vw, var(--space-24));
 }
 
-.wos-cta-inner {
-  align-items: center;
-  text-align: center;
-}
-
-.wos-cta-heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-black);
-  font-size: var(--text-h2);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.wos-cta-body {
-  max-width: 56ch;
-  margin: 0;
-  color: var(--on-surface-muted);
-  font-size: var(--text-lead);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.wos-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .wos-live-link {
     transition: none;

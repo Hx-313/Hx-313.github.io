@@ -1,10 +1,18 @@
 import { CONTACT_CHANNELS, CONTACT_TEXT, TELEMETRY_DATA } from '../domain/contactData.js';
+import { UI_TEXT } from '../../../core/constants/ui/uiText.js';
+import { PhoneFoldButton, usePhoneFold } from '../../../shared/ui/PhoneFold.jsx';
 import Card from '../../../shared/ui/Card.jsx';
 import CopyEmail from '../../../shared/ui/CopyEmail.jsx';
+
+// WhatsApp, phone and email show first on phones; the social profiles sit behind the button.
+const PHONE_ROUTES = 3;
 
 export default function ContactChannels({ headingTag: Heading = 'h3' }) {
   const { meeting, whatsapp, phone, email, socials } = CONTACT_CHANNELS;
   const { routesIntro, telemetryLabels, aria } = CONTACT_TEXT;
+  // Inside another page (h3) the list opens short; the contact page (h2) always shows every route.
+  const { fold, button } = usePhoneFold('contact-routes', PHONE_ROUTES);
+  const folds = Heading === 'h3';
 
   return (
     <aside className="contact-routes" aria-label={aria.routes}>
@@ -28,7 +36,7 @@ export default function ContactChannels({ headingTag: Heading = 'h3' }) {
         <p className="ui-card__text">{meeting.description}</p>
       </Card>
 
-      <ul className="contact-routes__list">
+      <ul className="contact-routes__list" {...(folds ? fold : {})}>
         <li>
           <a
             href={whatsapp.link}
@@ -69,6 +77,7 @@ export default function ContactChannels({ headingTag: Heading = 'h3' }) {
           </li>
         ))}
       </ul>
+      {folds ? <PhoneFoldButton {...button} more={UI_TEXT.phoneFold.routes(socials.length)} /> : null}
 
       <p className="contact-routes__note">
         <span>

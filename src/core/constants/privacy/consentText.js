@@ -1,7 +1,8 @@
+// Visitor-facing copy never names the analytics platform (owner, 2026-12-28).
 export const CONSENT_TEXT = Object.freeze({
   notice: Object.freeze({
     aria: 'Analytics choice',
-    text: 'May I use Plerdy analytics to see how this site is used? It records pages, clicks, scrolling and a replay of your visit, and only starts if you accept.',
+    text: 'May I use analytics to see how this site is used? This includes a recording of your visit, and only starts if you accept.',
     link: Object.freeze({ label: 'Privacy details', href: '/privacy/' }),
     accept: 'Accept',
     decline: 'Decline',

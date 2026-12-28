@@ -1,20 +1,24 @@
 import { Link } from 'react-router-dom';
 import { APP_PAGE_TEXT } from '../../core/constants/projects/appPageText.js';
+import { PROJECT_CTA_TEXT } from '../../core/constants/projects/projectCtaText.js';
 import { PROJECTS_PAGE_TEXT } from '../../core/constants/projects/projectsPageText.js';
 import { SEO_TEXT } from '../../core/constants/seo/seoText.js';
 import { breadcrumbSchema, faqSchema, softwareAppSchema } from '../../core/constants/seo/schemas.js';
 import { findAppPage } from '../../data/appPages.js';
 import CopyGuard from '../../shared/guard/CopyGuard.jsx';
 import GuardedImage from '../../shared/guard/GuardedImage.jsx';
+import { phoneSrcSet } from '../../shared/phoneSrcSet.js';
 import SEO from '../../shared/seo/SEO.jsx';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
+import { ProjectCtaBand, ProjectCtaPanel, StartLink } from './ProjectCta.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './app-detail.css';
 
 const { guard } = PROJECTS_PAGE_TEXT;
+const { app: ctaText } = PROJECT_CTA_TEXT;
 
 // One of the owner's pictures placed with a section: a wide graphic, or two to four phone captures.
 // placement: 'side' (beside the section's text) | 'band' (full width under it; 'flip' swaps the sides).
@@ -55,8 +59,9 @@ function Section({ id, title, children }) {
 // under the audience and trust lists, beside the questions) instead of one gallery. The whole page sits in
 // the copy and screenshot guard used on /projects.
 export default function AppDetailPage({ app }) {
-  const { back, chapter, status, glance, sections, screenshots: shotsText, related, cta, store } = APP_PAGE_TEXT;
+  const { back, chapter, status, glance, sections, screenshots: shotsText, related, store } = APP_PAGE_TEXT;
   const storeLinks = getStoreLinks(app);
+  const request = ctaText.request(app.name);
   const figures = app.figures ?? {};
   const relatedApps = app.related.map(findAppPage).filter(Boolean);
   const statusLabel = status[app.status];
@@ -104,6 +109,7 @@ export default function AppDetailPage({ app }) {
           <div className={`app-hero__art app-hero__art--${app.imageFit ?? 'cover'}`} data-guard-media data-watermark={guard.watermark}>
             <img
               src={app.image}
+              {...phoneSrcSet(app.image, app.imageWidth)}
               alt={app.imageAlt}
               width={app.imageWidth}
               height={app.imageHeight}
@@ -128,10 +134,7 @@ export default function AppDetailPage({ app }) {
                   {store.label} · {label}
                 </Button>
               ))}
-              <Link to={cta.href} className="ui-button ui-button--glossy ui-button--md">
-                <span className="ui-button__label">{cta.label}</span>
-                <span className="ui-button__trailing" aria-hidden="true">↗</span>
-              </Link>
+              <StartLink request={request}>{ctaText.hero}</StartLink>
             </div>
           </div>
         </Card>
@@ -161,6 +164,8 @@ export default function AppDetailPage({ app }) {
           </ol>
           <AppFigure figure={figures.highlights} tone={app.tone} placement="band" />
         </Section>
+
+        <ProjectCtaBand tone={app.tone} heading={ctaText.bandHeading(app.name)} text={app.pitch} request={request} />
 
         {app.screenshots.length > 0 && (
           <Section id="app-screens" title={sections.screenshots}>
@@ -253,16 +258,7 @@ export default function AppDetailPage({ app }) {
           </Section>
         )}
 
-        <aside className="app-cta" aria-labelledby="app-cta-title">
-          <div>
-            <h2 id="app-cta-title" className="app-cta__title">{cta.heading}</h2>
-            <p className="app-cta__text">{cta.text}</p>
-          </div>
-          <Link to={cta.href} className="ui-button ui-button--glossy ui-button--md">
-            <span className="ui-button__label">{cta.label}</span>
-            <span className="ui-button__trailing" aria-hidden="true">↗</span>
-          </Link>
-        </aside>
+        <ProjectCtaPanel heading={ctaText.heading} text={ctaText.text} request={request} />
       </CopyGuard>
     </article>
   );

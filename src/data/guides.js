@@ -18,6 +18,8 @@ const NOTIFY = 'flutter_local_smart_notifications';
 const readme = (pubName, part) => ({ label: `${pubName} README · ${part}`, href: pubDevUrl(pubName) });
 const example = (pubName) => ({ label: `${pubName} example app`, href: `${pubDevUrl(pubName)}/example` });
 
+const NOTIFY_SETUP = { label: `${NOTIFY} setup guide`, href: `${packageLinks[NOTIFY].repo}/blob/master/doc/SETUP.md` };
+
 export const guides = [
   // ── smart_google_ads ───────────────────────────────────────────────
   {
@@ -681,22 +683,33 @@ await secureService.initialize();`,
     slug: 'schedule-local-notifications-flutter',
     kind: 'guide',
     pubName: NOTIFY,
-    writtenFor: '0.2.0',
+    writtenFor: '0.4.0',
     datePublished: PUBLISHED,
-    dateModified: MODIFIED,
+    dateModified: '2026-12-28',
     title: 'How to schedule local notifications in Flutter',
-    seoTitle: 'How to schedule local notifications in Flutter',
+    // The search title leads with the words people type; `title` is the h1 and the card title on other pages.
+    seoTitle: 'Flutter local notifications: schedule, repeat and fix them',
     description:
       'Schedule one-time and daily local notifications in Flutter: channels, permission, exact alarms on Android, time-zone-safe daily reminders and tap routing.',
     answer:
-      'A local notification is scheduled on the device itself, so no server or push service is involved. You declare a notification channel, initialise once, ask for permission, then hand over a payload and a time. flutter_local_smart_notifications wraps flutter_local_notifications so scheduling takes a plain DateTime, a repeat interval and an explicit time-zone meaning, and every call returns a NotificationResult instead of throwing.',
+      'To schedule a local notification in Flutter, declare a channel, initialise once at start-up, ask for permission, then hand over a payload and a future time. Everything runs on the device, so no server is involved. You can call the flutter_local_notifications plugin directly with zonedSchedule and a time-zone-aware date, or use flutter_local_smart_notifications, which is built on it and takes a plain DateTime. I maintain the second one; this guide shows both.',
     sections: [
+      {
+        id: 'which-package',
+        heading: 'Which package should you use?',
+        body: [
+          'flutter_local_notifications is the established plugin. It covers Android, iOS, macOS, Linux, Windows and web, and gives you the low-level controls. If you need desktop, web or rich Android styles, use it directly: there is a complete daily example further down.',
+          'flutter_local_smart_notifications covers Android and iOS only. It takes care of the time-zone set-up, asks for permission in one call, and returns a typed result when something cannot be scheduled. Steps 1 to 10 use it. The full comparison is linked at the end of this page.',
+        ],
+      },
       {
         id: 'before-you-start',
         heading: 'What you need first',
-        body: [
-          'Flutter 3.50 or later. On Android you also need compile SDK 37, Java 17 and core-library desugaring, which come from the underlying flutter_local_notifications 23.x.',
-          'The package does not touch your native files. Scheduling and reboot recovery need permissions and receivers in AndroidManifest.xml, so follow doc/SETUP.md in the repository before testing on a device. For exact timing, declare SCHEDULE_EXACT_ALARM, not USE_EXACT_ALARM.',
+        list: [
+          'Flutter 3.50 or later.',
+          'Android: compile SDK 37, Java 17 and core-library desugaring, which flutter_local_notifications 23.x requires.',
+          'iOS: a project that builds with Swift Package Manager. One of the dependencies no longer supports CocoaPods-only projects.',
+          'A real phone for the final check. Emulators do not show how a manufacturer’s battery saver treats your app.',
         ],
       },
       {
@@ -707,15 +720,74 @@ await secureService.initialize();`,
             label: 'Terminal',
             language: 'bash',
             code: 'flutter pub add flutter_local_smart_notifications',
-            source: readme(NOTIFY, 'Installation'),
+            source: readme(NOTIFY, 'Quick start, step 1'),
+          },
+        ],
+      },
+      {
+        id: 'android-setup',
+        heading: 'Step 2: Set up Android',
+        body: [
+          'Skipping this step is an easy way to end up with a schedule that never appears. The package does not edit your native files, so add the two receivers yourself: the first shows a scheduled notification, the second restores schedules after a restart. Both packages need the same entries.',
+          'Add SCHEDULE_EXACT_ALARM only if you use exact timing (step 9). If your notifications have buttons, also declare the action receiver from the setup guide.',
+        ],
+        code: [
+          {
+            label: 'android/app/src/main/AndroidManifest.xml',
+            language: 'xml',
+            code: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only if you use exactTiming: true -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application>
+        <!-- Keep your existing activity and metadata here. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>`,
+            source: NOTIFY_SETUP,
+          },
+          {
+            label: 'android/app/build.gradle.kts',
+            language: 'kotlin',
+            code: `android {
+    compileSdk = 37
+
+    defaultConfig {
+        multiDexEnabled = true
+    }
+
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}`,
+            source: NOTIFY_SETUP,
           },
         ],
       },
       {
         id: 'channels',
-        heading: 'Step 2: Declare your channels',
+        heading: 'Step 3: Declare your channels',
         body: [
-          'NotificationConfig switches on the features you use and lists every channel a notification may post to. A payload that names an undeclared channel fails with ChannelNotRegisteredFailure, so keep the list complete.',
+          'A channel is a category of notifications that Android users can switch on or off. List every channel you post to: a payload that names a missing one fails with ChannelNotRegisteredFailure. Choose the importance and sound with care, because Android fixes them when the channel is first created.',
         ],
         code: [
           {
@@ -738,39 +810,39 @@ const notificationConfig = NotificationConfig(
   ],
   androidDefaultIcon: '@mipmap/ic_launcher',
 );`,
-            source: readme(NOTIFY, 'Getting started, step 1'),
+            source: readme(NOTIFY, 'Quick start, step 3'),
           },
         ],
       },
       {
         id: 'initialise',
-        heading: 'Step 3: Initialise once and listen for taps',
+        heading: 'Step 4: Initialise once at start-up',
         body: [
-          'Call NotificationService.initialize before runApp. It validates the config, restores state saved while the app was closed and checks the permission status. Subscribe to onRoutingEvent in the success branch: taps and action presses arrive as events carrying the route you put in the payload data, including taps that happened while the app was in the background.',
+          'Wait for NotificationService.initialize before you use the service anywhere else. It loads the time-zone data, finds the zone the phone is in and restores saved state. If it fails, the app can still start; you only lose notifications.',
         ],
         code: [
           {
-            label: 'App start-up',
+            label: 'lib/main.dart',
             language: 'dart',
-            code: `final result = await NotificationService.initialize(notificationConfig);
+            code: `Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-result.fold(
-  onSuccess: (service) {
-    service.onRoutingEvent.listen((event) {
-      // Navigate with event.target (data['route']) and event.data.
-    });
-  },
-  onFailure: (failure) => debugPrint(failure.message),
-);`,
-            source: readme(NOTIFY, 'Getting started, step 2'),
+  final result = await NotificationService.initialize(notificationConfig);
+  if (result.isFailure) {
+    debugPrint('Notifications are off: \${result.failureOrNull!.message}');
+  }
+
+  runApp(const MyApp());
+}`,
+            source: readme(NOTIFY, 'Quick start, step 3'),
           },
         ],
       },
       {
         id: 'permission',
-        heading: 'Step 4: Ask for permission from a button',
+        heading: 'Step 5: Ask for permission from a button',
         body: [
-          'Ask when the user turns reminders on, not on the splash screen. The answer is a platform-neutral status such as PermissionGranted or PermissionPermanentlyDenied. If the feature needs exact timing, request exact-alarm access in the same call.',
+          'Android 13 and later, and iOS, show nothing until the user agrees. Ask when they turn reminders on, not on the splash screen. Pass a context and the package can offer to open system settings when notifications have been blocked.',
         ],
         code: [
           {
@@ -778,17 +850,17 @@ result.fold(
             language: 'dart',
             code: `final result = await NotificationService.instance.requestPermission(
   context: context,
-  includeExactAlarm: true,
-);`,
-            source: readme(NOTIFY, 'Getting started, step 3'),
+);
+final enabled = result.valueOrNull?.isGranted ?? false;`,
+            source: readme(NOTIFY, 'Quick start, step 4'),
           },
         ],
       },
       {
         id: 'one-time',
-        heading: 'Step 5: Schedule a one-time notification',
+        heading: 'Step 6: Schedule a one-time notification',
         body: [
-          'Wrap a NotificationPayload in a ScheduledNotification. The id is the platform notification ID: reuse it to replace a notification, or keep IDs unique to show several. The time must be in the future, otherwise the call returns PastTimeFailure.',
+          'The id identifies the notification: use it again to replace one, or keep ids different to show several. The time must be in the future, otherwise the call returns PastTimeFailure.',
         ],
         code: [
           {
@@ -804,24 +876,34 @@ result.fold(
       data: {'route': '/invoices/1043'},
     ),
     scheduledTime: DateTime.now().add(const Duration(hours: 1)),
-    semantics: NotificationScheduleSemantics.absoluteInstant,
   ),
-);`,
-            source: readme(NOTIFY, 'Schedule a notification'),
+);
+
+if (result.isFailure) {
+  debugPrint(result.failureOrNull!.message);
+}`,
+            source: readme(NOTIFY, 'Show one later'),
           },
         ],
       },
       {
         id: 'daily',
-        heading: 'Step 6: Repeat it daily at the same local time',
+        heading: 'Step 7: Repeat it every day at 9:00',
         body: [
-          'Set repeatInterval to daily (weekly, monthly and yearly exist too) and choose what the time means. localWallClock keeps “09:00 wherever the user is now” after travel or a clock change; absoluteInstant keeps one global moment, which suits deadlines. Wall-clock reminders are re-synchronised when the package sees a time-zone change at start-up.',
+          'Work out the next 9:00 first: today if it is still ahead, otherwise tomorrow. Then set repeatInterval to daily. For every Monday, pass the next Monday and use weekly; monthly and yearly work the same way.',
+          'semantics decides what 9:00 means after the user travels. localWallClock keeps it at 9:00 wherever they are, which suits habits and medication, and moves the schedule the next time the app opens. absoluteInstant, the default, keeps the same moment worldwide, which suits deadlines and meetings.',
         ],
         code: [
           {
             label: 'Daily reminder',
             language: 'dart',
-            code: `await NotificationService.instance.scheduleNotification(
+            code: `final now = DateTime.now();
+var nextNine = DateTime(now.year, now.month, now.day, 9);
+if (!nextNine.isAfter(now)) {
+  nextNine = DateTime(now.year, now.month, now.day + 1, 9);
+}
+
+await NotificationService.instance.scheduleNotification(
   ScheduledNotification(
     payload: const NotificationPayload(
       id: 7,
@@ -830,26 +912,49 @@ result.fold(
       channelId: 'reminders',
       data: {'route': '/check-in'},
     ),
-    scheduledTime: nextNineAm, // a future DateTime you compute
+    scheduledTime: nextNine,
     repeatInterval: RepeatInterval.daily,
     semantics: NotificationScheduleSemantics.localWallClock,
   ),
 );`,
-            source: readme(NOTIFY, 'Repeat intervals and time-zone meaning'),
+            source: readme(NOTIFY, 'Repeat every day at 9:00'),
+          },
+        ],
+      },
+      {
+        id: 'open-screen',
+        heading: 'Step 8: Open the right screen on tap',
+        body: [
+          'Put a route in the payload data, then listen once after initialising. Taps that launched the app are kept until you start listening, so they are not lost. navigatorKey is the key you pass to MaterialApp.',
+        ],
+        code: [
+          {
+            label: 'Tap handling',
+            language: 'dart',
+            code: `NotificationService.instance.onRoutingEvent.listen((event) {
+  navigatorKey.currentState?.pushNamed(event.target);
+});`,
+            source: readme(NOTIFY, 'Open a screen on tap'),
           },
         ],
       },
       {
         id: 'exact',
-        heading: 'Step 7: Handle exact timing honestly',
+        heading: 'Step 9: Use exact timing only when the minute matters',
         body: [
-          'Set exactTiming: true only when a late notification would be wrong, such as an alarm or a deadline. On Android the user may have to grant exact-alarm access; if they have not, the call returns ExactAlarmPermissionFailure instead of quietly scheduling an inexact alarm. Check the result and offer the fallback yourself.',
+          'By default Android may deliver a little late to save battery. Set exactTiming: true when late would be wrong, such as an alarm. On Android 14 and later, a new install of an app that targets Android 13 or higher does not get exact-alarm access until the user grants it, so request it first and handle a refusal.',
+          'The package never switches to inexact timing on its own: without access it returns ExactAlarmPermissionFailure, and you decide what to do. Google Play also restricts exact alarms, so read its policy before you publish.',
         ],
         code: [
           {
             label: 'Exact schedule',
             language: 'dart',
-            code: `final result = await NotificationService.instance.scheduleNotification(
+            code: `await NotificationService.instance.requestPermission(
+  context: context,
+  includeExactAlarm: true,
+);
+
+final result = await NotificationService.instance.scheduleNotification(
   ScheduledNotification(
     payload: payload,
     scheduledTime: dueAt,
@@ -857,29 +962,108 @@ result.fold(
   ),
 );
 
-if (result.isFailure && result.failureOrNull is ExactAlarmPermissionFailure) {
-  // Ask for exact-alarm access again, or reschedule with exactTiming: false.
+if (result.failureOrNull is ExactAlarmPermissionFailure) {
+  // Tell the user, or schedule again with exactTiming: false.
 }`,
-            source: readme(NOTIFY, 'Exact versus inexact timing'),
+            source: readme(NOTIFY, 'Deliver at the exact minute'),
           },
         ],
       },
       {
         id: 'manage',
-        heading: 'Step 8: List and cancel what is scheduled',
+        heading: 'Step 10: List and cancel what is scheduled',
+        body: [
+          'getPendingScheduled returns the ids still waiting, which is also the quickest way to check that a schedule was accepted. cancelAllScheduled clears pending notifications and leaves reminders alone; cancelAll clears everything, including notifications already on screen.',
+        ],
         code: [
           {
             label: 'Pending and cancel',
             language: 'dart',
             code: `final pending = await NotificationService.instance.getPendingScheduled();
-pending.fold(
-  onSuccess: (ids) => debugPrint('Pending: $ids'),
-  onFailure: (failure) => debugPrint(failure.message),
-);
+debugPrint('Pending: \${pending.valueOrNull}');
 
 await NotificationService.instance.cancelScheduled(42);`,
-            source: readme(NOTIFY, 'Cancel and inspect notifications'),
+            source: readme(NOTIFY, 'Cancel notifications'),
           },
+        ],
+      },
+      {
+        id: 'plugin-only',
+        heading: 'The same daily reminder with flutter_local_notifications only',
+        body: [
+          'Here you set up the time zone yourself: load the database, ask the phone for its zone with flutter_timezone, and pass a TZDateTime. Without setLocalLocation, tz.local is not the user’s zone and 9:00 arrives at the wrong hour. matchDateTimeComponents is what makes it repeat: time for daily, dayOfWeekAndTime for weekly.',
+          'Add flutter_local_notifications, timezone and flutter_timezone to your pubspec, keep the Android set-up from step 2, and on Android 13 and later request permission before you schedule.',
+        ],
+        code: [
+          {
+            label: 'Daily reminder, plugin only',
+            language: 'dart',
+            code: `import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
+
+final notifications = FlutterLocalNotificationsPlugin();
+
+Future<void> setUpNotifications() async {
+  tz.initializeTimeZones();
+  final zone = await FlutterTimezone.getLocalTimezone();
+  tz.setLocalLocation(tz.getLocation(zone.identifier));
+
+  await notifications.initialize(
+    settings: const InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      iOS: DarwinInitializationSettings(),
+    ),
+  );
+
+  await notifications
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >()
+      ?.requestNotificationsPermission();
+}
+
+Future<void> scheduleMorningCheckIn() async {
+  final now = tz.TZDateTime.now(tz.local);
+  var nextNine = tz.TZDateTime(tz.local, now.year, now.month, now.day, 9);
+  if (!nextNine.isAfter(now)) {
+    nextNine = tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, 9);
+  }
+
+  await notifications.zonedSchedule(
+    id: 7,
+    title: 'Morning check-in',
+    body: 'Log how you slept.',
+    scheduledDate: nextNine,
+    notificationDetails: const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'reminders',
+        'Reminders',
+        channelDescription: 'Time-sensitive reminders',
+      ),
+    ),
+    androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    matchDateTimeComponents: DateTimeComponents.time,
+  );
+}`,
+            source: { label: 'flutter_local_notifications README · Scheduling a notification', href: pubDevUrl('flutter_local_notifications') },
+          },
+        ],
+      },
+      {
+        id: 'not-showing',
+        heading: 'Scheduled notification not showing? Check these',
+        body: ['Work down the list; each point has a different fix.'],
+        list: [
+          'Permission is off. A successful result only means the system accepted the request, so call checkPermission() and look at the status.',
+          'A receiver is missing. Compare your AndroidManifest.xml with step 2.',
+          'The time has passed. PastTimeFailure means the date you worked out is not in the future.',
+          'It arrives, but late. That is Android saving battery. Use exact timing if the minute matters.',
+          'It works in debug but not in release. The release build may have removed your notification icon as unused; list it in a keep.xml resource file.',
+          'You changed the sound or importance and nothing happened. Android keeps the settings a channel was created with, so give the new version a new channel id.',
+          'It fails only on some phones. Xiaomi, Huawei and others can stop apps in the background; dontkillmyapp.com lists the setting for each brand.',
+          'Some are missing on iOS. The system keeps at most 64 pending notifications per app.',
         ],
       },
       {
@@ -889,22 +1073,28 @@ await NotificationService.instance.cancelScheduled(42);`,
           'Test a fresh install with permission granted, denied and permanently denied.',
           'Test Android 12, 13, 14 and 15 or later (API 31, 33, 34 and 35+).',
           'Grant and refuse exact-alarm access, and try both an exact and an inexact schedule.',
-          'Reboot the device with the boot receiver declared and check that schedules come back.',
-          'Change the time zone and confirm wall-clock and absolute schedules behave as you expect.',
-          'On iOS, mind the 64 pending-notification limit; the package checks capacity before scheduling.',
+          'Restart the phone and check that schedules come back.',
+          'Change the time zone, open the app, and confirm wall-clock and absolute schedules behave as you expect.',
+          'Tap a notification with the app open, in the background and closed.',
+          'Run the release build, not only debug.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Does this send push notifications?',
+        question: 'Do local notifications need Firebase or a server?',
         answer:
-          'No. Everything is scheduled on the device. If a server has to trigger delivery, add a push service such as Firebase Cloud Messaging separately.',
+          'No. They are scheduled and shown by the phone, so they work offline. You need a push service such as Firebase Cloud Messaging only when a server decides when to notify. Since version 0.4.0, flutter_local_smart_notifications can show those messages too, through an adapter you add.',
       },
       {
-        question: 'Do scheduled notifications survive a reboot?',
+        question: 'Do scheduled notifications survive a restart?',
         answer:
-          'On Android, yes, once you declare the boot receiver from doc/SETUP.md: native code restores the schedules and the package reconciles them on the next launch. Dart code cannot run right after a reboot.',
+          'On Android, yes, once you declare the boot receiver from step 2: the system restores the schedules without opening your app. Dart code cannot run right after a restart, so the package checks its saved reminders the next time the app opens.',
+      },
+      {
+        question: 'Will a notification appear when the app is closed?',
+        answer:
+          'Yes. Once scheduled, delivery belongs to the operating system, not to your Dart code. The exceptions are phones whose battery settings stop background apps, where the user may have to allow yours.',
       },
       {
         question: 'Why did my notification arrive late?',
@@ -914,13 +1104,15 @@ await NotificationService.instance.cancelScheduled(42);`,
       {
         question: 'Is there a limit on how many I can schedule?',
         answer:
-          'iOS keeps 64 pending notifications. The package checks capacity before scheduling and returns PlatformLimitExceededFailure when the budget is used up.',
+          'iOS keeps 64 pending notifications. The package checks capacity before scheduling and returns PlatformLimitExceededFailure when the budget is used up. The flutter_local_notifications README also reports a limit of 500 alarms on Samsung phones.',
       },
     ],
     sources: [
       { label: 'flutter_local_smart_notifications on pub.dev (README)', href: pubDevUrl(NOTIFY) },
-      { label: 'Native setup (doc/SETUP.md)', href: `${packageLinks[NOTIFY].repo}/blob/master/doc/SETUP.md` },
+      { label: 'Native setup (doc/SETUP.md)', href: NOTIFY_SETUP.href },
       { label: 'flutter_local_notifications on pub.dev', href: pubDevUrl('flutter_local_notifications') },
+      { label: 'flutter_timezone on pub.dev', href: pubDevUrl('flutter_timezone') },
+      { label: 'Android 14: exact alarms are denied by default', href: 'https://developer.android.com/about/versions/14/changes/schedule-exact-alarms' },
     ],
   },
   {

@@ -12,7 +12,7 @@ const TALLY = CERTIFICATIONS_TEXT.tally(
 
 const LIST_ID = 'certifications-list';
 // Phones show this many cards until the visitor asks for the rest (see certifications.css).
-export const PHONE_PREVIEW_COUNT = 4;
+export const PHONE_PREVIEW_COUNT = 2;
 
 // Chapter 05: one chronological wall of credential cards. Each card shows the certificate itself.
 // Certifications and personal achievements share the list, told apart by the kind chip, never split.

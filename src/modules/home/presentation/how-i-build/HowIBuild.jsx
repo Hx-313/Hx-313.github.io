@@ -1,6 +1,8 @@
 import { HOW_I_BUILD_TEXT } from '../../../../core/constants/how-i-build/howIBuildText.js';
+import { UI_TEXT } from '../../../../core/constants/ui/uiText.js';
 import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
 import Card from '../../../../shared/ui/Card.jsx';
+import { PhoneFoldButton, usePhoneFold } from '../../../../shared/ui/PhoneFold.jsx';
 import ToolIcon from './ToolIcons.jsx';
 import './how-i-build.css';
 
@@ -8,10 +10,13 @@ const TOOLS_BY_ID = Object.fromEntries(HOW_I_BUILD_TEXT.tools.map((tool) => [too
 
 // Chapter 06: the headline promises "every layer gets a tool", so the tools are shown as the stack
 // itself: four numbered layers, top (what people touch) to bottom (the workbench). Static, no reveal state.
+// On phones the four layers show first and the button opens their tools (how-i-build.css).
 export default function HowIBuild() {
+  const { fold, button } = usePhoneFold('build-layers');
+
   return (
     <section id="how-i-build" className="build" aria-labelledby="how-i-build-heading" data-section="how-i-build">
-      <div className="build-inner">
+      <div className="build-inner" {...fold}>
         <div className="build-copy">
           <ChapterHeader index={HOW_I_BUILD_TEXT.chapter.index} label={HOW_I_BUILD_TEXT.chapter.label} />
           <h2 id="how-i-build-heading" className="build-title">{HOW_I_BUILD_TEXT.headline}</h2>
@@ -46,6 +51,7 @@ export default function HowIBuild() {
             </Card>
           ))}
         </ol>
+        <PhoneFoldButton {...button} more={UI_TEXT.phoneFold.tools(HOW_I_BUILD_TEXT.tools.length)} />
       </div>
     </section>
   );

@@ -447,3 +447,8 @@
     transform: none;
   }
 }
+
+/* Clear the tilted last note. */
+.capabilities-panel .phone-fold__button {
+  margin-top: var(--space-6);
+}

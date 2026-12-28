@@ -1,0 +1,60 @@
+/* Calls to action on /projects/<slug> pages: the band partway down and the closing panel.
+   The title, text and action row come from .ui-cta in ui.css. Tokens only. */
+.project-band {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  border-radius: var(--radius-xl);
+}
+
+.project-band__text {
+  max-width: 56ch;
+  margin: var(--space-2) 0 0;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.project-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.project-panel__note {
+  margin: var(--space-3) 0 0;
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+.project-panel__heading {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.project-routes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-route__title {
+  font-size: var(--text-h3);
+}
+
+@media (min-width: 768px) {
+  .project-routes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

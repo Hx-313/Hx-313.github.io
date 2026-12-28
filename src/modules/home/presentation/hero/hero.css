@@ -408,9 +408,19 @@
 
 /* Phone: tighter stack, so the name line does not push the buttons off the opening screen. */
 @media (max-width: 767px) {
-  .hero { padding-top: var(--space-6); }
-  .hero-stage { gap: var(--space-10) var(--space-6); }
-  .hero-content { gap: var(--space-5); }
+  /* The claim and the first button come first on a small screen, so the crew are smaller here. */
+  .hero { padding-top: var(--space-5); }
+  .hero-stage { gap: var(--space-6) var(--space-10); }
+  .hero-crew__mascot { width: clamp(76px, 22vw, 96px); }
+  .hero-note { bottom: calc(-1 * var(--space-4)); font-size: 1.25rem; }
+  .hero-note__arrow { width: 32px; }
+  .hero-content { gap: var(--space-4); }
+  /* The drawings carry empty space above the ears, so the bubbles sit a little into it. */
+  .hero-bubble { bottom: calc(100% - var(--space-3)); }
+  /* Buttons straight after the claim, then the description and the numbers. Only the buttons and the
+     numbers take focus, and their order does not change. */
+  .hero-description { order: 1; font-size: var(--text-body); }
+  .hero-kpis { order: 2; }
   /* A long headline at the display size wraps to six lines on a phone. Scaling with the screen
      keeps it on four from 320px up; min() hands back to the display token at about 576px. */
   .hero-title { font-size: min(9.6vw, var(--text-display)); }

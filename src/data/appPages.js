@@ -10,6 +10,7 @@ import { assetPath } from '../shared/assetPath.js';
 // sit beside the text, `highlights` and `split` are full-width bands. Each is { kind: 'wide' | 'phones', caption,
 // items }. Files come from `npm run app-figures`; pictures showing an email, a phone number or a bill reference
 // are left out. Captions and alt text describe only what the picture shows.
+// `pitch` speaks to a business that wants something similar; it fills the call to action under the highlights.
 // Optional: `seoTitle` (search-intent page title), `languages`, `pricing` and `role` (their glance rows hide
 // when absent), `featured` + `proof` (the featured card on /projects).
 
@@ -31,6 +32,8 @@ export const appPages = [
     proof: ['Custom document engines', 'XLSX + Word editor · v2'],
     summary:
       'Read PDF, Word, Excel and PowerPoint files on Android, turn photos and scans into PDFs, and edit spreadsheets and Word documents in one app.',
+    pitch:
+      'Need file viewing, PDF export or spreadsheet editing inside your own product? I can build it in, or ship it as an app of its own.',
     description:
       'A document reader and editor for Android. Open PDF, Word (DOC/DOCX), Excel (XLS/XLSX/CSV), PowerPoint (PPT/PPTX), EPUB, HTML, Markdown, JSON and text files in one place, listen to EPUB books read aloud, and turn images, scans and Word files into PDFs you can lock with a password. Version 2 adds a full spreadsheet editor with formulas, formatting and multiple sheets, plus a basic Word editor.',
     overview: [
@@ -125,6 +128,8 @@ export const appPages = [
     tone: 'aqua',
     summary:
       'An offline expense tracker and money manager: income, spending, subscriptions, loans and cheques across accounts and currencies, no sign-up.',
+    pitch:
+      'Need budgets, invoices or cash tracking for your customers or your team? I can build a money app that keeps working without a connection.',
     description:
       'An offline money manager for personal and business finances. Record income and expenses by category, move money between accounts, keep as many accounts as you need in different currencies, and track subscriptions, money lent or borrowed, cheques issued or received and savings goals, then review reports, invoices and statements. Your records stay on your phone, with local backup and restore and no sign-up.',
     overview: [
@@ -217,6 +222,8 @@ export const appPages = [
     tone: 'sky',
     summary:
       'Speak, type or snap a photo to translate between many languages, hear the result read aloud and hold two-way conversations, online or offline.',
+    pitch:
+      'Need voice, camera or chat features in more than one language? I can build them into your product, or as an app of its own.',
     description:
       'A voice and camera translator for everyday conversations. Speak or type a phrase and hear it in another language, translate a two-way conversation, snap a photo to translate the text in it, ask questions in an AI chat, and copy or share any result. It works online and offline, and keeps a history of your translations.',
     overview: [
@@ -311,6 +318,8 @@ export const appPages = [
     tone: 'mint',
     summary:
       'Read and listen to the Quran with translation, check prayer times and the Qibla, and plan Ramadan, in one Islamic app with 10K+ downloads.',
+    pitch:
+      'Planning an app people open every day, with audio, reminders and location features? I can take it from first screen to both stores.',
     description:
       'An all-in-one Islamic companion: read the Quran with translation and audio recitation, including 15- and 16-line formats that work offline; check prayer times with a countdown to the next prayer; follow the Ramadan sehri and iftar calendar and track missed fasts; find the Qibla live; and read six Hadith books and Masnoon duas, with a tasbih counter and bookmarks. Available on Android and iOS, with 10K+ downloads.',
     overview: [
@@ -378,6 +387,8 @@ export const appPages = [
     tone: 'peach',
     summary:
       'Keep each pet’s health records, vaccines, medicines, routines and reminders in one offline app, for dogs, cats and multi-pet homes.',
+    pitch:
+      'Need records, reminders and reports for your clients, whether that is a clinic, a shop or a service? I can build it around how you work.',
     description:
       'An offline pet care app for homes with one pet or many. Give each pet a profile with photos, weight history, vaccines, medicines, symptom notes and a gallery; plan daily routines and activities such as feeding, walks, playtime and grooming; set reminders; keep a list of vets; and export health reports as PDFs. Everything stays on your phone, with local backup.',
     overview: [
@@ -441,6 +452,8 @@ export const appPages = [
     tone: 'yellow',
     summary:
       'Scan any QR code or barcode, act on it in one tap, and create your own codes. Works offline on Android, with 10K+ Google Play downloads.',
+    pitch:
+      'Need scanning for stock, tickets, payments or check-in? I can build it into your product, or as an app your staff carry.',
     description:
       'A QR code and barcode scanner and generator for Android. Scan with your camera or from a picture in your gallery, then take the right next step: open a link, join a Wi-Fi network, write an email or text, call a number, save a contact or add a calendar event. Batch-scan and export to a CSV file, revisit your scan history, and create your own QR codes and barcodes. Works offline and keeps scans on your phone. Free with ads, with 10K+ downloads.',
     overview: [
@@ -513,6 +526,8 @@ export const appPages = [
     tone: 'peach',
     summary:
       'A calm nutrition and daily health tracker for Android and iOS: meals, water, movement and the small daily choices that add up.',
+    pitch:
+      'Planning a health, fitness or coaching app? I can build the daily tracking your members come back to.',
     description:
       'A calm nutrition companion for meals, hydration, movement and the small daily choices that add up, on Android and iOS.',
     overview: [
@@ -581,6 +596,8 @@ export const appPages = [
     tone: 'lime',
     summary:
       'Little steps, brighter days: habits, tasks, time, health, money, relationships and goals in one calm app, cheered on by two friendly mascots.',
+    pitch:
+      'Planning an app that keeps people coming back each day? I can build the goals, streaks and reminders around your idea.',
     description:
       'A personal-growth companion with eight colour-coded areas: tasks, new habits, time, habits to cut back on, health, finances, relationships and goals. Progress is celebrated, never shamed, and records stay on your phone.',
     overview: [
@@ -667,6 +684,8 @@ export const appPages = [
     tone: 'peach',
     summary:
       'A one-tap VPN for private browsing: smart server choice, free daily time and a Pro plan, with no sign-up form.',
+    pitch:
+      'Planning a subscription app with a free plan and a paid one? I can build the app and the upgrade path that pays for it.',
     description:
       'A simple VPN that keeps your connection private on any network. Connect with one tap, let Smart route pick the best location, use free daily time or upgrade to Pro, and move your account to a new phone with a QR code.',
     overview: [
@@ -735,6 +754,8 @@ export const appPages = [
     tone: 'mint',
     summary:
       'A law-firm companion for Android: cases, hearings, clients, tasks, billing and team chat in one place, with hearing reminders that never slip.',
+    pitch:
+      'Running a practice, an agency or a field team on spreadsheets and chat? I can build one app for your clients, tasks and billing.',
     description:
       'An Android app for law firms. Case files, court hearings, clients, documents, tasks, billing and team messages live together, so lawyers and staff work from the same up-to-date picture, in the office or at court.',
     overview: [

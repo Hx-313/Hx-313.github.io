@@ -57,9 +57,8 @@ export const packageLinks = Object.freeze({
   }),
 });
 
-// Privacy policies of the services named on /privacy/.
+// Privacy policy of the host named on /privacy/.
 export const privacyLinks = Object.freeze({
-  plerdy: 'https://www.plerdy.com/privacy-policy/',
   cloudflare: 'https://www.cloudflare.com/privacypolicy/',
 });
 

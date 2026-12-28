@@ -277,3 +277,8 @@
     padding: var(--space-3);
   }
 }
+
+/* Phones: the four layers first, their tools behind one button (src/shared/ui/PhoneFold.jsx). */
+@media (max-width: 767px) and (scripting: enabled) {
+  .build-inner[data-open='false'] .build-layer__tools { display: none; }
+}

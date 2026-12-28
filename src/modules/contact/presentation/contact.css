@@ -150,7 +150,7 @@
 .contact-field__hint {
   color: var(--on-surface-muted);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
@@ -566,4 +566,9 @@ a.contact-route:active {
   a.contact-route:hover {
     transform: none;
   }
+}
+
+/* Phones: less air above the title on the page of its own; the home page chapter keeps its spacing. */
+@media (max-width: 767px) {
+  .ui-page > .contact .contact-inner { padding-top: var(--space-8); border-top: 0; }
 }

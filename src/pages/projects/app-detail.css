@@ -508,35 +508,6 @@
   flex: 1;
 }
 
-.app-cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-6);
-  padding: clamp(var(--space-6), 3vw, var(--space-8));
-  border: var(--stroke) solid var(--outline);
-  border-radius: var(--radius-xl);
-  background: var(--surface-raised);
-  box-shadow: var(--lift-card);
-}
-
-.app-cta__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-black);
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.app-cta__text {
-  max-width: 52ch;
-  margin: var(--space-2) 0 0;
-  color: var(--on-surface-muted);
-  line-height: 1.55;
-}
-
 /* ── Breakpoints ───────────────────────────────────── */
 @media (min-width: 700px) {
   .app-highlights,
@@ -586,4 +557,15 @@
   .app-highlights {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* Phones: less air above the title. */
+@media (max-width: 767px) {
+  .app__inner { padding-top: var(--space-4); }
+  .app__back { margin-bottom: calc(-1 * var(--space-6)); }
+
+  /* The store button leads the card, ahead of the picture. It holds the card's only links, so focus order is unchanged. */
+  .app-hero__panel { display: contents; }
+  .app-hero__actions { order: -1; margin-top: 0; }
+  .app-hero__actions > * { flex: 1 1 100%; }
 }

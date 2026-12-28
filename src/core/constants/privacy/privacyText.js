@@ -31,8 +31,8 @@ export const PRIVACY_TEXT = Object.freeze({
       id: 'analytics',
       title: 'Analytics, only if you accept',
       paragraphs: Object.freeze([
-        'I use Plerdy to see which parts of the site work and which don’t. Until you accept, its code does not load and it receives nothing.',
-        'If you accept, Plerdy processes this for me:',
+        'I use an analytics service to see which parts of the site work and which don’t. Until you accept, its code does not load and it receives nothing.',
+        'If you accept, the service processes this for me:',
       ]),
       list: Object.freeze([
         'the pages you open, and where you click, move and scroll',
@@ -40,7 +40,6 @@ export const PRIVACY_TEXT = Object.freeze({
         'your IP address, browser and screen size, and the site or campaign that brought you here',
         'an ID worked out from your browser and device details and saved in your browser, so a return visit is recognised',
       ]),
-      link: Object.freeze({ label: 'Plerdy’s privacy policy', href: privacyLinks.plerdy }),
     }),
     Object.freeze({
       id: 'browser',
@@ -48,7 +47,7 @@ export const PRIVACY_TEXT = Object.freeze({
       list: Object.freeze([
         'Your analytics choice, so you are not asked on every page.',
         'Where you left off in the Welcome Center, until you close the tab.',
-        'Plerdy’s own cookies and storage, only if you accepted. Turning analytics off removes them.',
+        'Analytics cookies and storage, only if you accepted. Turning analytics off removes them.',
       ]),
     }),
     Object.freeze({

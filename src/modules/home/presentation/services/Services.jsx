@@ -1,8 +1,13 @@
 import { useRef, useState } from 'react';
 import { SERVICES_TEXT } from '../../../../core/constants/services/servicesText.js';
+import { UI_TEXT } from '../../../../core/constants/ui/uiText.js';
 import { CONTACT_FORM_ID, CONTACT_PREFILL_EVENT } from '../../../contact/domain/contactData.js';
 import ChapterHeader from '../../../../shared/ui/ChapterHeader.jsx';
+import { PhoneFoldButton, usePhoneFold } from '../../../../shared/ui/PhoneFold.jsx';
 import './services.css';
+
+// Notes a phone shows before the button; one switch for all three tabs.
+const PHONE_NOTES = 2;
 
 // Sticky-note presentation: pastel tone, tilt and vertical stagger cycle by position.
 const NOTE_TONES = ['lime', 'sky', 'pink', 'yellow', 'mint'];
@@ -87,6 +92,7 @@ function NotePreview({ preview }) {
 export default function Services() {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const tabRefs = useRef([]);
+  const notesFold = usePhoneFold('services-notes', PHONE_NOTES);
   const { tabs } = SERVICES_TEXT;
   const activeTab = tabs[activeTabIndex];
 
@@ -155,7 +161,7 @@ export default function Services() {
                 hidden={!isActive}
                 tabIndex={0}
               >
-                <ul className="capabilities-notes" aria-label={`${tab.label} ${SERVICES_TEXT.aria.panelPrefix}`}>
+                <ul className="capabilities-notes" aria-label={`${tab.label} ${SERVICES_TEXT.aria.panelPrefix}`} {...notesFold.fold} id={`services-notes-${tab.id}`}>
                   {tab.items.map((service, noteIndex) => {
                     const hasPreview = Boolean(service.preview);
                     const isCompare = service.preview?.kind === 'compare';
@@ -202,6 +208,9 @@ export default function Services() {
                     );
                   })}
                 </ul>
+                {tab.items.length > PHONE_NOTES ? (
+                  <PhoneFoldButton {...notesFold.button} controls={`services-notes-${tab.id}`} more={UI_TEXT.phoneFold.services(tab.items.length - PHONE_NOTES)} />
+                ) : null}
               </div>
             );
           })}

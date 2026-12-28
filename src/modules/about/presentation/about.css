@@ -167,3 +167,15 @@
     gap: var(--space-12);
   }
 }
+
+/* Phones: less air above the title on the page of its own; the home page chapter keeps its spacing. */
+@media (max-width: 767px) {
+  .ui-page > .about { padding-top: var(--space-8); }
+}
+
+/* Phones, home page only: the first paragraph, then the rest and the numbers behind a button. The same
+   numbers are already in the hero (src/shared/ui/PhoneFold.jsx). */
+@media (max-width: 767px) and (scripting: enabled) {
+  .about-grid[data-open='false'] .about-copy__more,
+  .about-grid[data-open='false'] > .about-stats { display: none; }
+}
