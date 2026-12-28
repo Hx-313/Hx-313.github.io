@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
+import { PROJECT_CTA_TEXT } from '../../core/constants/projects/projectCtaText.js';
 import { WOS_TEXT } from '../../core/constants/projects/wosText.js';
+import { phoneSrcSet } from '../../shared/phoneSrcSet.js';
+import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
+import { ProjectCtaBand, ProjectCtaPanel, StartLink } from './ProjectCta.jsx';
 import './wos.css';
+
+const { system: ctaText } = PROJECT_CTA_TEXT;
 
 const DECISION_TONES = ['lime', 'sky', 'pink', 'yellow'];
 
@@ -37,10 +43,17 @@ export default function WosCaseStudy() {
               </div>
             ))}
           </dl>
+          <div className="ui-cta__actions">
+            <StartLink request={ctaText.request}>{ctaText.hero}</StartLink>
+            <Button href={hero.live.href} external variant="outline" trailing="↗" aria-label={`${hero.live.label} (${hero.live.aria})`}>
+              {hero.live.label}
+            </Button>
+          </div>
         </div>
         <div className="wos-hero-image-wrap">
           <img
             src={hero.image.src}
+            {...phoneSrcSet(hero.image.src, hero.image.width)}
             alt={hero.image.alt}
             className="wos-hero-image"
             width={hero.image.width}
@@ -174,6 +187,13 @@ export default function WosCaseStudy() {
         </div>
       </section>
 
+      {/* Offer, right after the results */}
+      <div className="wos-section">
+        <div className="wos-section-inner">
+          <ProjectCtaBand tone="coral" heading={ctaText.bandHeading} text={ctaText.bandText} startLabel={ctaText.start} request={ctaText.request} />
+        </div>
+      </div>
+
       {/* Live product */}
       <section className="wos-section wos-live" aria-labelledby="wos-live-heading">
         <div className="wos-section-inner">
@@ -197,21 +217,11 @@ export default function WosCaseStudy() {
       </section>
 
       {/* CTA */}
-      <section className="wos-section wos-cta" aria-labelledby="wos-cta-heading">
-        <div className="wos-section-inner wos-cta-inner">
-          <h2 id="wos-cta-heading" className="wos-cta-heading">{cta.heading}</h2>
-          <p className="wos-cta-body">{cta.body}</p>
-          <div className="wos-cta-actions">
-            <Link to={cta.primary.href} className="ui-button ui-button--glossy ui-button--md">
-              <span className="ui-button__label">{cta.primary.label}</span>
-              <span className="ui-button__trailing" aria-hidden="true">↗</span>
-            </Link>
-            <Link to={cta.secondary.href} className="ui-button ui-button--outline ui-button--md">
-              <span className="ui-button__label">{cta.secondary.label}</span>
-            </Link>
-          </div>
+      <div className="wos-section wos-cta">
+        <div className="wos-section-inner">
+          <ProjectCtaPanel heading={cta.heading} text={cta.body} startLabel={ctaText.start} request={ctaText.request} routeIds={['systems', 'mobile', 'rescue']} />
         </div>
-      </section>
+      </div>
     </article>
   );
 }

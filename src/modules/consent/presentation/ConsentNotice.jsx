@@ -4,6 +4,7 @@ import { CONSENT_TEXT } from '../../../core/constants/privacy/consentText.js';
 import Button from '../../../shared/ui/Button.jsx';
 import { DENIED, GRANTED, saveConsent } from '../domain/consent.js';
 import { useConsent } from '../application/useConsent.js';
+import IsoChart from './IsoChart.jsx';
 import './consent.css';
 
 /**
@@ -32,10 +33,13 @@ export default function ConsentNotice() {
   const { aria, text, link, accept, decline } = CONSENT_TEXT.notice;
 
   return (
-    <section className="consent-notice" aria-label={aria}>
-      <p className="consent-notice__text">
-        {text} <Link className="consent-notice__link" to={link.href}>{link.label}</Link>
-      </p>
+    <section className="consent-block consent-notice" aria-label={aria}>
+      <div className="consent-notice__body">
+        <IsoChart />
+        <p className="consent-notice__text">
+          {text} <Link className="consent-notice__link" to={link.href}>{link.label}</Link>
+        </p>
+      </div>
       <div className="consent-notice__actions">
         <Button onClick={() => saveConsent(DENIED)}>{decline}</Button>
         <Button onClick={() => saveConsent(GRANTED)}>{accept}</Button>

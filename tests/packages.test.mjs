@@ -88,16 +88,24 @@ test('PackageDetailPage: install pill, live stats, sections, schemas, copy from 
   assert.match(jsx, /getUTCDate\(\)/, 'dates are formatted deterministically for SSR');
   assert.match(jsx, /<table className="pkg-table">[\s\S]*?<th scope="col">[\s\S]*?<th scope="row">/, 'platform support is a real table');
   assert.match(jsx, /<dl className="pkg-faq">/);
-  assert.match(jsx, /<Link to=\{cta\.href\} className="ui-button ui-button--glossy ui-button--md">/);
+  assert.match(jsx, /<StartLink request=\{request\}>/, 'the hero offers the integration work');
   for (const key of ['problem', 'features', 'quickStart', 'useCases', 'platforms', 'faq', 'related']) assert.match(jsx, new RegExp(`sections\\.${key}\\b`));
   assert.ok(!/style=\{\{/.test(jsx), 'no inline styles');
   assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy in JSX');
   assert.ok(!/'Supported'|'Install'|'Copy'/.test(jsx), 'labels come from PACKAGES_TEXT');
   assert.equal(PACKAGES_TEXT.chapter.index, '02');
   assert.equal(PACKAGES_TEXT.install.command('x'), 'flutter pub add x');
-  assert.equal(PACKAGES_TEXT.cta.href, '/contact/');
   noRefs(read('src/pages/projects/package-detail.css'), 'package-detail.css');
   assert.match(read('src/pages/projects/package-detail.css'), /\.pkg-table-wrap \{[\s\S]*?overflow-x: auto/, 'the table scrolls at 375px');
+});
+
+test('only the notifications package leads with its how-to guide', async () => {
+  const { findGuide } = await import('../src/data/guides.js');
+  assert.deepEqual(packages.filter((p) => p.leadGuide).map((p) => p.id), ['flutter_local_smart_notifications']);
+  const { leadGuide, id } = findPackage('flutter_local_smart_notifications');
+  assert.equal(findGuide(leadGuide.slug).pubName, id);
+  const jsx = read('src/pages/projects/PackageDetailPage.jsx');
+  assert.ok(jsx.indexOf('pkg-lead-guide') < jsx.indexOf('className="pkg-facts"'), 'it sits near the top');
 });
 
 test('schemas describe packages as SoftwareSourceCode with a FAQPage', async () => {

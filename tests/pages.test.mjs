@@ -99,7 +99,7 @@ test('project detail route: apps and packages get full pages, WOS its case study
   assert.match(wos, /<Card key=\{id\} variant="outlined" className="wos-arch-card">/);
   assert.match(wos, /<Card key=\{id\} variant="filled" tone=\{DECISION_TONES\[index % DECISION_TONES\.length\]\} className="wos-decision-card">/);
   assert.match(wos, /<Card key=\{id\} variant="outlined" className="wos-client-card">/);
-  assert.match(wos, /<Link to=\{cta\.primary\.href\} className="ui-button ui-button--glossy ui-button--md">/);
+  assert.match(wos, /<StartLink request=\{ctaText\.request\}>/);
   assert.ok(!/view live|Responsibilities on this project|Project navigation|↗ Live/.test(wos), 'WOS copy comes from WOS_TEXT');
   const wosCss = read('src/pages/projects/wos.css');
   noRefs(wosCss, 'wos.css');

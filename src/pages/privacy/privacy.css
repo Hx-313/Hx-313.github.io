@@ -83,3 +83,8 @@
   outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
+
+/* Phones: less air above the title. */
+@media (max-width: 767px) {
+  .privacy { padding-top: var(--space-8); }
+}

@@ -7,6 +7,7 @@ import { showcaseProjects } from '../../data/projects.js';
 import { packages } from '../../data/packages.js';
 import { appPages } from '../../data/appPages.js';
 import ContactSection from '../../modules/contact/presentation/ContactSection.jsx';
+import { phoneSrcSet } from '../../shared/phoneSrcSet.js';
 import SEO from '../../shared/seo/SEO.jsx';
 import CopyGuard from '../../shared/guard/CopyGuard.jsx';
 import Button from '../../shared/ui/Button.jsx';
@@ -119,6 +120,7 @@ function CardMedia({ project }) {
       >
         <img
           src={project.image}
+          {...phoneSrcSet(project.image, project.imageWidth)}
           alt={project.imageAlt}
           width={project.imageWidth}
           height={project.imageHeight}
@@ -220,6 +222,7 @@ export default function ProjectsPage() {
             <div className="ui-card__media archive-featured__media" data-guard-media data-watermark={guard.watermark}>
               <img
                 src={featured.image}
+                {...phoneSrcSet(featured.image, featured.imageWidth)}
                 alt={featured.imageAlt}
                 width={featured.imageWidth}
                 height={featured.imageHeight}
