@@ -6,9 +6,15 @@ import { SOLUTIONS_TEXT } from '../src/core/constants/solutions/solutionsText.js
 
 const read = (p) => readFileSync(resolve(p), 'utf8');
 
-test('SOLUTIONS_TEXT lists six numbered domains', () => {
+test('SOLUTIONS_TEXT lists the three numbered domains with shipped work behind them', () => {
   assert.equal(SOLUTIONS_TEXT.chapter.index, '04');
-  assert.deepEqual(SOLUTIONS_TEXT.items.map((d) => d.number), ['01', '02', '03', '04', '05', '06']);
+  // Trimmed from six (owner, 2026-12-23): events, university and civic work had no shipped project.
+  assert.deepEqual(SOLUTIONS_TEXT.items.map((d) => d.number), ['01', '02', '03']);
+  assert.deepEqual(SOLUTIONS_TEXT.items.map((d) => d.title), [
+    'Restaurant & commerce',
+    'Business operations',
+    'Codebase rescue',
+  ]);
   for (const domain of SOLUTIONS_TEXT.items) {
     assert.ok(domain.title && domain.description && domain.tags, `${domain.number} is complete`);
     assert.ok(Object.isFrozen(domain));

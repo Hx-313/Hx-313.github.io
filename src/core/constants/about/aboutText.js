@@ -25,6 +25,9 @@ export const ABOUT_TEXT = Object.freeze({
 
   paragraphs: Object.freeze([
     "I'm a mobile application developer specializing in Flutter for Android and iOS, alongside native Android (Kotlin & Java) and Node.js backends. I partner with startups and software agencies to ship production apps, APIs, and operational dashboards — or step in to stabilize and scale existing codebases.",
+    // Commercial context, kept to two sentences and to this section only (owner, 2026-12-23):
+    // it explains how I read operational problems, and it belongs nowhere else on the site.
+    'Alongside engineering, I spent four years operating eight international e-commerce brands across the US, UK, Australia, and UAE, past $100K in revenue. Running real margins, conversion funnels, and day-to-day operations myself is why I design software around operational friction rather than feature checklists.',
   ]),
 
   featured: Object.freeze({

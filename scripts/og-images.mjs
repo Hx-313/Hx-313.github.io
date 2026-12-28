@@ -31,7 +31,6 @@ const paths = [...pages(DIST)]
 
 const browser = await chromium.launch({ channel: process.env.OG_BROWSER ?? 'msedge' });
 const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await context.addInitScript(() => localStorage.setItem('portfolio-theme', 'dark'));
 // Serve dist/ from disk; let Google Fonts through so the card uses the site's typefaces.
 await context.route(`${ORIGIN}/**`, async (route) => {
   let path = decodeURIComponent(new URL(route.request().url()).pathname);

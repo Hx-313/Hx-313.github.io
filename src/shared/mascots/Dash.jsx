@@ -113,7 +113,7 @@ export default function Dash({ expression = 'idle', pose, size = 160, label, ani
             <rect x="80" y="85" width="160" height="135" rx="55" fill={white} stroke={T.shellLine} strokeWidth="3" />
             <path d="M 115,95 Q 160,88 205,95" stroke={T.shell} strokeWidth="3.5" strokeLinecap="round" opacity="0.9" />
             <rect x="98" y="105" width="124" height="96" rx="34" fill={T.screen} stroke={T.armorDeep} strokeWidth="2" />
-            <Eyes expression={face} glow={glow} />
+            <g className="mascot-gaze"><Eyes expression={face} glow={glow} /></g>
 
             {/* Torso with the HX313 badge */}
             <rect x="145" y="218" width="30" height="12" rx="4" fill={T.armor} />

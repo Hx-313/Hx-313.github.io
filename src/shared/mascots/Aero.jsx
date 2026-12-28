@@ -141,7 +141,7 @@ export default function Aero({ expression = 'idle', pose, size = 160, label, ani
             <circle cx="160" cy="176" r="95" stroke={T.accent} strokeWidth="1" strokeDasharray="40 10" opacity="0.4" />
             <ellipse cx="160" cy="172" rx="76" ry="56" fill={visor} stroke={T.armorDeep} strokeWidth="3" />
             <path d="M 104,138 Q 160,122 216,138" stroke={T.shell} strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
-            <Eyes expression={face} glow={glow} />
+            <g className="mascot-gaze"><Eyes expression={face} glow={glow} /></g>
 
             {/* Hx313 insignia */}
             <g transform="translate(160, 248)">

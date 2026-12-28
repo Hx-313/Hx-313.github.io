@@ -1,6 +1,6 @@
 # Hafiz Ali Abdullah
 
-> Flutter developer and mobile application developer. I build production apps for Android and iOS, plus the Node.js backend, integrations, and dashboards a product needs.
+> Flutter developer and mobile application developer. I build production apps for Android and iOS, plus the Node.js backend, integrations, and dashboards a product needs, including restaurant ordering and ePOS software running in 30+ restaurants across three countries.
 
 ## Planning an app? Hire Hafiz Ali Abdullah
 

@@ -14,8 +14,6 @@ function block(selector) {
 }
 
 const root = block(':root');
-const dark = { ...root, ...block(":root[data-theme='dark']") };
-const light = root;
 
 function hex(vars, name) {
   let value = vars[name];
@@ -41,7 +39,7 @@ test('v2 reference palette matches the approved direction', () => {
   assert.match(tokensCss, /--ref-night-raised:\s*#181928;/);
   assert.match(tokensCss, /--ref-blue:\s*#1F3DFF;/);
   assert.match(tokensCss, /--ref-brand:\s*#0F352E;/, 'brand green stays the primary color');
-  assert.match(tokensCss, /--primary:\s*var\(--ref-brand\);/);
+  assert.match(tokensCss, /--brand-plate:\s*var\(--ref-brand-lo\);/);
   for (const [name, value] of Object.entries({ lime: 'D4F27A', yellow: 'F9D35C', pink: 'F7A6C8', sky: 'A9CCF7', mint: '9FE3C1' })) {
     assert.match(tokensCss, new RegExp(`--ref-${name}:\\s*#${value};`));
   }
@@ -53,13 +51,19 @@ test('v2 reference palette matches the approved direction', () => {
   assert.match(tokensCss, /--glossy-bg:\s*radial-gradient\(130% 120% at 50% 0%/);
 });
 
-test('dark roles are identical for explicit dark and system-dark', () => {
-  const media = tokensCss.slice(tokensCss.indexOf('@media (prefers-color-scheme: dark)'));
-  const systemDark = Object.fromEntries([...media.slice(0, media.indexOf('}')).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
-  assert.deepEqual(systemDark, block(":root[data-theme='dark']"), 'keep both dark blocks in sync');
+test('the site is dark only: one set of colours, no switch, no stored choice (owner, 2026-12-28)', () => {
+  const read = (p) => readFileSync(resolve(p), 'utf8');
+  assert.match(tokensCss, /:root \{\s*color-scheme: dark;/, 'form controls and scrollbars are dark too');
+  assert.match(tokensCss, /--surface:\s*var\(--ref-night\);/);
+  assert.match(tokensCss, /--on-surface:\s*var\(--ref-bone\);/);
+  assert.doesNotMatch(tokensCss, /data-theme|prefers-color-scheme/);
+  for (const file of ['src/shared/theme/useTheme.js', 'src/shared/theme/ThemeToggle.jsx']) assert.equal(existsSync(resolve(file)), false, `${file} is retired`);
+  for (const file of ['index.html', 'src/app/Layout.jsx', 'src/modules/home/presentation/header/SiteHeader.jsx', 'src/modules/home/presentation/header/header.css', 'src/core/constants/navigation/headerText.js', 'src/shared/background/AmbientBackground.jsx']) {
+    assert.doesNotMatch(read(file), /data-theme|portfolio-theme|prefers-color-scheme|theme-?toggle|setTheme/i, `${file} has no theme switching left`);
+  }
 });
 
-test('every text/background role pair passes 4.5:1 in both themes', () => {
+test('every text/background role pair passes 4.5:1', () => {
   const pairs = [
     ['--on-surface', '--surface'],
     ['--on-surface', '--surface-raised'],
@@ -80,26 +84,18 @@ test('every text/background role pair passes 4.5:1 in both themes', () => {
     ...['--pastel-lime', '--pastel-yellow', '--pastel-pink', '--pastel-sky', '--pastel-mint', '--pastel-periwinkle', '--pastel-peach', '--pastel-aqua', '--pastel-coral']
       .flatMap((pastel) => [['--on-pastel', pastel], ['--on-pastel-muted', pastel]]),
   ];
-  for (const [themeName, vars] of [['light', light], ['dark', dark]]) {
-    for (const [fg, bg] of pairs) {
-      const ratio = contrast(hex(vars, fg), hex(vars, bg));
-      assert.ok(ratio >= 4.5, `${themeName}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
-    }
+  for (const [fg, bg] of pairs) {
+    const ratio = contrast(hex(root, fg), hex(root, bg));
+    assert.ok(ratio >= 4.5, `${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
   }
   assert.ok(contrast('#FFFFFF', hex(root, '--ref-brand-hi')) >= 4.5, 'white on the light end of the glossy pill');
 });
 
-test('theme-color meta stays in sync with the theme hook', () => {
-  const useThemeJs = readFileSync(resolve('src/shared/theme/useTheme.js'), 'utf8');
+test('the browser is told the page is dark before any CSS loads', () => {
   const indexHtml = readFileSync(resolve('index.html'), 'utf8');
-  assert.match(useThemeJs, /meta\[name="theme-color"\]/);
-  // Dark is the default theme: the static value is the dark page background, and the hook keeps it in
-  // step from the live --surface token (the retired --color-background alias resolved to nothing).
   assert.match(indexHtml, /<meta name="theme-color" content="#0F0F1A"/);
-  assert.match(indexHtml, /<html lang="en" data-theme="dark">/);
-  assert.ok(useThemeJs.includes("getPropertyValue('--surface')"), 'theme-color follows the page background token');
-  assert.ok(!useThemeJs.includes('--color-background'), 'no retired alias');
-  assert.match(readFileSync(resolve('src/shared/theme/tokens.css'), 'utf8'), /--ref-night:\s*#0F0F1A;/i);
+  assert.match(indexHtml, /<meta name="color-scheme" content="dark"/, 'no white flash while the page loads');
+  assert.match(tokensCss, /--ref-night:\s*#0F0F1A;/i);
   assert.match(readFileSync(resolve('public/site.webmanifest'), 'utf8'), /"theme_color": "#0F0F1A"/);
 });
 

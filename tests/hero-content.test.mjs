@@ -9,8 +9,10 @@ const read = (p) => readFileSync(resolve(p), 'utf-8');
 test('HeroContent presents the approved punchline and conversion paths, primary CTA first', () => {
   const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
 
-  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps that');
-  assert.equal(HERO_TEXT.title.highlight, 'hold together.');
+  assert.equal(HERO_TEXT.title.prefix, 'I build mobile apps and commerce software that hold up under');
+  assert.equal(HERO_TEXT.title.highlight, 'real use.');
+  assert.equal(HERO_TEXT.title.combined, `${HERO_TEXT.title.prefix} ${HERO_TEXT.title.highlight}`);
+  assert.equal(HERO_TEXT.title.highlight.split(' ').length, 2, 'two words, so each gets its own colour');
   assert.equal(HERO_TEXT.actions.seeWork, 'See My Work');
   assert.equal(HERO_TEXT.actions.letPlan, "Let's Work Together");
 
@@ -66,7 +68,11 @@ test('hero.css follows the theme, uses tokens only, and animates transform/opaci
   assert.ok(!/heroArcTextSweep|heroMarqueeSweep|hero-globe|mask-image|filter:\s*blur/.test(css), 'v1 hero effects removed');
   assert.match(css, /\.hero-title__mark\s*\{[\s\S]*?background:\s*var\(--pastel-lime\)/, 'Lime pill highlight');
   assert.match(css, /\.hero-crew__button:focus-visible\s*\{[\s\S]*?outline:/, 'Visible focus on the crew button');
-  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*grid-template-areas: 'dash content aero'/, 'Crew flanks the headline on desktop');
+  // Desktop: the headline spans the stage; the crew flank the description, buttons and numbers below it.
+  const desktop = css.slice(css.indexOf('@media (min-width: 1024px)'));
+  assert.match(desktop, /grid-template-areas:[\s\S]*?'title title title'[\s\S]*?'dash description aero'[\s\S]*?'dash actions aero'[\s\S]*?'dash kpis aero'/, 'Headline full width, crew flank the rows below');
+  assert.match(desktop, /\.hero-content \{ display: contents; \}/, 'Content children sit on the stage grid');
+  assert.match(desktop, /\.hero-title \{ grid-area: title; max-width: none; \}/, 'Headline is not capped to a narrow column');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   const keyframes = css.match(/@keyframes[\s\S]*?\}\s*\}/g) ?? [];
   for (const block of keyframes) {
@@ -101,7 +107,11 @@ test('the hero says who is speaking and backs the claim with key numbers', async
   const css = read('src/modules/home/presentation/hero/hero.css');
 
   assert.equal(HERO_TEXT.intro.name, ABOUT_TEXT.credit.name, 'one source for the name');
-  assert.deepEqual(HERO_TEXT.kpis.slice(0, 3), [...ABOUT_TEXT.stats], 'hero numbers are the About stats, so they cannot disagree');
+  assert.deepEqual(
+    HERO_TEXT.kpis.slice(0, 3).map((kpi) => [kpi.id, kpi.label, kpi.value]),
+    ABOUT_TEXT.stats.map((stat) => [stat.id, stat.label, stat.value]),
+    'hero numbers are the About stats, so they cannot disagree',
+  );
   const packageCount = (read('src/data/packages.js').match(/^\s+kind: 'package',/gm) || []).length;
   assert.equal(Number(HERO_TEXT.kpis.find((kpi) => kpi.id === 'packages').value), packageCount, 'package count matches packages.js');
 
@@ -112,6 +122,31 @@ test('the hero says who is speaking and backs the claim with key numbers', async
   assert.match(content, /HERO_TEXT\.kpis\.map/);
   assert.match(css, /\.hero-kpis \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, '2×2 on phones');
   assert.match(css, /@media \(min-width: 600px\) \{\s*\.hero-kpis \{\s*grid-template-columns: repeat\(4/, 'one row from 600px');
+});
+
+test('every hero number links to the work that proves it (owner, 2026-12-23)', async () => {
+  const { siteLinks } = await import('../src/core/constants/links.js');
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+
+  for (const kpi of HERO_TEXT.kpis) {
+    assert.ok(kpi.href, `${kpi.id} carries a receipt link`);
+    assert.ok(kpi.href.startsWith('/') || kpi.external, `${kpi.id} marks an off-site receipt as external`);
+  }
+  assert.equal(HERO_TEXT.kpis.find((kpi) => kpi.id === 'systems').href, '/projects/wos/');
+  assert.equal(HERO_TEXT.kpis.find((kpi) => kpi.id === 'packages').href, siteLinks.github);
+
+  assert.match(content, /className="hero-kpi__link"\s+href=\{kpi\.href\}/);
+  assert.match(content, /target=\{kpi\.external \? '_blank' : undefined\}/);
+  assert.match(content, /rel=\{kpi\.external \? 'noopener noreferrer' : undefined\}/);
+  assert.match(content, /HERO_TEXT\.aria\.kpiEvidence/, 'the link says where it goes, from constants');
+
+  assert.match(css, /\.hero-kpi \{\s*position: relative;/, 'the tile anchors the link');
+  // The link's own box must be the tile, not an ::after overlay: the QA script measures the
+  // element, so an overlay leaves it a 75×16 target and fails the 44px rule (2026-12-10).
+  assert.match(css, /\.hero-kpi__link \{\s*position: absolute;\s*inset: 0;/, 'the link is the whole tile');
+  assert.ok(!/\.hero-kpi__link::after/.test(css), 'no pseudo-element overlay');
+  assert.match(css, /\.hero-kpi:has\(\.hero-kpi__link:focus-visible\) \{[\s\S]*?var\(--focus-ring\)/, 'visible focus');
 });
 
 test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibly', async () => {
@@ -165,4 +200,35 @@ test('Dash and Aero introduce the owner in speech bubbles, cheaply and accessibl
   const bubbleRule = css.match(/\.hero-bubble \{[^}]*\}/)[0];
   assert.match(bubbleRule, /transition:\s*opacity[^;]*,\s*transform[^;]*;/, 'only opacity and transform move');
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*\.hero-bubble \{ transition: none; \}/);
+});
+
+test('the hero headline arrives word by word at reading pace (hero only; owner, 2026-12-23)', async () => {
+  const { wordDelays, readTime } = await import('../src/modules/home/presentation/hero/headlinePace.js');
+  const content = read('src/modules/home/presentation/hero/HeroContent.jsx');
+  const css = read('src/modules/home/presentation/hero/hero.css');
+
+  const words = HERO_TEXT.title.combined.split(' ');
+  const delays = wordDelays(words);
+  assert.equal(delays.length, words.length, 'one delay per word');
+  assert.ok(delays[0] <= 200, 'the first word shows almost at once');
+  assert.ok(delays.every((delay, i) => i === 0 || delay > delays[i - 1]), 'words arrive in order');
+  assert.ok(readTime('commerce') > readTime('I'), 'a long word holds longer than a short one');
+  assert.ok(readTime('use.') > readTime('use'), 'a full stop adds a pause');
+  const perWord = (delays.at(-1) - delays[0]) / (words.length - 1);
+  assert.ok(perWord >= 200 && perWord <= 320, `about four words a second, got ${Math.round(perWord)}ms a word`);
+  assert.ok(delays.at(-1) < 4000, 'the whole headline is up within four seconds');
+
+  assert.match(content, /wordDelays\(\[\.\.\.prefixWords, \.\.\.highlightWords\]\)/, 'timed from the copy, not literals');
+  assert.match(content, /<h1 id="hero-title" className="hero-title" aria-label=\{HERO_TEXT\.title\.combined\}>\s*<span aria-hidden="true">/, 'assistive tech reads the sentence whole');
+  assert.match(content, /className="hero-title__word" style=\{revealAt\(index\)\}/);
+  assert.match(content, /hero-title__mark--\$\{index \+ 1\} hero-title__word/, 'the highlights take part in the reveal');
+
+  const word = css.slice(css.indexOf('.hero-title__word {'), css.indexOf('@keyframes hero-word'));
+  assert.match(word, /animation: hero-word [^;]* backwards;/, 'hidden only while waiting, visible if animation is off');
+  assert.match(word, /animation-delay: var\(--word-delay, 0ms\)/);
+  assert.match(css, /@keyframes hero-word \{\s*from \{ opacity: 0; transform: translateY\([^)]+\); \}\s*\}/, 'opacity and transform only, no end state');
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.match(reduced, /\.hero-title__word \{ animation: none; \}/, 'reduced motion shows the headline at once');
+  // Every other headline stays still: the reveal class lives in the hero only.
+  assert.ok(!/hero-word|__word/.test(read('src/shared/ui/ui.css')), 'chapter titles are not animated');
 });

@@ -31,7 +31,7 @@ test('each mascot keeps only the expressions in use, with the shared names alias
   }
 });
 
-test('mascots use tokens only, one glow filter each, and read in both themes', () => {
+test('mascots use tokens only, one glow filter each', () => {
   for (const src of [dash, aero, parts]) {
     assert.doesNotMatch(src, /#[0-9a-fA-F]{3,8}\b/, 'colors come from tokens');
     assert.doesNotMatch(src, /var\(--(ithx|color)-/, 'no legacy aliases');
@@ -39,9 +39,7 @@ test('mascots use tokens only, one glow filter each, and read in both themes', (
   assert.equal((parts.match(/<filter /g) || []).length, 1, 'a single shared glow filter');
   assert.doesNotMatch(dash + aero, /<filter /, 'mascots do not define extra filters');
   assert.match(parts, /useId\(\)/, 'gradient and filter ids are unique per instance');
-  assert.match(tokens, /--mascot-accent:\s*var\(--ref-mint-deep\);/, 'light theme accent is readable on paper');
-  const dark = tokens.slice(tokens.indexOf(":root[data-theme='dark'] {"));
-  assert.match(dark, /--mascot-accent:\s*var\(--ref-cream\);/, 'dark theme keeps the v1 cream glow');
+  assert.match(tokens, /--mascot-accent:\s*var\(--ref-cream\);/, 'the v1 cream glow');
   assert.match(parts, /'aria-hidden': 'true'/);
   assert.match(parts, /role: 'img', 'aria-label': label/);
 });

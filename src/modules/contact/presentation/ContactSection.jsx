@@ -3,6 +3,7 @@ import ContactForm from './ContactForm.jsx';
 import ContactReviews from './ContactReviews.jsx';
 import { CONTACT_TEXT } from '../../../core/constants/contact/contactText.js';
 import ChapterHeader from '../../../shared/ui/ChapterHeader.jsx';
+import { CrewPerch } from '../../../shared/mascots/index.js';
 import './contact.css';
 
 // Chapter 07: one centred headline, the form on the left, the direct routes on the right.
@@ -14,6 +15,7 @@ export default function ContactSection({
   titleTag = 'h2',
   lead = CONTACT_TEXT.lead,
   className = '',
+  crew = false,
 } = {}) {
   const Title = titleTag;
   // Headings inside the chapter sit one level below the chapter title (h2 on /contact, h3 on the home page).
@@ -35,6 +37,7 @@ export default function ContactSection({
         <ContactReviews headingTag={headingTag} />
 
         <div className="contact-grid">
+          {crew && <CrewPerch who="dash" expression="pointing" className="contact-crew" />}
           <ContactForm headingTag={headingTag} />
           <ContactChannels headingTag={headingTag} />
         </div>

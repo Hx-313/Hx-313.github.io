@@ -54,10 +54,10 @@ test('colour glows drift only inside the motion budget, on transform alone', () 
   assert.doesNotMatch(css, /grid/i, 'no grid lines on the background (owner decision 2026-12-09)');
 });
 
-test('particle palette and glow colours come from the ambient tokens of each theme', () => {
+test('particle palette and glow colours come from the ambient tokens', () => {
   const tokens = read('src/shared/theme/tokens.css');
   for (const name of ['glow-a', 'glow-b', 'glow-c', 'glow-strength', 'particle-a', 'particle-b', 'particle-c', 'particle-d', 'particle-alpha']) {
-    assert.equal((tokens.match(new RegExp(`--ambient-${name}:`, 'g')) || []).length, 3, `--ambient-${name} set for light, dark and system-dark`);
+    assert.equal((tokens.match(new RegExp(`--ambient-${name}:`, 'g')) || []).length, 1, `--ambient-${name} is set once`);
   }
   assert.match(component, /--ambient-particle-\$\{name\}/);
   assert.match(component, /--ambient-particle-alpha/);

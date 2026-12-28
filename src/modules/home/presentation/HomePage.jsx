@@ -46,7 +46,7 @@ export default function HomePage() {
       </SectionReveal>
 
       <SectionReveal className="portfolio-flow-section">
-        <ContactSection />
+        <ContactSection crew />
       </SectionReveal>
 
       <WelcomeCenter />

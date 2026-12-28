@@ -225,7 +225,7 @@ export default function ProjectsPage() {
                 height={featured.imageHeight}
                 loading="eager"
                 decoding="async"
-                fetchPriority="high"
+                fetchpriority="high"
               />
             </div>
             <div className="archive-featured__copy">

@@ -205,15 +205,14 @@
 }
 
 :root {
+  color-scheme: dark;
+
   /* ── Reference: neutrals ─────────────────────────────── */
   --ref-ink: #141414;
   --ref-white: #FFFFFF;
   --ref-paper: #F6F5F0;
-  --ref-paper-dim: #ECEAE2;
   --ref-gray-300: #CBCBC6;
   --ref-gray-400: #9D9D98;
-  --ref-gray-600: #6B6B66;
-  --ref-gray-700: #5E5E58;
   --ref-line: #DCDAD0;
   --ref-night: #0F0F1A;
   --ref-night-raised: #181928;
@@ -232,18 +231,14 @@
   --ref-brand-deep: #0A2620;
   --ref-cream: #F5EAD7;
   --ref-cream-hi: #FFF6E6;
-  --ref-mint-deep: #2F8F6A;
   --ref-sage: #93B2A8;
   /* Decker electric blue: secondary accent. */
   --ref-blue: #1F3DFF;
-  --ref-green: #15803D;
   --ref-green-light: #6FD39A;
-  --ref-red: #B42318;
   --ref-red-light: #FF8A80;
-  --ref-amber: #8C5800;
   --ref-amber-light: #FFB74D;
 
-  /* ── Reference: card pastels (ink text in both themes) ── */
+  /* ── Reference: card pastels (always ink text) ── */
   --ref-lime: #D4F27A;
   --ref-yellow: #F9D35C;
   --ref-pink: #F7A6C8;
@@ -254,36 +249,36 @@
   --ref-aqua: #A6E3EA;
   --ref-coral: #FFB4A8;
 
-  /* ── Semantic roles: light (default) ─────────────────── */
-  --surface: var(--ref-paper);
-  --surface-raised: var(--ref-white);
-  --surface-container: var(--ref-paper-dim);
-  --surface-inverse: var(--ref-ink);
-  --on-surface: var(--ref-ink);
-  --on-surface-muted: var(--ref-gray-700);
-  --on-surface-inverse: var(--ref-paper);
-  /* Brand plate: the deep-green ground the ITHX logo needs. The same in both themes (not overridden below). */
+  /* ── Semantic roles (the site is dark only) ──────────── */
+  --surface: var(--ref-night);
+  --surface-raised: var(--ref-night-raised);
+  --surface-container: var(--ref-night-high);
+  --surface-inverse: var(--ref-bone);
+  --on-surface: var(--ref-bone);
+  --on-surface-muted: var(--ref-mist);
+  --on-surface-inverse: var(--ref-night);
+  /* Brand plate: the deep-green ground the ITHX logo needs. */
   --brand-plate: var(--ref-brand-lo);
   --brand-plate-line: var(--ref-brand-mid);
   --on-brand-plate: var(--ref-bone);
   --on-brand-plate-muted: var(--ref-sage);
   --brand-plate-accent: var(--ref-lime);
-  --outline: var(--ref-ink);
-  --outline-variant: var(--ref-line);
-  --primary: var(--ref-brand);
-  --on-primary: var(--ref-white);
-  --primary-container: var(--ref-brand-tint);
-  --on-primary-container: var(--ref-brand);
-  --secondary: var(--ref-blue);
-  --on-secondary: var(--ref-white);
-  --focus-ring: var(--ref-blue);
-  --success: var(--ref-green);
-  --danger: var(--ref-red);
-  --warning: var(--ref-amber);
-  --lift-color: var(--ref-ink);
-  --scrim: rgb(20 20 20 / 48%);
+  --outline: var(--ref-bone);
+  --outline-variant: var(--ref-night-line);
+  --primary: var(--ref-sage);
+  --on-primary: var(--ref-night);
+  --primary-container: var(--ref-brand-deep);
+  --on-primary-container: var(--ref-brand-tint);
+  --secondary: var(--ref-sage);
+  --on-secondary: var(--ref-night);
+  --focus-ring: var(--ref-sage);
+  --success: var(--ref-green-light);
+  --danger: var(--ref-red-light);
+  --warning: var(--ref-amber-light);
+  --lift-color: var(--ref-bone);
+  --scrim: rgb(5 5 10 / 64%);
 
-  /* Pastel cards keep ink text in both themes. */
+  /* Pastel cards keep ink text. */
   --pastel-lime: var(--ref-lime);
   --pastel-yellow: var(--ref-yellow);
   --pastel-pink: var(--ref-pink);
@@ -357,7 +352,7 @@
   --glossy-shadow-pressed: var(--glossy-highlights), 0 0 0 var(--ref-brand-lo), 0 4px 10px -6px rgb(15 53 46 / 30%);
   --on-glossy: var(--ref-white);
 
-  /* ── Mascots (v1 art on v2 tokens). Accent and glow flip per theme so the pair reads on paper. ── */
+  /* ── Mascots (v1 art on v2 tokens) ───────────────────── */
   --mascot-shell: var(--ref-white);
   --mascot-shell-mid: var(--ref-paper);
   --mascot-shell-edge: var(--ref-line);
@@ -368,10 +363,10 @@
   --mascot-armor-edge: var(--ref-brand-hi);
   --mascot-armor-muted: var(--ref-sage);
   --mascot-screen: var(--ref-brand-lo);
-  --mascot-shadow: var(--ref-ink);
-  --mascot-accent: var(--ref-mint-deep);
-  --mascot-accent-hi: var(--ref-brand-tint);
-  --mascot-glow: 0.5;
+  --mascot-shadow: var(--ref-bone);
+  --mascot-accent: var(--ref-cream);
+  --mascot-accent-hi: var(--ref-cream-hi);
+  --mascot-glow: 1;
 
   /* ── Motion (expo-out, no bounce) ────────────────────── */
   --dur-fast: 150ms;
@@ -380,16 +375,16 @@
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ── Component: ambient background (light) ───────────── */
-  --ambient-glow-a: var(--ref-mint);
-  --ambient-glow-b: var(--ref-periwinkle);
-  --ambient-glow-c: var(--ref-peach);
-  --ambient-glow-strength: 0.6;
-  --ambient-particle-a: var(--ref-gray-600);
-  --ambient-particle-b: var(--ref-brand-hi);
-  --ambient-particle-c: var(--ref-blue);
-  --ambient-particle-d: var(--ref-mint-deep);
-  --ambient-particle-alpha: 0.5;
+  /* ── Component: ambient background ───────────────────── */
+  --ambient-glow-a: var(--ref-brand-hi);
+  --ambient-glow-b: var(--ref-blue);
+  --ambient-glow-c: var(--ref-periwinkle);
+  --ambient-glow-strength: 0.36;
+  --ambient-particle-a: var(--ref-mist);
+  --ambient-particle-b: var(--ref-sage);
+  --ambient-particle-c: var(--ref-lime);
+  --ambient-particle-d: var(--ref-periwinkle);
+  --ambient-particle-alpha: 0.78;
 
   /* ── Layering ────────────────────────────────────────── */
   --z-background: -1;
@@ -414,9 +409,9 @@
   --icon-brand-mongodb: #47A248;
   --icon-brand-mysql: #4479A1;
   --icon-brand-sqlite: #44A9D8;
-  --icon-brand-vercel: #000000;
+  --icon-brand-vercel: #FFFFFF;
   --icon-brand-hostinger: #673DE6;
-  --icon-brand-github: #181717;
+  --icon-brand-github: #F0F6FC;
   --icon-brand-vscode: #007ACC;
   --icon-brand-postman: #FF6C37;
   --icon-brand-insomnia: #4000BF;
@@ -433,89 +428,4 @@
   --social-brand-instagram: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%);
   --social-brand-whatsapp: #25D366;
   --social-brand-foreground: #FFFFFF;
-}
-
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='system'] { color-scheme: light dark; }
-
-/* ── Semantic roles: dark. Kept identical in both blocks below. ── */
-:root[data-theme='dark'] {
-  --mascot-accent: var(--ref-cream);
-  --mascot-accent-hi: var(--ref-cream-hi);
-  --mascot-glow: 1;
-  --mascot-shadow: var(--ref-bone);
-  color-scheme: dark;
-  --surface: var(--ref-night);
-  --surface-raised: var(--ref-night-raised);
-  --surface-container: var(--ref-night-high);
-  --surface-inverse: var(--ref-bone);
-  --on-surface: var(--ref-bone);
-  --on-surface-muted: var(--ref-mist);
-  --on-surface-inverse: var(--ref-night);
-  --outline: var(--ref-bone);
-  --outline-variant: var(--ref-night-line);
-    --primary: var(--ref-sage);
-    --on-primary: var(--ref-night);
-    --primary-container: var(--ref-brand-deep);
-    --on-primary-container: var(--ref-brand-tint);
-    --secondary: var(--ref-sage);
-    --on-secondary: var(--ref-night);
-    --focus-ring: var(--ref-sage);
-  --success: var(--ref-green-light);
-  --danger: var(--ref-red-light);
-  --warning: var(--ref-amber-light);
-  --lift-color: var(--ref-bone);
-  --scrim: rgb(5 5 10 / 64%);
-  --icon-brand-vercel: #FFFFFF;
-  --icon-brand-github: #F0F6FC;
-  --ambient-glow-a: var(--ref-brand-hi);
-  --ambient-glow-b: var(--ref-blue);
-  --ambient-glow-c: var(--ref-periwinkle);
-  --ambient-glow-strength: 0.36;
-  --ambient-particle-a: var(--ref-mist);
-  --ambient-particle-b: var(--ref-sage);
-  --ambient-particle-c: var(--ref-lime);
-  --ambient-particle-d: var(--ref-periwinkle);
-  --ambient-particle-alpha: 0.78;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] {
-  --mascot-accent: var(--ref-cream);
-  --mascot-accent-hi: var(--ref-cream-hi);
-  --mascot-glow: 1;
-  --mascot-shadow: var(--ref-bone);
-    --surface: var(--ref-night);
-    --surface-raised: var(--ref-night-raised);
-    --surface-container: var(--ref-night-high);
-    --surface-inverse: var(--ref-bone);
-    --on-surface: var(--ref-bone);
-    --on-surface-muted: var(--ref-mist);
-    --on-surface-inverse: var(--ref-night);
-    --outline: var(--ref-bone);
-    --outline-variant: var(--ref-night-line);
-    --primary: var(--ref-sage);
-    --on-primary: var(--ref-night);
-    --primary-container: var(--ref-brand-deep);
-    --on-primary-container: var(--ref-brand-tint);
-    --secondary: var(--ref-sage);
-    --on-secondary: var(--ref-night);
-    --focus-ring: var(--ref-sage);
-    --success: var(--ref-green-light);
-    --danger: var(--ref-red-light);
-    --warning: var(--ref-amber-light);
-    --lift-color: var(--ref-bone);
-    --scrim: rgb(5 5 10 / 64%);
-    --icon-brand-vercel: #FFFFFF;
-    --icon-brand-github: #F0F6FC;
-    --ambient-glow-a: var(--ref-brand-hi);
-    --ambient-glow-b: var(--ref-blue);
-    --ambient-glow-c: var(--ref-periwinkle);
-    --ambient-glow-strength: 0.36;
-    --ambient-particle-a: var(--ref-mist);
-    --ambient-particle-b: var(--ref-sage);
-    --ambient-particle-c: var(--ref-lime);
-    --ambient-particle-d: var(--ref-periwinkle);
-    --ambient-particle-alpha: 0.78;
-  }
 }

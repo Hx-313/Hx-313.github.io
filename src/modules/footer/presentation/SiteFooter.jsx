@@ -4,7 +4,7 @@ import { FOOTER_TEXT } from '../../../core/constants/navigation/footerText.js';
 import BrandLogo from '../../../shared/ui/BrandLogo.jsx';
 import './footer.css';
 
-// Footer v2.1 on the deep-green brand band (same in both themes): brand block, link columns,
+// Footer v2.1 on the deep-green brand band: brand block, link columns,
 // Connect, and the lower bar. Copy and links come from FOOTER_TEXT.
 function FooterLink({ href, children }) {
   return href.startsWith('/') ? (

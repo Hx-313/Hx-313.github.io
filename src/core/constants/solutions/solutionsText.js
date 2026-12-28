@@ -7,54 +7,35 @@ export const SOLUTIONS_TEXT = Object.freeze({
   }),
 
   intro:
-    'The same technical range can serve a university farewell, a government event, a new startup, or a business that needs its own operational app.',
+    'Three kinds of work, each one backed by something already running: a commerce platform in daily use, operational tools behind shipped apps, and codebases taken over mid-flight.',
 
   aria: Object.freeze({
     list: 'Domains I build for',
   }),
 
+  // Trimmed from six to three (owner, 2026-12-23): events, university and civic work was listed
+  // without shipped projects behind it. Every row here points at work on the site.
   items: Object.freeze([
     Object.freeze({
       number: '01',
-      title: 'Event applications',
+      title: 'Restaurant & commerce',
       description:
-        'Registration, schedules, notifications, maps, and the operational tools that keep a live event moving.',
-      tags: 'Mobile · API · Admin',
+        'Ordering, terminals, admin, and customer experiences connected into one practical operating system.',
+      tags: 'POS · Mobile · SaaS',
     }),
     Object.freeze({
       number: '02',
-      title: 'University & education',
-      description:
-        'Student-facing apps and connected workflows for campuses, programs, alumni, and institutional teams.',
-      tags: 'Flutter · Native · Backend',
-    }),
-    Object.freeze({
-      number: '03',
-      title: 'Government & civic systems',
-      description:
-        'Clear public-service interfaces backed by dependable data flows, roles, approvals, and reporting.',
-      tags: 'Systems · Integrations · Data',
-    }),
-    Object.freeze({
-      number: '04',
-      title: 'Startup MVPs',
-      description:
-        'A focused path from product idea to a usable mobile experience with the backend needed to learn quickly.',
-      tags: 'Product · Flutter · Node.js',
-    }),
-    Object.freeze({
-      number: '05',
       title: 'Business operations',
       description:
         'Internal apps, dashboards, and workflow automation that make a growing operation easier to run.',
       tags: 'Dashboards · APIs · Workflows',
     }),
     Object.freeze({
-      number: '06',
-      title: 'Restaurant & commerce',
+      number: '03',
+      title: 'Codebase rescue',
       description:
-        'Ordering, terminals, admin, and customer experiences connected into one practical operating system.',
-      tags: 'POS · Mobile · SaaS',
+        'Taking over stalled or messy apps: untangling architecture, fixing crashes and billing, and getting the release out.',
+      tags: 'Flutter · Native · Release',
     }),
   ]),
 });

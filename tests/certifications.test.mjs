@@ -8,13 +8,16 @@ import { CERTIFICATIONS_TEXT } from '../src/core/constants/certifications/certif
 const dir = 'src/modules/home/presentation/certifications';
 const read = (p) => readFileSync(resolve(p), 'utf8');
 
-test('certification records are immutable, complete, newest first, with achievements woven in', () => {
+test('certification records are immutable, complete, newest first, and professional only', () => {
   assert.ok(Object.isFrozen(CERTIFICATION_RECORDS));
-  assert.equal(CERTIFICATION_RECORDS.length, 12);
-  assert.equal(new Set(CERTIFICATION_RECORDS.map((r) => r.id)).size, 12);
+  // Pruned from twelve (owner, 2026-12-23): the school-era achievements and the Google Cloud lab
+  // are gone; the kind labels stay so an achievement can be woven back into the same list.
+  assert.equal(CERTIFICATION_RECORDS.length, 4);
+  assert.equal(new Set(CERTIFICATION_RECORDS.map((r) => r.id)).size, 4);
   assert.equal(CERTIFICATION_RECORDS[0].id, 'ibm-flutter-dart-mobile-apps');
-  assert.equal(CERTIFICATION_RECORDS.at(-1).id, 'wifaq-ul-madaris-hifz');
-  assert.equal(CERTIFICATION_RECORDS.filter((r) => r.category === 'professional').length, 5);
+  assert.equal(CERTIFICATION_RECORDS.at(-1).id, 'navttc-android-java-database');
+  assert.equal(CERTIFICATION_RECORDS.filter((r) => r.category === 'professional').length, 4);
+  assert.equal(CERTIFICATION_RECORDS.filter((r) => r.category === 'personal').length, 0, 'no school-era records');
   for (const record of CERTIFICATION_RECORDS) {
     assert.ok(record.title && record.issuer && record.date && record.issuerMark, `${record.id} is complete`);
     assert.ok(['verified', 'documented'].includes(record.status));
@@ -70,7 +73,11 @@ test('phones open with the newest four credentials and a button shows the rest',
   const jsx = readFileSync(resolve('src/modules/home/presentation/certifications/CertificationsSection.jsx'), 'utf8');
   const css = readFileSync(resolve('src/modules/home/presentation/certifications/certifications.css'), 'utf8');
 
+  // The button is dormant at four records (it renders only past PHONE_PREVIEW_COUNT) but the
+  // collapse must keep working, because records get added back.
   assert.equal(CERTIFICATIONS_TEXT.showAll(12), 'Show all 12');
+  assert.equal(CERTIFICATIONS_TEXT.tally(4, 0), '4 certifications', 'no "0 achievements" clause');
+  assert.equal(CERTIFICATIONS_TEXT.tally(4, 2), '4 certifications · 2 achievements');
   assert.match(jsx, /export const PHONE_PREVIEW_COUNT = 4;/);
   assert.match(jsx, /<ol id=\{LIST_ID\} className="record-list"[^>]*data-expanded=\{expanded\}>/);
   assert.match(jsx, /className="record-more" aria-expanded="false" aria-controls=\{LIST_ID\} onClick=\{\(\) => setExpanded\(true\)\}>/);

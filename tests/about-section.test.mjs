@@ -43,7 +43,7 @@ test('AboutSection renders chapter, headline, pill sentence, copy, credit and st
   assert.ok(!/>[A-Z][a-z]+ [a-z]+</.test(jsx), 'no literal copy in JSX');
 });
 
-test('about.css uses tokens only and reads in both themes', () => {
+test('about.css uses tokens only', () => {
   const css = read('src/modules/about/presentation/about.css');
 
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), 'no hex colors');

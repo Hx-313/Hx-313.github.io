@@ -107,7 +107,7 @@ export default function AppDetailPage({ app }) {
               alt={app.imageAlt}
               width={app.imageWidth}
               height={app.imageHeight}
-              fetchPriority="high"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
