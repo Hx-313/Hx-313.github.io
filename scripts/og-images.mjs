@@ -57,7 +57,7 @@ for (const path of paths) {
     const text = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
     const main = document.querySelector('main');
     const title = text(main.querySelector('h1'));
-    const kind = location.pathname.startsWith('/guides/') ? 'Guide' : location.pathname.startsWith('/projects/') ? 'Project' : 'Hafiz Ali Abdullah';
+    const kind = location.pathname.startsWith('/guides/') ? 'Guide' : location.pathname.startsWith('/projects/') ? 'Project' : location.pathname.startsWith('/labs/') ? 'Engineering lab' : 'Hafiz Ali Abdullah';
     const label = text(main.querySelector('.ui-chapter__label')) || kind;
     const description = document.querySelector('meta[name="description"]')?.content ?? '';
     const art = [...main.querySelectorAll('img')]

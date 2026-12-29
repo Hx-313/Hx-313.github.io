@@ -17,6 +17,8 @@ export const UI_TEXT = Object.freeze({
     packages: (count) => `Show ${count} more packages`,
     services: (count) => `Show ${count} more services`,
     tools: (count) => `Show all ${count} tools`,
+    failures: (count) => `Show ${count} more failures`,
+    threats: (count) => `Show ${count} more, with what is still open`,
     routes: (count) => `Show ${count} more ways to reach me`,
   }),
   copyEmail: Object.freeze({

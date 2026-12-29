@@ -155,6 +155,11 @@ How-to guides and honest comparisons for the three packages, written by Hafiz Al
 - [How to schedule local notifications in Flutter](https://solithx.com/guides/schedule-local-notifications-flutter/): Schedule one-time and daily local notifications in Flutter: channels, permission, exact alarms on Android, time-zone-safe daily reminders and tap routing.
 - [flutter_local_smart_notifications vs flutter_local_notifications: which should you use?](https://solithx.com/guides/flutter-local-smart-notifications-vs-flutter-local-notifications/): An honest comparison of flutter_local_notifications, the Flutter Favorite plugin, and flutter_local_smart_notifications, a typed reminder layer built on it.
 
+## Engineering Lab
+
+- [Two tills, one last burger](https://solithx.com/labs/two-tills/): A practice point-of-sale system by Hafiz Ali Abdullah, broken in twelve ways and fixed: lost answers, double orders, crashes and offline tills. Covers the design, six decisions and their costs, measured speed, a threat model and a practice incident. Made-up data; no client code.
+- Code: https://github.com/Hx-313/Hx-313.github.io/tree/main/lab/two-tills
+
 ## Services
 
 - Flutter mobile app development (Android & iOS)

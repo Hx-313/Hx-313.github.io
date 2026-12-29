@@ -1,0 +1,226 @@
+{
+  "ranOn": "2026-12-29",
+  "machine": {
+    "cpu": "AMD Ryzen 7 PRO 5850U with Radeon Graphics",
+    "cores": 16,
+    "memoryGb": 15,
+    "node": "v26.14.0",
+    "system": "win32"
+  },
+  "failures": [
+    {
+      "id": "last-one",
+      "should": 1,
+      "first": 2,
+      "final": 1
+    },
+    {
+      "id": "lost-answer",
+      "should": 1,
+      "first": 2,
+      "final": 1
+    },
+    {
+      "id": "slow-answer",
+      "should": 1,
+      "first": 3,
+      "final": 1
+    },
+    {
+      "id": "five-copies",
+      "should": 1,
+      "first": 5,
+      "final": 1
+    },
+    {
+      "id": "offline-lunch",
+      "should": 20,
+      "first": 20,
+      "final": 20
+    },
+    {
+      "id": "till-crash",
+      "should": 3,
+      "first": 0,
+      "final": 3
+    },
+    {
+      "id": "shop-crash",
+      "should": 0,
+      "first": 1,
+      "final": 0
+    },
+    {
+      "id": "both-offline",
+      "should": 1,
+      "first": 0,
+      "final": 1
+    },
+    {
+      "id": "kitchen-offline",
+      "should": 5,
+      "first": 0,
+      "final": 5
+    },
+    {
+      "id": "wrong-clock",
+      "should": 0,
+      "first": 4,
+      "final": 0
+    },
+    {
+      "id": "changed-price",
+      "should": 0,
+      "first": 1,
+      "final": 0
+    },
+    {
+      "id": "stranger",
+      "should": 0,
+      "first": 1,
+      "final": 0
+    }
+  ],
+  "orders": [
+    {
+      "sync": "FULL",
+      "tills": 1,
+      "perSecond": 387,
+      "p50": 2.3,
+      "p95": 3.6,
+      "p99": 5.4,
+      "lowest": 345,
+      "highest": 389
+    },
+    {
+      "sync": "FULL",
+      "tills": 10,
+      "perSecond": 549,
+      "p50": 17.3,
+      "p95": 26.2,
+      "p99": 31,
+      "lowest": 518,
+      "highest": 549
+    },
+    {
+      "sync": "FULL",
+      "tills": 50,
+      "perSecond": 514,
+      "p50": 94.2,
+      "p95": 110.1,
+      "p99": 114.4,
+      "lowest": 505,
+      "highest": 540
+    },
+    {
+      "sync": "NORMAL",
+      "tills": 1,
+      "perSecond": 885,
+      "p50": 0.9,
+      "p95": 1.7,
+      "p99": 3.8,
+      "lowest": 798,
+      "highest": 915
+    },
+    {
+      "sync": "NORMAL",
+      "tills": 10,
+      "perSecond": 1088,
+      "p50": 5.4,
+      "p95": 37.5,
+      "p99": 52.4,
+      "lowest": 1081,
+      "highest": 1264
+    },
+    {
+      "sync": "NORMAL",
+      "tills": 50,
+      "perSecond": 1040,
+      "p50": 36,
+      "p95": 87.2,
+      "p99": 92.4,
+      "lowest": 984,
+      "highest": 1110
+    }
+  ],
+  "report": {
+    "rows": 1000000,
+    "before": {
+      "ms": 404.946,
+      "plan": "SCAN orders",
+      "orders": 137
+    },
+    "after": {
+      "ms": 0.12,
+      "plan": "SEARCH orders USING INDEX orders_by_till (till=? AND received_at>?)",
+      "orders": 137
+    },
+    "buildMs": 3683
+  },
+  "incident": {
+    "report": "locking",
+    "target": {
+      "share": 0.99,
+      "withinMs": 300,
+      "windowMs": 2000
+    },
+    "events": [
+      {
+        "id": "report-started",
+        "at": 8322
+      },
+      {
+        "id": "alert",
+        "at": 9103,
+        "waiting": 8
+      },
+      {
+        "id": "report-stopped",
+        "at": 14109,
+        "waiting": 56
+      },
+      {
+        "id": "caught-up",
+        "at": 14831
+      },
+      {
+        "id": "healthy",
+        "at": 16939
+      }
+    ],
+    "sold": 268,
+    "saved": 268,
+    "tickets": 268,
+    "lost": 0,
+    "late": 59,
+    "mostWaiting": 58,
+    "lowestShare": 0,
+    "longestWaitMs": 6281,
+    "busyAnswers": 25,
+    "reason": "database is locked"
+  },
+  "afterFix": {
+    "report": "reading",
+    "target": {
+      "share": 0.99,
+      "withinMs": 300,
+      "windowMs": 2000
+    },
+    "events": [
+      {
+        "id": "report-started",
+        "at": 8425
+      }
+    ],
+    "sold": 194,
+    "saved": 194,
+    "tickets": 194,
+    "lost": 0,
+    "late": 0,
+    "mostWaiting": 2,
+    "lowestShare": 1,
+    "longestWaitMs": 129,
+    "busyAnswers": 0,
+    "reason": null
+  }
+}

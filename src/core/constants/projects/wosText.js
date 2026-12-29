@@ -40,17 +40,32 @@ export const WOS_TEXT = Object.freeze({
     title: 'Flutter & Backend Developer (co-developer)',
     client: 'Webticians, Pakistan',
     aria: 'Responsibilities on this project',
+    // Who built what, confirmed by the owner on 2026-12-29. Don't widen a "co-developed" row.
+    credit: Object.freeze({
+      caption: 'What I built, part by part',
+      part: 'Part of WOS',
+      mine: 'My work',
+      labels: Object.freeze({ sole: 'Built on my own', shared: 'Co-developed' }),
+      rows: Object.freeze([
+        { id: 'epos', part: 'ePOS', work: 'sole' },
+        { id: 'kds', part: 'Kitchen display (KDS)', work: 'sole' },
+        { id: 'admin', part: 'Admin panel', work: 'shared' },
+        { id: 'terminal', part: 'Order terminal', work: 'shared' },
+        { id: 'customer', part: 'Customer ordering', work: 'shared' },
+      ]),
+    }),
     scope: Object.freeze([
       'Co-developed the platform: customer ordering, administration, ePOS, order terminal and kitchen display (KDS)',
       'Built the ePOS end to end: the Flutter app plus its complete Node.js and MySQL backend for orders, payments and receipts',
       'Designed the MySQL schema and REST APIs that connect the ePOS to the admin panel, customer ordering and the KDS',
       'Built major areas of the Flutter web admin panel: partners, outlets, products, locations and delivery pricing',
-      'Developed the order-terminal app and contributed to the KDS station workflows (head, line, counter)',
+      'Built the KDS on my own, with its station workflows (head, line, counter), and co-developed the order-terminal app',
     ]),
   }),
   architecture: Object.freeze({
     heading: 'System Architecture',
     description: 'Four interconnected surfaces. One shared backend.',
+    backend: Object.freeze({ label: 'One shared backend', text: 'Node.js and MySQL. Every surface talks to it, and new orders are pushed to the kitchen over WebSocket.' }),
     layers: Object.freeze([
       {
         id: 'customer',

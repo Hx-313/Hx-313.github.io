@@ -5,6 +5,7 @@ import { phoneSrcSet } from '../../shared/phoneSrcSet.js';
 import Button from '../../shared/ui/Button.jsx';
 import Card from '../../shared/ui/Card.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
+import LabTeaser from '../labs/LabTeaser.jsx';
 import { ProjectCtaBand, ProjectCtaPanel, StartLink } from './ProjectCta.jsx';
 import './wos.css';
 
@@ -84,11 +85,30 @@ export default function WosCaseStudy() {
             <p className="wos-role-title">{role.title}</p>
             <p className="wos-role-client">{role.client}</p>
           </div>
-          <ul className="wos-role-scope" aria-label={role.aria}>
-            {role.scope.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <div className="wos-role-work">
+            <table className="wos-credit">
+              <caption>{role.credit.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{role.credit.part}</th>
+                  <th scope="col">{role.credit.mine}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {role.credit.rows.map(({ id, part, work }) => (
+                  <tr key={id}>
+                    <th scope="row">{part}</th>
+                    <td><Tag tone={work === 'sole' ? 'lime' : undefined}>{role.credit.labels[work]}</Tag></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul className="wos-role-scope" aria-label={role.aria}>
+              {role.scope.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -104,6 +124,10 @@ export default function WosCaseStudy() {
                 <p className="wos-arch-desc">{description}</p>
               </Card>
             ))}
+          </div>
+          <div className="wos-arch-backend">
+            <h3 className="wos-arch-label">{architecture.backend.label}</h3>
+            <p>{architecture.backend.text}</p>
           </div>
         </div>
       </section>
@@ -150,6 +174,7 @@ export default function WosCaseStudy() {
               </Card>
             ))}
           </div>
+          <LabTeaser headingTag="h3" />
         </div>
       </section>
 

@@ -22,6 +22,7 @@ export const FOOTER_TEXT = Object.freeze({
         Object.freeze({ label: 'About', href: '/about/' }),
         Object.freeze({ label: 'Projects', href: '/projects/' }),
         Object.freeze({ label: 'Guides', href: '/guides/' }),
+        Object.freeze({ label: 'Engineering lab', href: '/labs/two-tills/' }),
         Object.freeze({ label: 'Hire me', href: '/hire/' }),
         Object.freeze({ label: 'Contact', href: '/contact/' }),
       ]),

@@ -234,6 +234,45 @@
   font-size: 0.875rem;
 }
 
+.wos-role-work {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Who built what: one row per part of the platform. */
+.wos-credit {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.wos-credit caption {
+  padding-bottom: var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+.wos-credit thead th {
+  padding: var(--space-2) 0;
+  border-bottom: var(--stroke) solid var(--outline);
+  color: var(--on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.wos-credit tbody th,
+.wos-credit tbody td {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+
+.wos-credit tbody th {
+  padding-right: var(--space-4);
+  font-weight: var(--font-weight-semibold);
+}
+
 @media (min-width: 900px) {
   .wos-role-inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -381,6 +420,33 @@
 /* ── CTA ───────────────────────────────────────────── */
 .wos-cta {
   padding-bottom: clamp(var(--space-16), 8vw, var(--space-24));
+}
+
+/* The backend sits under the four surfaces, joined by a line that points both ways. */
+.wos-arch-backend {
+  position: relative;
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: var(--stroke) solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.wos-arch-backend p {
+  margin: var(--space-2) 0 0;
+  color: var(--on-surface-muted);
+}
+
+.wos-arch-backend::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: calc(var(--space-6) + var(--space-6));
+  background: var(--outline);
 }
 
 @media (prefers-reduced-motion: reduce) {

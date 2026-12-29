@@ -74,7 +74,7 @@ ReadMate is a mobile office suite that lets users read and work with documents a
 **Client:** Webticians — https://webticians.com
 **Live system:** https://onlineorder.pk
 
-WOS is a full-stack restaurant operating system for Webticians, co-developed by Hafiz Ali Abdullah. He built the ePOS end to end (Flutter app plus its Node.js and MySQL backend), designed the MySQL schema and REST APIs connecting it to the rest of the system, built major areas of the Flutter web admin panel, and developed the order-terminal app. It has four interconnected surfaces: an admin panel for restaurant management, a customer-facing web ordering interface, an ePOS terminal for in-store point of sale, and order management terminals. The system handles the complete order lifecycle from customer ordering through kitchen processing to payment.
+WOS is a full-stack restaurant operating system for Webticians, co-developed by Hafiz Ali Abdullah. He built the ePOS end to end (Flutter app plus its Node.js and MySQL backend), designed the MySQL schema and REST APIs connecting it to the rest of the system, built the kitchen display (KDS) on his own, co-developed the Flutter web admin panel, building major areas of it, and co-developed the order-terminal app. It has four interconnected surfaces: an admin panel for restaurant management, a customer-facing web ordering interface, an ePOS terminal for in-store point of sale, and order management terminals. The system handles the complete order lifecycle from customer ordering through kitchen processing to payment.
 
 Hafiz Ali Abdullah is a co-developer of WOS, the software that runs at onlineorder.pk. The system was commissioned by and delivered to Webticians (webticians.com).
 

@@ -272,6 +272,22 @@ export function guideArticleSchema(guide, pkg) {
   };
 }
 
+// /labs/<name>: a practice project with its own code, written up as a TechArticle.
+export function labArticleSchema({ title, description, path, date, code }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url: pageUrl(path),
+    mainEntityOfPage: pageUrl(path),
+    inLanguage: 'en',
+    dateModified: date,
+    author: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR_NAME, url: SITE_URL },
+    about: { '@type': 'SoftwareSourceCode', name: title, codeRepository: code, programmingLanguage: 'JavaScript' },
+  };
+}
+
 // /guides hub: every guide in page order.
 export function guidesItemListSchema(name, guideList) {
   return {

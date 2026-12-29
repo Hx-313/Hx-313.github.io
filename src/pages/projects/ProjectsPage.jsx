@@ -16,6 +16,7 @@ import ChapterHeader from '../../shared/ui/ChapterHeader.jsx';
 import Pill from '../../shared/ui/Pill.jsx';
 import Tag from '../../shared/ui/Tag.jsx';
 import breakable from '../../shared/ui/breakable.jsx';
+import LabTeaser from '../labs/LabTeaser.jsx';
 import { getStoreLinks } from './storeLinks.js';
 import './projects-page.css';
 
@@ -266,6 +267,8 @@ export default function ProjectsPage() {
           </ol>
         </section>
       </CopyGuard>
+
+      <div className="projects-lab"><LabTeaser /></div>
 
       <ContactSection kickerLabel={contact.kickerLabel} titleAccent={contact.titleAccent} lead={contact.lead} />
     </div>

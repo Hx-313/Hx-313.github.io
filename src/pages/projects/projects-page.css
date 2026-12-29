@@ -454,3 +454,10 @@
 @media (max-width: 767px) {
   .projects-page__inner { padding-top: var(--space-8); }
 }
+
+/* The engineering lab, between the archive and the contact chapter. */
+.projects-lab {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-6) clamp(var(--space-12), 6vw, var(--space-20));
+}
